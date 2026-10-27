@@ -1,0 +1,13 @@
+{
+    "name": "user/proyekindividu",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Aji Ryan Hikmah Albar",
+            "email": "user@example.com"
+        }
+    ],
+    "require": {
+        "vlucas/phpdotenv": "^5.8"
+    }
+}
