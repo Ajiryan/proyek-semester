@@ -106,8 +106,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (btnCloseSidebarMobile && adminSidebar) {
         btnCloseSidebarMobile.addEventListener('click', () => {
-            adminSidebar.classList.remove('open');
-            syncBackdropState();
+            if (window.matchMedia('(max-width: 68em)').matches) {
+                adminSidebar.classList.remove('open');
+                syncBackdropState();
+            } else {
+                const collapsed = adminSidebar.classList.toggle('is-collapsed');
+                btnCloseSidebarMobile.setAttribute(
+                    'aria-label',
+                    collapsed ? 'Buka panel navigasi' : 'Tutup panel navigasi'
+                );
+                btnCloseSidebarMobile.setAttribute(
+                    'title',
+                    collapsed ? 'Buka sidebar' : 'Ciutkan sidebar'
+                );
+            }
         });
     }
 

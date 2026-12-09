@@ -180,7 +180,7 @@ $firstDecisionVal = ($firstStatus === 'ditolak') ? 'ditolak' : 'disetujui';
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&amp;display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../html/css/lenis.css">
-    <link rel="stylesheet" href="../html/css/admin.css?v=20261210_v3">
+    <link rel="stylesheet" href="../html/css/admin.css?v=20261210_v4">
 </head>
 <body class="admin-app" data-page="admin-php">
 
@@ -722,6 +722,6 @@ $firstDecisionVal = ($firstStatus === 'ditolak') ? 'ditolak' : 'disetujui';
 
     <script src="../html/js/lenis.min.js"></script>
     <script src="../html/js/smooth-scroll.js"></script>
-    <script src="../html/js/admin.js?v=20261210_v3"></script>
+    <script src="../html/js/admin.js?v=20261210_v4"></script>
 </body>
 </html>

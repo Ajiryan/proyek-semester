@@ -112,6 +112,30 @@ svg {
     flex-direction: column;
     padding: 0.85rem 0.75rem 0.75rem 0.65rem;
     user-select: none;
+    transition: inline-size 0.18s ease, flex-basis 0.18s ease;
+}
+
+.admin-sidebar.is-collapsed {
+    inline-size: 58px;
+    flex: 0 0 58px;
+    padding-inline: 0.45rem;
+}
+
+.admin-sidebar.is-collapsed .sidebar-brand {
+    justify-content: center;
+    padding-inline: 0;
+}
+
+.admin-sidebar.is-collapsed .brand-serif-link,
+.admin-sidebar.is-collapsed .sidebar-menu,
+.admin-sidebar.is-collapsed .user-info,
+.admin-sidebar.is-collapsed .btn-logout {
+    display: none;
+}
+
+.admin-sidebar.is-collapsed .sidebar-footer {
+    justify-content: center;
+    padding-inline: 0;
 }
 
 .sidebar-brand {
@@ -1985,6 +2009,34 @@ svg {
         border-inline-end: 1px solid var(--border-hairline);
         transform: translateX(-102%);
         transition: transform 0.22s ease;
+    }
+
+    .admin-sidebar.is-collapsed {
+        inline-size: var(--sidebar-width);
+        flex: 0 0 var(--sidebar-width);
+        padding: 0.85rem 0.75rem 0.75rem 0.65rem;
+    }
+
+    .admin-sidebar.is-collapsed .brand-serif-link,
+    .admin-sidebar.is-collapsed .sidebar-menu,
+    .admin-sidebar.is-collapsed .user-info,
+    .admin-sidebar.is-collapsed .btn-logout {
+        display: flex;
+    }
+
+    .admin-sidebar.is-collapsed .brand-serif-link,
+    .admin-sidebar.is-collapsed .user-info {
+        display: block;
+    }
+
+    .admin-sidebar.is-collapsed .sidebar-brand {
+        justify-content: space-between;
+        padding: 0.2rem 0.45rem 1.35rem 0.45rem;
+    }
+
+    .admin-sidebar.is-collapsed .sidebar-footer {
+        justify-content: space-between;
+        padding: 0.85rem 0.35rem 0.25rem 0.35rem;
     }
 
     .admin-sidebar.open {
