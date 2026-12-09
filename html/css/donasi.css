@@ -55,7 +55,7 @@ body {
     display: none !important;
 }
 
-/* BACKGROUND ARSITEKTURAL + AURORA */
+/* BACKGROUND ARSITEKTURAL + AURORA (Ringan tanpa filter blur layar penuh) */
 .donasi-bg-photo {
     position: fixed;
     inset: 0;
@@ -63,9 +63,9 @@ body {
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    transform: scale(1.06);
-    filter: blur(10px) brightness(0.30) saturate(1.1);
+    opacity: 0.22;
     z-index: -3;
+    pointer-events: none;
 }
 
 @media (max-width: 768px) {
@@ -1258,8 +1258,7 @@ dialog::backdrop {
 
 .shadcn-dialog.dialog::backdrop {
     background-color: rgba(9, 9, 11, 0.72);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: rgba(2, 6, 23, 0.72);
 }
 
 .shadcn-dialog.dialog[open] .shadcn-dialog-panel {

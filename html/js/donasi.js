@@ -518,6 +518,17 @@ document.addEventListener('DOMContentLoaded', () => {
         setDraftStatusMessage('Perubahan tersimpan otomatis di draft peramban.');
     }
 
+    let saveDraftTimer = null;
+    function scheduleSaveDraft() {
+        if (saveDraftTimer !== null) {
+            window.clearTimeout(saveDraftTimer);
+        }
+        saveDraftTimer = window.setTimeout(() => {
+            saveDraftTimer = null;
+            saveDraft();
+        }, 400);
+    }
+
     if (formDonasi) {
         formDonasi.addEventListener('input', (ev) => {
             const target = ev.target;
@@ -530,7 +541,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (errSpan) errSpan.textContent = '';
                 }
             }
-            saveDraft();
+            scheduleSaveDraft();
         });
     }
 

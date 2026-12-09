@@ -123,25 +123,32 @@
       });
     });
 
-    // ScrollSpy untuk memperbarui menu aktif secara otomatis saat digulir
-    const trackedSections = document.querySelectorAll('section[id]');
-    window.addEventListener('scroll', () => {
+    // ScrollSpy ringan (passive + requestAnimationFrame) agar scroll tetap mulus
+    const trackedSections = Array.from(document.querySelectorAll('section[id]'));
+    let scrollSpyRaf = null;
+    let lastActiveSectionId = '';
+
+    function updateScrollSpy() {
+      scrollSpyRaf = null;
       let activeSectionId = '';
       const currentScrollOffset = window.scrollY + 220;
 
-      trackedSections.forEach((section) => {
+      for (let i = 0; i < trackedSections.length; i++) {
+        const section = trackedSections[i];
         const sectionTop = section.offsetTop;
         const sectionHeight = section.offsetHeight;
         if (currentScrollOffset >= sectionTop && currentScrollOffset < sectionTop + sectionHeight) {
           activeSectionId = section.getAttribute('id') || '';
+          break;
         }
-      });
+      }
 
       if (activeSectionId === 'katalog-berita') {
         activeSectionId = 'berita';
       }
 
-      if (activeSectionId) {
+      if (activeSectionId && activeSectionId !== lastActiveSectionId) {
+        lastActiveSectionId = activeSectionId;
         navLinks.forEach((link) => {
           const href = link.getAttribute('href');
           if (href === `#${activeSectionId}`) {
@@ -151,7 +158,13 @@
           }
         });
       }
-    });
+    }
+
+    window.addEventListener('scroll', () => {
+      if (scrollSpyRaf === null) {
+        scrollSpyRaf = window.requestAnimationFrame(updateScrollSpy);
+      }
+    }, { passive: true });
 
     // 3. Grid Berita Asimetris (60/40 Baris Pertama, 50/50 Berikutnya) & Filter Tab Pill
     const newsGridContainer = document.getElementById('news-slider-container');

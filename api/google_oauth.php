@@ -11,8 +11,11 @@ $clientId     = trim((string)($_ENV['GOOGLE_CLIENT_ID'] ?? ''));
 $clientSecret = trim((string)($_ENV['GOOGLE_CLIENT_SECRET'] ?? ''));
 $oauthEnabled = ($clientId !== '' && $clientSecret !== '');
 
+$forwardedProto = strtolower(trim((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')));
 $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-    || ((int)($_SERVER['SERVER_PORT'] ?? 80) === 443);
+    || ((int)($_SERVER['SERVER_PORT'] ?? 80) === 443)
+    || ($forwardedProto === 'https')
+    || (strtolower((string)($_SERVER['HTTP_X_FORWARDED_SSL'] ?? '')) === 'on');
 $scheme  = $isHttps ? 'https' : 'http';
 
 $rawHost = strtolower(trim((string)($_SERVER['HTTP_HOST'] ?? 'localhost')));

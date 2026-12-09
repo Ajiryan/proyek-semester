@@ -25,9 +25,7 @@ header.site-topbar {
     font-size: 16px !important;
     line-height: 1.5 !important;
     letter-spacing: normal !important;
-    background: linear-gradient(180deg, rgba(9, 13, 24, 0.96) 0%, rgba(15, 23, 42, 0.94) 100%);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: linear-gradient(180deg, rgba(9, 13, 24, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%);
     border-bottom: 1.5px solid rgba(16, 185, 129, 0.32);
     box-shadow: 0 8px 28px -6px rgba(0, 0, 0, 0.42);
 }
@@ -498,8 +496,7 @@ header.site-topbar *::after {
     position: absolute;
     top: 0.55rem;
     left: 0.55rem;
-    background: rgba(15, 23, 42, 0.82);
-    backdrop-filter: blur(6px);
+    background: rgba(15, 23, 42, 0.92);
     color: #34d399;
     font-size: 0.68rem;
     font-weight: 800;
@@ -528,8 +525,7 @@ header.site-topbar *::after {
     position: fixed;
     inset: 0;
     z-index: 990;
-    background: rgba(2, 6, 23, 0.28);
-    backdrop-filter: blur(2px);
+    background: rgba(2, 6, 23, 0.38);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;

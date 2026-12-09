@@ -49,7 +49,6 @@ body {
         radial-gradient(circle at 50% 55%, rgba(245, 158, 11, 0.06) 0%, transparent 60%),
         radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
         #f1f5f9;
-    background-attachment: fixed;
     color: var(--c-dark);
     margin: 0;
     padding: 0;
