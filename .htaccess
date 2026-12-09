@@ -45,6 +45,11 @@ Options -Indexes
 </IfModule>
 
 <IfModule mod_headers.c>
+    <Files "admin.html">
+        Header always set Cache-Control "no-store, no-cache, must-revalidate, private, max-age=0"
+        Header always set Pragma "no-cache"
+        Header always set Expires "0"
+    </Files>
     <FilesMatch "\.(css|js|jpg|jpeg|png|webp|gif|svg|ico|woff2|ttf)$">
         Header set Cache-Control "public, max-age=2592000"
     </FilesMatch>

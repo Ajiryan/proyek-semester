@@ -1274,16 +1274,31 @@ document.addEventListener('DOMContentLoaded', () => {
         applyClientFilters();
     }
 
-    // 10. Pemuatan Data & Proteksi Sesi Server untuk html/admin.html
+    // 10. Pemuatan Data & Proteksi Sesi Server + Anti-History/BFCache untuk html/admin.html
+    let hasVerifiedAdminSession = false;
+
+    function purgeAdminDomAndHide() {
+        document.body.classList.add('auth-checking');
+        const grid = document.getElementById('donasiCardGrid');
+        if (grid) grid.replaceChildren();
+        resetInspectorEmptyState();
+    }
+
     async function loadAdminDashboardData() {
         try {
-            const res = await fetch('../api/donasi.php?mode=admin', {
+            const res = await fetch(`../api/donasi.php?mode=admin&_ts=${Date.now()}`, {
                 method: 'GET',
-                headers: { 'Accept': 'application/json' },
+                headers: {
+                    'Accept': 'application/json',
+                    'Cache-Control': 'no-cache'
+                },
+                cache: 'no-store',
                 credentials: 'same-origin'
             });
 
             if (res.status === 401) {
+                hasVerifiedAdminSession = false;
+                purgeAdminDomAndHide();
                 sessionStorage.clear();
                 localStorage.removeItem('isLoggedIn');
                 localStorage.removeItem('userRole');
@@ -1294,8 +1309,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (res.status === 403) {
+                hasVerifiedAdminSession = false;
                 const workspaceEl = document.getElementById('adminWorkspace');
                 const forbiddenEl = document.getElementById('adminForbiddenView');
+                const grid = document.getElementById('donasiCardGrid');
+                if (grid) grid.replaceChildren();
                 if (workspaceEl) workspaceEl.classList.add('is-hidden');
                 if (forbiddenEl) forbiddenEl.classList.remove('is-hidden');
                 document.body.classList.remove('admin-app', 'auth-checking');
@@ -1307,6 +1325,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 throw new Error(payload.message || 'Gagal memuat data pemantauan.');
             }
 
+            hasVerifiedAdminSession = true;
             currentCsrfToken = payload.csrf_token || currentCsrfToken;
             const csrfInput = document.getElementById('inspectorCsrfInput');
             if (csrfInput && currentCsrfToken) {
@@ -1334,10 +1353,44 @@ document.addEventListener('DOMContentLoaded', () => {
             renderDonasiCards(payload.data || []);
         } catch (err) {
             console.error('Admin load error:', err);
+            if (!hasVerifiedAdminSession) {
+                purgeAdminDomAndHide();
+                window.location.replace('login.html?redirect=admin.html&error=unauthenticated');
+                return;
+            }
             document.body.classList.remove('auth-checking');
             showToast('Gagal memuat data pemantauan dari server.', 'error');
         }
     }
+
+    // Tolak otomatis akses dari History Browser / Tombol Back (bfcache) setelah logout
+    window.addEventListener('pageshow', (event) => {
+        const navEntry = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+        const isBackForward = event.persisted || (navEntry && navEntry.type === 'back_forward');
+        if (!isBackForward) return;
+
+        if (isClientAdminPage) {
+            hasVerifiedAdminSession = false;
+            purgeAdminDomAndHide();
+            loadAdminDashboardData();
+        } else {
+            document.body.classList.add('auth-checking');
+            window.location.reload();
+        }
+    });
+
+    // Sinkronisasi logout antar-tab: jika sesi admin dihapus di tab lain, langsung tolak tab ini
+    window.addEventListener('storage', (event) => {
+        if ((event.key === 'admin_logged_out_at' || event.key === 'userRole') && !localStorage.getItem('userRole')) {
+            if (isClientAdminPage) {
+                hasVerifiedAdminSession = false;
+                purgeAdminDomAndHide();
+                window.location.replace('login.html?logout=1');
+            } else {
+                window.location.replace('login.php?logout=1');
+            }
+        }
+    });
 
     if (isClientAdminPage) {
         loadAdminDashboardData();
@@ -1352,10 +1405,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.querySelectorAll('.btn-logout-action').forEach((btn) => {
             btn.addEventListener('click', async () => {
+                hasVerifiedAdminSession = false;
+                purgeAdminDomAndHide();
                 try {
                     await fetch('../api/auth.php?action=logout', {
                         method: 'POST',
                         headers: { 'X-CSRF-Token': currentCsrfToken || '' },
+                        cache: 'no-store',
                         credentials: 'same-origin'
                     });
                 } catch (e) {}
@@ -1370,6 +1426,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 localStorage.removeItem('donasi_form_draft_v2');
                 localStorage.removeItem('user_donasi_history');
                 localStorage.removeItem('device_google_accounts_v2');
+                try {
+                    localStorage.setItem('admin_logged_out_at', String(Date.now()));
+                } catch (e) {}
                 window.location.replace('login.html?logout=1');
             });
         });
