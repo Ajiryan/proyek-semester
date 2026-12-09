@@ -192,15 +192,6 @@ Proyek ini menerapkan beberapa lapis perlindungan keamanan aplikasi web:
    ```
    *(Halaman root otomatis mengarahkan ke `html/dashboard.html`.)*
 
-### Akun Uji Coba (Seeder Lokal)
-> Hanya untuk pengujian di lingkungan lokal (`APP_ENV=local`). Pastikan mengganti kredensial sebelum deployment produksi.
-
-| Peran | Email | Kata Sandi Default |
-| :--- | :--- | :--- |
-| **Donatur** | `donatur1@example.com` | `donatur123` |
-| **Donatur** | `donatur2@example.com` | `donatur123` |
-| **Admin** | `admin1@example.com` | `admin123` |
-
 ---
 
 ## Pengembang
