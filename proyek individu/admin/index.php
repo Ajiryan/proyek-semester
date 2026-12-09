@@ -11,9 +11,7 @@ header('Pragma: no-cache');
 require_once __DIR__ . '/../classes/AuthMiddleware.php';
 AuthMiddleware::startSecureSession();
 
-// =======================================================
 // 1. PROTEKSI AUTENTIKASI (401 -> Login) & OTORISASI ADMIN (403 Forbidden)
-// =======================================================
 $currentUser = AuthMiddleware::currentUser();
 if ($currentUser === null) {
     header('Location: login.php?error=unauthorized');
@@ -37,9 +35,7 @@ $flashSuccess = $_SESSION['flash_success'] ?? null;
 $flashError   = $_SESSION['flash_error'] ?? null;
 unset($_SESSION['flash_success'], $_SESSION['flash_error']);
 
-// =======================================================
 // 2. KONEKSI DATABASE & QUERY PEMANTAUAN DONASI
-// =======================================================
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../classes/DonasiRepository.php';
 
@@ -190,9 +186,7 @@ $firstDecisionVal = ($firstStatus === 'ditolak') ? 'ditolak' : 'disetujui';
 
     <div id="adminDrawerBackdrop" class="drawer-backdrop is-hidden" aria-hidden="true"></div>
 
-    <!-- =======================================================
-         WORKSPACE 3 KOLOM EDITORIAL-UTILITARIAN (100% TERISOLASI ADMIN)
-         ======================================================= -->
+    <!-- W -->
     <div class="admin-workspace" id="adminWorkspace">
 
         <!-- 1. SIDEBAR KIRI INTERAKTIF (FIXED ~242PX, #F5F4F0, TANPA LINK HALAMAN USER) -->

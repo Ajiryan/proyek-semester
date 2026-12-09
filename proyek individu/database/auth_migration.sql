@@ -1,9 +1,7 @@
--- =======================================================
 -- TUGAS 12: AUTHENTICATION & AUTHORIZATION MIGRATION & SEEDER
 -- Database: db_donasi_barang
 -- Role Resmi: ENUM('donatur', 'admin') NOT NULL DEFAULT 'donatur'
 -- Aman dijalankan berulang (Idempotent)
--- =======================================================
 
 CREATE DATABASE IF NOT EXISTS `db_donasi_barang`
 CHARACTER SET utf8mb4

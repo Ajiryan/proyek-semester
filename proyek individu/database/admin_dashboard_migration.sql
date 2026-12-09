@@ -1,9 +1,7 @@
--- =======================================================
 -- MIGRASI SINKRONISASI TABEL PEMANTAUAN & VERIFIKASI ADMIN
 -- Database: db_donasi_barang
 -- Status Donasi: ENUM('menunggu', 'disetujui', 'ditolak')
 -- Aman dijalankan berulang (Idempotent Migration)
--- =======================================================
 
 USE `db_donasi_barang`;
 

@@ -77,7 +77,7 @@ body {
     display: none !important;
 }
 
-/* ================= KONTAINER UTAMA SPLIT-SCREEN 50/50 ================= */
+/* KONTAINER UTAMA SPLIT-SCREEN 50/50 */
 .login-main-container {
     flex: 1;
     display: flex;
@@ -113,7 +113,7 @@ body {
     }
 }
 
-/* ================= PANEL KIRI (50%): VISUAL SHOWCASE & AUTO-CAROUSEL ================= */
+/* PANEL KIRI (50%): VISUAL SHOWCASE & AUTO-CAROUSEL */
 .login-showcase-panel {
     position: relative;
     background: radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.42) 0%, transparent 65%),
@@ -601,7 +601,7 @@ body {
     outline-offset: 3px;
 }
 
-/* ================= PANEL KANAN (50%): AREA FORM LOGIN & REGISTER ================= */
+/* PANEL KANAN (50%): AREA FORM LOGIN & REGISTER */
 .login-form-panel {
     background: #ffffff;
     padding: 2.65rem 3rem;
@@ -707,7 +707,7 @@ body {
     border: 1.5px solid #a7f3d0;
 }
 
-/* ================= INPUT FIELD DENGAN FLOATING LABEL (NOTCHED OUTLINE) ================= */
+/* INPUT FIELD DENGAN FLOATING LABEL (NOTCHED OUTLINE) */
 .form-group-field {
     margin-bottom: 1.1rem;
     position: relative;
@@ -1026,7 +1026,7 @@ body {
     transform: translateX(-3px);
 }
 
-/* ================= EXPANDING CIRCLE SUBMIT & LOADING OVERLAY ================= */
+/* EXPANDING CIRCLE SUBMIT & LOADING OVERLAY */
 .auth-submit-overlay {
     position: absolute;
     inset: 0;
@@ -1246,7 +1246,7 @@ body {
     letter-spacing: 0.02em;
 }
 
-/* ================= POPUP WINDOW STYLING (GOOGLE ACCOUNT CHOOSER) ================= */
+/* POPUP WINDOW STYLING (GOOGLE ACCOUNT CHOOSER) */
 .window-overlay-backdrop {
     display: none;
     position: fixed;
@@ -1585,7 +1585,7 @@ footer {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* ================= RESPONSIVITAS TABLET & MOBILE (< 768px) ================= */
+/* RESPONSIVITAS TABLET & MOBILE (< 768px) */
 @media (max-width: 900px) {
     .login-split-card {
         max-width: 860px;

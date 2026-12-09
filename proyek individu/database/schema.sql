@@ -1,8 +1,6 @@
--- =======================================================
 -- SQL SCHEMA PLATFORM DONASI & TANGGAP BENCANA
 -- Database: db_donasi_barang
 -- Disinkronkan untuk PHP Native (PDO) + MySQL / MariaDB
--- =======================================================
 
 CREATE DATABASE IF NOT EXISTS `db_donasi_barang`
 CHARACTER SET utf8mb4
@@ -93,11 +91,9 @@ CREATE TABLE `detail_donasi` (
 
 SET FOREIGN_KEY_CHECKS = 1;
 
--- =======================================================
 -- DATA AWAL / SEEDER PENGUJIAN
 -- Password default akun admin: 'admin123'
 -- Password default akun donatur contoh: 'donatur123'
--- =======================================================
 
 INSERT INTO `users` (`id`, `nama_lengkap`, `email`, `password`, `alamat`, `role`, `created_at`) VALUES
 (1, 'Administrator Pusat', 'admin1@example.com', '$2y$12$rlJpT19SLbot.M/eN.aXrOTKabZv0HK1GPo4DyG2S/Sc5oGdCSBt2', 'Mako BPBD Kota Tarakan', 'admin', NOW()),

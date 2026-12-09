@@ -1,9 +1,7 @@
-/* ==========================================================================
-   ADMIN WORKSPACE STYLESHEET — EDITORIAL-UTILITARIAN TECHNICAL SAAS
-   Lokasi: html/css/admin.css
-   Font Utama Serif: Rowan Variable (html/fonts/Rowan-Variable.ttf)
-   Tipografi dipertegas (Semi-Bold & Bold) agar tajam dan mudah terbaca.
-   ========================================================================== */
+/* ADMIN WORKSPACE STYLESHEET — EDITORIAL-UTILITARIAN TECHNICAL SAAS */
+/* Lokasi: html/css/admin.css */
+/* Font Utama Serif: Rowan Variable (html/fonts/Rowan-Variable.ttf) */
+/* Tipografi dipertegas (Semi-Bold & Bold) agar tajam dan mudah terbaca. */
 
 @font-face {
     font-family: 'Rowan';
@@ -94,9 +92,7 @@ svg {
     visibility: hidden;
 }
 
-/* ==========================================================================
-   1. STRUKTUR WORKSPACE 3 KOLOM
-   ========================================================================== */
+/* 1 */
 .admin-workspace {
     display: flex;
     align-items: stretch;
@@ -106,9 +102,7 @@ svg {
     gap: 0.5rem;
 }
 
-/* ==========================================================================
-   2. KOLOM 1 — SIDEBAR KIRI INTERAKTIF (FIXED ~242PX, #F5F4F0)
-   ========================================================================== */
+/* 2 */
 .admin-sidebar {
     inline-size: var(--sidebar-width);
     flex: 0 0 var(--sidebar-width);
@@ -351,9 +345,7 @@ svg {
     color: var(--bg-canvas);
 }
 
-/* ==========================================================================
-   3. SHELL KONTEN UTAMA (CANVAS TENGAH #FFFFFF + INSPECTOR KANAN #F9F8F6)
-   ========================================================================== */
+/* 3 */
 .admin-surface-shell {
     flex: 1;
     min-inline-size: 0;
@@ -670,9 +662,7 @@ svg {
     border-color: var(--text-primary);
 }
 
-/* ==========================================================================
-   4. GRID KARTU 3 KOLOM (SUBGRID + CONTAINER QUERIES)
-   ========================================================================== */
+/* 4 */
 .editorial-cards-section {
     flex: 1;
 }
@@ -888,9 +878,7 @@ svg {
     flex-shrink: 0;
 }
 
-/* ==========================================================================
-   5. STATUS BADGES (PILL MONOSPACE UPPERCASE BOLD)
-   ========================================================================== */
+/* 5 */
 .status-badge {
     display: inline-flex;
     align-items: center;
@@ -921,9 +909,7 @@ svg {
     color: var(--badge-neutral-text);
 }
 
-/* ==========================================================================
-   6. KOLOM 3 — PANEL DETAIL / INSPECTOR KANAN (FIXED ~336PX, #F9F8F6)
-   ========================================================================== */
+/* 6 */
 .admin-inspector {
     inline-size: var(--inspector-width);
     flex: 0 0 var(--inspector-width);
@@ -1387,9 +1373,7 @@ svg {
     text-decoration: underline;
 }
 
-/* ==========================================================================
-   7. MODAL PRATINJAU FOTO & TOAST & ALERT
-   ========================================================================== */
+/* 7 */
 .alert-box {
     padding: 0.8rem 1rem;
     border-radius: var(--radius-btn);
@@ -1608,9 +1592,7 @@ svg {
     transition: opacity 0.25s ease;
 }
 
-/* ==========================================================================
-   8. HALAMAN LOGIN ADMIN & 403 FORBIDDEN (admin/login.php)
-   ========================================================================== */
+/* 8 */
 .login-body {
     min-block-size: 100dvh;
     background-color: var(--bg-outer);
@@ -1784,9 +1766,7 @@ svg {
     text-decoration: underline;
 }
 
-/* ==========================================================================
-   9. RESPONSIVE BREAKPOINTS & SLIDE-OVER DRAWERS
-   ========================================================================== */
+/* 9 */
 .drawer-backdrop {
     position: fixed;
     inset: 0;

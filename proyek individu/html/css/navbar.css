@@ -1,9 +1,7 @@
-/* ==========================================================================
-   MODERN TOPBAR & CLICK-TRIGGERED MEGA-MENU DROPDOWN
-   (Digunakan bersama oleh dashboard.html, donasi.html, dan login.html)
-   - Palet warna proyek: Dark Slate Topbar (#090d18 / #0f172a) + Emerald Accent
-     (#10b981 / #34d399 / #059669) + Floating White Mega-Menu Card (#ffffff)
-   ========================================================================== */
+/* MODERN TOPBAR & CLICK-TRIGGERED MEGA-MENU DROPDOWN */
+/* (Digunakan bersama oleh dashboard.html, donasi.html, dan login.html) */
+/* - Palet warna proyek: Dark Slate Topbar (#090d18 / #0f172a) + Emerald Accent */
+/* (#10b981 / #34d399 / #059669) + Floating White Mega-Menu Card (#ffffff) */
 
 html {
     scroll-padding-top: calc(5.75rem + env(safe-area-inset-top, 0px));
@@ -55,7 +53,7 @@ header.site-topbar *::after {
     gap: 1.5rem;
 }
 
-/* ================= KIRI: LOGO / NAMA BRAND ================= */
+/* KIRI: LOGO / NAMA BRAND */
 .site-topbar .brand-container {
     display: inline-flex;
     align-items: center;
@@ -100,7 +98,7 @@ header.site-topbar *::after {
     font-weight: 800;
 }
 
-/* ================= KONTAINER COLLAPSE (TENGAH + KANAN) ================= */
+/* KONTAINER COLLAPSE (TENGAH + KANAN) */
 .site-nav-collapse {
     flex: 1;
     display: flex;
@@ -109,7 +107,7 @@ header.site-topbar *::after {
     min-width: 0;
 }
 
-/* ================= TENGAH: MENU NAVIGASI HORIZONTAL ================= */
+/* TENGAH: MENU NAVIGASI HORIZONTAL */
 .site-topbar .site-nav {
     margin-inline: auto;
 }
@@ -194,7 +192,7 @@ header.site-topbar *::after {
     opacity: 1;
 }
 
-/* ================= KANAN: TOMBOL AKSI SEKUNDER (OUTLINE) & PRIMER (SOLID) ================= */
+/* KANAN: TOMBOL AKSI SEKUNDER (OUTLINE) & PRIMER (SOLID) */
 .site-topbar-actions {
     display: inline-flex;
     align-items: center;
@@ -293,7 +291,7 @@ header.site-topbar *::after {
     flex-shrink: 0;
 }
 
-/* ================= PANEL MEGA-MENU DROPDOWN (CENTERED FLOATING CARD) ================= */
+/* PANEL MEGA-MENU DROPDOWN (CENTERED FLOATING CARD) */
 .mega-menu-panel {
     position: absolute;
     top: calc(100% + 0.65rem);
@@ -544,7 +542,7 @@ header.site-topbar *::after {
     pointer-events: auto;
 }
 
-/* ================= TOMBOL HAMBURGER MOBILE (HIDDEN DI DESKTOP) ================= */
+/* TOMBOL HAMBURGER MOBILE (HIDDEN DI DESKTOP) */
 .nav-hamburger-btn {
     display: none;
     appearance: none;
@@ -608,10 +606,8 @@ header.site-topbar *::after {
     outline-offset: 2px;
 }
 
-/* ==========================================================================
-   RESPONSIVE TABLET & MOBILE (< 960px):
-   Tombol Hamburger + Drawer / Accordion Rapi
-   ========================================================================== */
+/* RESPONSIVE TABLET & MOBILE (< 960px): */
+/* Tombol Hamburger + Drawer / Accordion Rapi */
 @media (max-width: 959px) {
     .site-topbar-inner {
         padding-block: 0.78rem;

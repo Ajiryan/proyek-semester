@@ -92,9 +92,7 @@ function simpanFotoBarang(?string $fotoInput): string {
 
 $method = $_SERVER['REQUEST_METHOD'];
 
-// =======================================================
 // METHOD GET: Riwayat Donasi Donatur (Ownership) atau Monitoring Admin
-// =======================================================
 if ($method === 'GET') {
     $mode = trim((string)($_GET['mode'] ?? ''));
 
@@ -209,9 +207,7 @@ if ($method === 'GET') {
     }
 }
 
-// =======================================================
 // METHOD POST: Pengajuan Donasi Baru oleh Pengguna Login
-// =======================================================
 if ($method === 'POST') {
     try {
         $raw = (string)file_get_contents('php://input');
@@ -370,9 +366,7 @@ if ($method === 'POST') {
     }
 }
 
-// =======================================================
 // METHOD PUT / PATCH: Donatur Mengubah Pengajuan Miliknya Sendiri (Ownership Check)
-// =======================================================
 if ($method === 'PUT' || $method === 'PATCH') {
     try {
         $payload = json_decode((string)file_get_contents('php://input'), true);
@@ -448,9 +442,7 @@ if ($method === 'PUT' || $method === 'PATCH') {
     }
 }
 
-// =======================================================
 // METHOD DELETE: Donatur Membatalkan Pengajuan Miliknya Sendiri (Ownership Check)
-// =======================================================
 if ($method === 'DELETE') {
     try {
         $payload = json_decode((string)file_get_contents('php://input'), true);

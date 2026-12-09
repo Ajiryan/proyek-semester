@@ -1,9 +1,7 @@
-/* ==========================================================================
-   DASHBOARD STYLESHEET — EDITORIAL-MODERN LAYOUT (EXISTING EMERALD PALETTE)
-   Lokasi: html/css/dashboard.css
-   Aturan: Mempertahankan 100% skema warna eksisting (Emerald, Slate, Multi-Theme)
-           dengan struktur tata letak editorial-modern 8 blok.
-   ========================================================================== */
+/* DASHBOARD STYLESHEET — EDITORIAL-MODERN LAYOUT (EXISTING EMERALD PALETTE) */
+/* Lokasi: html/css/dashboard.css */
+/* Aturan: Mempertahankan 100% skema warna eksisting (Emerald, Slate, Multi-Theme) */
+/* dengan struktur tata letak editorial-modern 8 blok. */
 
 :root {
     --font-main: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
@@ -174,9 +172,7 @@ main.editorial-dashboard-main {
     border-block-end-color: var(--c-dark);
 }
 
-/* ==========================================================================
-   BLOK 2: HERO / HEADER BANNER BERBINGKAI (Framed Rounded Card 2 Kolom)
-   ========================================================================== */
+/* B */
 .bmkg-hero-card {
     background: linear-gradient(145deg, #ffffff 0%, #f8fafc 60%, #f0fdf4 100%);
     border: 1px solid var(--c-border);
@@ -531,9 +527,7 @@ main.editorial-dashboard-main {
     transform: scale(1.015);
 }
 
-/* ==========================================================================
-   BLOK 3: RINGKASAN & STATISTIK UTAMA (Asymmetric 2-Col + 3 KPI Metrics Row)
-   ========================================================================== */
+/* B */
 .editorial-overview-section {
     display: flex;
     flex-direction: column;
@@ -592,9 +586,7 @@ main.editorial-dashboard-main {
     margin-inline-start: 28%;
 }
 
-/* ==========================================================================
-   BLOK 4: GRID DATA / KARTU BERITA BENCANA (Asymmetric & Filterable Grid)
-   ========================================================================== */
+/* B */
 .editorial-news-section {
     display: flex;
     flex-direction: column;
@@ -920,9 +912,7 @@ main.editorial-dashboard-main {
     color: var(--c-primary-hover);
 }
 
-/* ==========================================================================
-   BLOK 5: DAFTAR INFORMASI INTERAKTIF (Numbered Accordion 01-04)
-   ========================================================================== */
+/* B */
 .editorial-accordion-section {
     padding-block: 1rem;
 }
@@ -1117,9 +1107,7 @@ main.editorial-dashboard-main {
     border: 1px solid var(--c-border);
 }
 
-/* ==========================================================================
-   BLOK 6: ALUR / LANGKAH PROSES PANDUAN BERDONASI (4-Column Step Grid)
-   ========================================================================== */
+/* B */
 .box-panduan {
     background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 65%, #ecfdf5 100%);
     border: 1.5px solid var(--c-primary-border);
@@ -1227,9 +1215,7 @@ main.editorial-dashboard-main {
     margin: 0;
 }
 
-/* ==========================================================================
-   BLOK 7: BLOK HIGHLIGHT / KUTIPAN KOMITMEN KEMANUSIAAN
-   ========================================================================== */
+/* B */
 .editorial-quote-card {
     background: linear-gradient(135deg, #064e3b 0%, #065f46 52%, #047857 100%);
     border: 1px solid rgba(167, 243, 208, 0.35);
@@ -1313,9 +1299,7 @@ main.editorial-dashboard-main {
     color: #a7f3d0;
 }
 
-/* ==========================================================================
-   BLOK 8: KONTAINER FORM / AKSI INTERAKTIF (Framed Form Card 2 Kolom)
-   ========================================================================== */
+/* B */
 .framed-form-card {
     background: #ffffff;
     border: 1.5px solid var(--c-primary-border);
@@ -1482,9 +1466,7 @@ main.editorial-dashboard-main {
     color: var(--c-muted);
 }
 
-/* ==========================================================================
-   FOOTER EDITORIAL
-   ========================================================================== */
+/* F */
 footer.editorial-footer {
     background: var(--c-dark);
     color: #94a3b8;
@@ -1542,9 +1524,7 @@ footer.editorial-footer {
     color: #ffffff;
 }
 
-/* ==========================================================================
-   RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
-   ========================================================================== */
+/* R */
 @media (max-width: 68em) {
     .bmkg-hero-card {
         grid-template-columns: 1fr;
@@ -1625,10 +1605,8 @@ footer.editorial-footer {
     }
 }
 
-/* ==========================================================================
-   OPTIMASI RENDERING MULTI-DEVICE (MENGURANGI STYLE & LAYOUT / TBT)
-   Melewati perhitungan layout untuk seksi di bawah layar hingga digulir.
-   ========================================================================== */
+/* OPTIMASI RENDERING MULTI-DEVICE (MENGURANGI STYLE & LAYOUT / TBT) */
+/* Melewati perhitungan layout untuk seksi di bawah layar hingga digulir. */
 .editorial-overview-section,
 .editorial-news-section,
 .editorial-accordion-section,
