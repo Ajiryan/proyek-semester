@@ -880,7 +880,65 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.form-update-donasi').forEach(bindUpdateFormSubmit);
 
-    // 8B. Handler Hapus Riwayat Kotak Donasi (Kartu & Inspector Kanan)
+    // 8B. Modal Konfirmasi Hapus Kustom (YES / NO) & Handler Hapus Riwayat Kotak Donasi
+    const modalConfirmDelete = document.getElementById('modalConfirmDelete');
+    const modalDeleteKode = document.getElementById('modalDeleteKode');
+    const modalDeleteBarang = document.getElementById('modalDeleteBarang');
+    const modalDeleteDonor = document.getElementById('modalDeleteDonor');
+    const btnConfirmDeleteYes = document.getElementById('btnConfirmDeleteYes');
+    const btnConfirmDeleteNo = document.getElementById('btnConfirmDeleteNo');
+    const btnCloseModalDelete = document.getElementById('btnCloseModalDelete');
+
+    let pendingDeleteResolver = null;
+
+    function resolveDeleteModal(answer) {
+        if (modalConfirmDelete) {
+            modalConfirmDelete.classList.add('is-hidden');
+        }
+        if (typeof pendingDeleteResolver === 'function') {
+            const fn = pendingDeleteResolver;
+            pendingDeleteResolver = null;
+            fn(Boolean(answer));
+        }
+    }
+
+    function askDeleteConfirmation({ kode, barang, donor }) {
+        if (!modalConfirmDelete) {
+            return Promise.resolve(false);
+        }
+        if (modalDeleteKode) modalDeleteKode.textContent = kode;
+        if (modalDeleteBarang) modalDeleteBarang.textContent = barang;
+        if (modalDeleteDonor) modalDeleteDonor.textContent = `Pengirim: ${donor}`;
+        modalConfirmDelete.classList.remove('is-hidden');
+        if (btnConfirmDeleteNo) btnConfirmDeleteNo.focus();
+
+        return new Promise((resolve) => {
+            pendingDeleteResolver = resolve;
+        });
+    }
+
+    if (btnConfirmDeleteYes) {
+        btnConfirmDeleteYes.addEventListener('click', () => resolveDeleteModal(true));
+    }
+    if (btnConfirmDeleteNo) {
+        btnConfirmDeleteNo.addEventListener('click', () => resolveDeleteModal(false));
+    }
+    if (btnCloseModalDelete) {
+        btnCloseModalDelete.addEventListener('click', () => resolveDeleteModal(false));
+    }
+    if (modalConfirmDelete) {
+        modalConfirmDelete.addEventListener('click', (e) => {
+            if (e.target === modalConfirmDelete) {
+                resolveDeleteModal(false);
+            }
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalConfirmDelete && !modalConfirmDelete.classList.contains('is-hidden')) {
+            resolveDeleteModal(false);
+        }
+    });
+
     async function handleDeleteDonasi(triggerBtn) {
         const donasiId = String(triggerBtn.getAttribute('data-id') || '0');
         if (!donasiId || donasiId === '0') {
@@ -892,9 +950,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const barang = triggerBtn.getAttribute('data-barang') || 'pengajuan ini';
         const donor = triggerBtn.getAttribute('data-donor') || 'Donatur';
 
-        const confirmed = window.confirm(
-            `Hapus permanen riwayat donasi ${kode} (${barang} dari ${donor})?\nTindakan ini tidak dapat dibatalkan.`
-        );
+        const confirmed = await askDeleteConfirmation({ kode, barang, donor });
         if (!confirmed) return;
 
         const safeId = CSS.escape(donasiId);
