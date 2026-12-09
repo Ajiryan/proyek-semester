@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel administrator verifikasi dan pemantauan donasi barang tanggap bencana Kota Tarakan.">
+    <title>Verifikasi Donasi &mdash; Admin Peduli</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23047857'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&amp;display=swap" rel="stylesheet">
+    </noscript>
+
+    <link rel="stylesheet" href="css/lenis.css">
+    <link rel="stylesheet" href="css/admin.css?v=20261126_2btn">
+</head>
+<body class="admin-app auth-checking" data-page="admin-html">
+
+    <!-- TAMPILAN 403 FORBIDDEN JIKA NON-ADMIN MENCOBA MENGAKSES HALAMAN ADMIN -->
+    <section id="adminForbiddenView" class="login-body is-hidden" aria-labelledby="forbiddenHeading">
+        <div class="login-wrapper">
+            <div class="login-card text-center">
+                <div class="alert-box alert-danger" role="alert">
+                    <strong>403 FORBIDDEN &mdash; AKSES DITOLAK</strong>
+                </div>
+                <h2 id="forbiddenHeading" class="panel-title">Otorisasi Khusus Administrator</h2>
+                <p class="panel-desc">Halaman ini terisolasi hanya untuk akun Administrator Resmi.</p>
+                <div class="login-footer">
+                    <a href="login.html">&larr; MASUK DENGAN AKUN ADMINISTRATOR</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BACKDROP DRAWER UNTUK MOBILE / TABLET -->
+    <div id="adminDrawerBackdrop" class="drawer-backdrop is-hidden" aria-hidden="true"></div>
+
+    <!-- =======================================================
+         WORKSPACE 3 KOLOM EDITORIAL-UTILITARIAN (100% TERISOLASI ADMIN)
+         ======================================================= -->
+    <div class="admin-workspace" id="adminWorkspace">
+
+        <!-- 1. SIDEBAR KIRI INTERAKTIF (FIXED ~242PX, #F5F4F0, TANPA LINK HALAMAN USER) -->
+        <aside class="admin-sidebar" id="adminSidebar" aria-label="Sidebar Navigasi Admin">
+            <div class="sidebar-brand">
+                <a href="admin.html" class="brand-serif-link">Admin Peduli</a>
+                <button type="button" class="sidebar-collapse-icon" id="btnCloseSidebarMobile" aria-label="Tutup panel navigasi">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="2" stroke-width="1.6"></rect>
+                        <line x1="9" y1="4" x2="9" y2="20" stroke-width="1.6"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="sidebar-menu" aria-label="Menu Section Administrator">
+                <!-- Grup 1: PEMANTAUAN -->
+                <div class="nav-group">
+                    <div class="nav-group-header">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" stroke-width="1.6"></circle>
+                            <polyline points="10 8 16 12 10 16" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                        </svg>
+                        <span class="menu-label">PEMANTAUAN</span>
+                    </div>
+                    <button type="button" class="sidebar-item" data-admin-section="overview" data-status-filter="ALL" data-label="RINGKASAN-DATA">
+                        <span class="sidebar-item-label-wrap">
+                            <span class="sidebar-item-text">RINGKASAN DATA</span>
+                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
+                        </span>
+                        <span class="sidebar-meta-num" id="cardTotalTransaksi">0</span>
+                    </button>
+                    <button type="button" class="sidebar-item" data-admin-section="activity-log" data-status-filter="ALL" data-label="RIWAYAT-VERIFIKASI">
+                        <span class="sidebar-item-label-wrap">
+                            <span class="sidebar-item-text">RIWAYAT VERIFIKASI</span>
+                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
+                        </span>
+                    </button>
+                    <button type="button" class="sidebar-item" data-admin-section="unit-value" data-status-filter="ALL" data-label="JUMLAH-UNIT">
+                        <span class="sidebar-item-label-wrap">
+                            <span class="sidebar-item-text">JUMLAH &amp; UNIT</span>
+                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
+                        </span>
+                        <span class="sidebar-meta-num" id="cardTotalUnit">0</span>
+                    </button>
+                </div>
+
+                <!-- Grup 2: DATA ISIAN FORM (Sesuai 3 Bagian Form Ketikan Donatur) -->
+                <div class="nav-group">
+                    <div class="nav-group-header">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="9" y="3" width="6" height="5" rx="1" stroke-width="1.6"></rect>
+                            <rect x="3" y="15" width="6" height="5" rx="1" stroke-width="1.6"></rect>
+                            <rect x="15" y="15" width="6" height="5" rx="1" stroke-width="1.6"></rect>
+                            <path d="M12 8v4M6 15v-3h12v3" stroke-width="1.6" stroke-linecap="round"></path>
+                        </svg>
+                        <span class="menu-label">DATA ISIAN FORM</span>
+                    </div>
+                    <button type="button" class="sidebar-item" data-admin-section="posko" data-status-filter="ALL" data-label="DATA-PENGIRIM">
+                        <span class="sidebar-item-label-wrap">
+                            <span class="sidebar-item-text">DATA PENGIRIM</span>
+                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
+                        </span>
+                    </button>
+                    <button type="button" class="sidebar-item" data-admin-section="logistik" data-status-filter="ALL" data-label="RINCIAN-BARANG">
+                        <span class="sidebar-item-label-wrap">
+                            <span class="sidebar-item-text">RINCIAN BARANG</span>
+                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
+                        </span>
+                    </button>
+                    <button type="button" class="sidebar-item" data-admin-section="jadwal" data-status-filter="ALL" data-label="POSKO-JADWAL">
+                        <span class="sidebar-item-label-wrap">
+                            <span class="sidebar-item-text">POSKO &amp; JADWAL</span>
+                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Grup 3: KONTROL STATUS (Keputusan Status Tersinkron dengan Panel Kanan) -->
+                <div class="nav-group">
+                    <div class="nav-group-header">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" stroke-width="1.6"></circle>
+                            <path d="M9.5 12h5M12.5 9.5L15 12l-2.5 2.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                        <span class="menu-label">KONTROL STATUS</span>
+                    </div>
+                    <button type="button" class="sidebar-item" data-admin-section="menunggu" data-status-filter="menunggu" data-label="MENUNGGU">
+                        <span class="sidebar-item-label-wrap">
+                            <span class="sidebar-item-text">MENUNGGU</span>
+                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
+                        </span>
+                        <span class="sidebar-meta-num" id="sidebarPendingCount">0</span>
+                    </button>
+                    <button type="button" class="sidebar-item" data-admin-section="disetujui" data-status-filter="disetujui" data-label="DISETUJUI" data-sync-decision="disetujui">
+                        <span class="sidebar-item-label-wrap">
+                            <span class="sidebar-item-text">DISETUJUI</span>
+                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
+                        </span>
+                        <span class="sidebar-meta-num" id="cardTotalDisetujui">0</span>
+                    </button>
+                    <button type="button" class="sidebar-item" data-admin-section="ditolak" data-status-filter="ditolak" data-label="DITOLAK" data-sync-decision="ditolak">
+                        <span class="sidebar-item-label-wrap">
+                            <span class="sidebar-item-text">DITOLAK</span>
+                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
+                        </span>
+                        <span class="sidebar-meta-num" id="cardTotalDitolak">0</span>
+                    </button>
+                    <button type="button" class="sidebar-item active" aria-current="page" data-admin-section="verifikasi" data-status-filter="ALL" data-label="VERIFIKASI">
+                        <span class="sidebar-item-label-wrap">
+                            <span class="sidebar-item-text terminal-active-path">../VERIFIKASI</span>
+                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
+                        </span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Info Profil Admin di Paling Bawah Sidebar -->
+            <div class="sidebar-footer">
+                <div class="user-profile-badge">
+                    <div class="avatar-circle" id="sidebarAdminAvatar" aria-hidden="true">A</div>
+                    <div class="user-info">
+                        <strong class="user-name" id="sidebarAdminName">Hi, Admin</strong>
+                        <span class="user-role" id="sidebarAdminEmail">admin1@example.com</span>
+                    </div>
+                </div>
+                <button type="button" class="btn-logout btn-logout-action" title="Keluar dari sesi admin" aria-label="Keluar dari sesi admin">
+                    <span>KELUAR</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- SHELL UTAMA: CANVAS TENGAH + INSPECTOR KANAN -->
+        <div class="admin-surface-shell" id="adminSurfaceShell">
+
+            <!-- 2. AREA KONTEN UTAMA (TENGAH, FLUID, #FFFFFF) -->
+            <div class="admin-main-wrapper">
+
+                <!-- Bar Utilitarian Mobile/Tablet -->
+                <header class="admin-mobile-bar">
+                    <button type="button" class="btn-toggle-sidebar" id="btnToggleSidebar" aria-label="Buka menu navigasi">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <span>MENU</span>
+                    </button>
+
+                    <span class="mobile-bar-status">ADMIN: <strong id="topbarAdminName">Administrator</strong></span>
+
+                    <button type="button" class="btn-toggle-inspector" id="btnToggleInspectorMobile" aria-label="Buka panel detail item">
+                        <span>DETAIL ITEM</span>
+                    </button>
+                </header>
+
+                <!-- KONTEN UTAMA -->
+                <main class="admin-content-area">
+
+                    <!-- Header Editorial Dinamis Sesuai Section Sidebar -->
+                    <div class="editorial-page-header">
+                        <div class="editorial-header-copy">
+                            <p class="editorial-breadcrumb" id="sectionBreadcrumb">KONTROL STATUS <span>/</span> VERIFIKASI DONASI</p>
+                            <h1 class="editorial-h1" id="panelDonasiTitle">Verifikasi Donasi</h1>
+                            <p class="editorial-subtitle" id="sectionSubtitle">Paket logistik bantuan yang diajukan donatur ke posko darurat. Keputusan verifikasi diatur per pengajuan di panel detail kanan.</p>
+                        </div>
+                        <div class="editorial-header-actions">
+                            <button type="button" id="btnRefreshAdminData" class="btn-cta-primary">
+                                <span>SINKRONKAN DATA POSKO</span>
+                                <span aria-hidden="true">&#8599;</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bar Kontekstual Ringkasan Isian Form Donasi (Tanpa Pilihan Posko Dummy) -->
+                    <div class="section-context-bar" id="sectionContextBar">
+                        <div class="context-metrics-row" id="contextMetricsRow">
+                            <div class="context-metric-pill">
+                                <span class="context-metric-label">TOTAL PENGAJUAN:</span>
+                                <strong class="context-metric-val" id="ctxTotalPengajuan">0</strong>
+                            </div>
+                            <div class="context-metric-pill">
+                                <span class="context-metric-label">TOTAL UNIT BARANG:</span>
+                                <strong class="context-metric-val" id="ctxTotalUnit">0</strong>
+                            </div>
+                            <div class="context-metric-pill">
+                                <span class="context-metric-label">MENUNGGU VERIFIKASI:</span>
+                                <strong class="context-metric-val" id="ctxTotalMenunggu">0</strong>
+                            </div>
+                        </div>
+                        <span class="status-badge badge-status-pending" id="ctxModeBadge">MODE: VERIFIKASI DONASI</span>
+                    </div>
+
+                    <!-- Filter Bar: Tab Filter Horizontal dengan Angka Inline di Kiri & Input Pencarian Minimalis di Kanan -->
+                    <div class="editorial-filter-bar">
+                        <div class="filter-tabs-list" role="tablist" aria-label="Filter Status Pengajuan Donasi">
+                            <button type="button" role="tab" class="filter-tab-item active" aria-selected="true" data-status-tab="ALL">
+                                <span>SEMUA</span>
+                                <span class="tab-dot" aria-hidden="true">&middot;</span>
+                                <span class="tab-count" id="tabCountAll">0</span>
+                            </button>
+                            <button type="button" role="tab" class="filter-tab-item" aria-selected="false" data-status-tab="disetujui">
+                                <span>DISETUJUI</span>
+                                <span class="tab-dot" aria-hidden="true">&middot;</span>
+                                <span class="tab-count" id="tabCountApproved">0</span>
+                            </button>
+                            <button type="button" role="tab" class="filter-tab-item" aria-selected="false" data-status-tab="ditolak">
+                                <span>DITOLAK</span>
+                                <span class="tab-dot" aria-hidden="true">&middot;</span>
+                                <span class="tab-count" id="tabCountRejected">0</span>
+                            </button>
+                            <button type="button" role="tab" class="filter-tab-item" aria-selected="false" data-status-tab="menunggu">
+                                <span>MENUNGGU</span>
+                                <span class="tab-dot" aria-hidden="true">&middot;</span>
+                                <span class="tab-count" id="tabCountPending">0</span>
+                            </button>
+                        </div>
+
+                        <search aria-label="Filter dan Pencarian Pengajuan Donasi" class="editorial-search-region">
+                            <form action="admin.html" method="GET" class="panel-controls" id="filterFormAdmin">
+                                <div class="search-input-box">
+                                    <label for="searchDonaturInput" class="visually-hidden">Cari pengirim, barang, atau posko</label>
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <circle cx="11" cy="11" r="7" stroke-width="1.8"></circle>
+                                        <path stroke-linecap="round" stroke-width="1.8" d="M20 20l-4-4"></path>
+                                    </svg>
+                                    <input type="search" id="searchDonaturInput" name="q" placeholder="Cari pengirim, barang, posko..." autocorrect="off" autocapitalize="none" spellcheck="false" class="form-search">
+                                </div>
+
+                                <div class="visually-hidden">
+                                    <label for="filterStatusDonasi">Filter Status Donasi</label>
+                                    <select id="filterStatusDonasi" name="status" class="form-select-filter">
+                                        <option value="ALL">Semua Status</option>
+                                        <option value="menunggu">Menunggu</option>
+                                        <option value="disetujui">Disetujui</option>
+                                        <option value="ditolak">Ditolak</option>
+                                    </select>
+                                    <button type="submit">Terapkan Filter</button>
+                                </div>
+                            </form>
+                        </search>
+                    </div>
+
+                    <span id="cardTotalMenunggu" class="visually-hidden">0</span>
+
+                    <!-- GRID KARTU 3 KOLOM -->
+                    <section class="editorial-cards-section" aria-label="Daftar Kartu Pengajuan Donasi">
+                        <div id="donasiCardGrid" class="donasi-card-grid">
+                            <article class="donasi-card donasi-card-empty">
+                                <div class="card-strip">
+                                    <span class="strip-category">SYSTEM</span>
+                                    <span class="strip-meta">MEMUAT DATA...</span>
+                                </div>
+                                <div class="card-main-body">
+                                    <div class="card-title-row">
+                                        <div class="card-icon-box" aria-hidden="true">
+                                            <span>&middot;&middot;&middot;</span>
+                                        </div>
+                                        <div class="card-heading-group">
+                                            <h3 class="card-item-title">Memuat Pengajuan Donasi</h3>
+                                            <p class="card-item-subtitle">Menghubungkan ke basis data posko...</p>
+                                        </div>
+                                    </div>
+                                    <p class="card-item-desc">Mohon tunggu sebentar sementara daftar pengajuan logistik dimuat.</p>
+                                </div>
+                                <footer class="card-footer-row">
+                                    <span class="status-badge badge-status-pending">&bull; LOADING</span>
+                                    <span class="card-footer-meta">SYNCING</span>
+                                </footer>
+                            </article>
+                        </div>
+                    </section>
+
+                </main>
+            </div>
+
+            <!-- 3. PANEL DETAIL / INSPECTOR KANAN (FIXED ~336PX, #F9F8F6) -->
+            <aside class="admin-inspector" id="adminInspector" aria-label="Panel Detail Pengajuan Terpilih">
+                <div class="inspector-top-bar">
+                    <span class="inspector-eyebrow">PENGAJUAN TERPILIH</span>
+                    <button type="button" class="inspector-close-btn" id="btnCloseInspector" aria-label="Tutup panel detail">&times;</button>
+                </div>
+
+                <!-- Header Item Terpilih (Thumbnail + Judul Serif Rowan Bold) -->
+                <div class="inspector-hero">
+                    <div class="inspector-icon-box" id="inspectorIconBox">
+                        <img id="inspectorThumbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Thumbnail barang donasi" class="inspector-thumb-img is-hidden">
+                        <span id="inspectorIconFallback" class="inspector-icon-fallback" aria-hidden="true">DNS</span>
+                    </div>
+                    <div class="inspector-hero-text">
+                        <h2 class="inspector-serif-title" id="inspectorItemTitle">Pilih Pengajuan</h2>
+                        <p class="inspector-sub-meta" id="inspectorItemSubtitle">Klik salah satu kartu di kiri</p>
+                    </div>
+                </div>
+
+                <!-- Banner Notifikasi Status / Catatan Admin -->
+                <div class="inspector-alert-box alert-neutral" id="inspectorAlertBox">
+                    <p class="inspector-alert-label" id="inspectorAlertTitle">&bull; STATUS PENGAJUAN</p>
+                    <p class="inspector-alert-desc" id="inspectorAlertDesc">Pilih salah satu kartu pengajuan donasi untuk meninjau rincian barang dan menyimpan keputusan verifikasi.</p>
+                </div>
+
+                <!-- Form Keputusan Status Interaktif (Hanya 2 Tombol: Disetujui & Ditolak) -->
+                <form action="../admin/update_status.php" method="POST" class="form-update-donasi inspector-form" id="inspectorUpdateForm" data-donasi-id="0" aria-label="Form keputusan verifikasi pengajuan">
+                    <input type="hidden" name="csrf_token" id="inspectorCsrfInput" value="">
+                    <input type="hidden" name="donasi_id" id="inspectorDonasiIdInput" value="">
+                    <input type="hidden" name="status" id="inspectorStatusInput" value="disetujui">
+
+                    <div class="inspector-form-grid">
+                        <div class="update-field-group">
+                            <span class="update-field-label">KEPUTUSAN STATUS</span>
+                            <div class="decision-switch-grid" role="group" aria-label="Pilih Keputusan Status Verifikasi">
+                                <button type="submit" name="status_btn" value="disetujui" class="decision-option-btn is-active" id="btnDecisionApprove" data-decision-val="disetujui">
+                                    <span class="decision-label-text">../DISETUJUI</span>
+                                    <span class="decision-cursor" aria-hidden="true">&#9608;</span>
+                                </button>
+                                <button type="submit" name="status_btn" value="ditolak" class="decision-option-btn" id="btnDecisionReject" data-decision-val="ditolak">
+                                    <span class="decision-label-text">DITOLAK</span>
+                                    <span class="decision-cursor" aria-hidden="true">&#9608;</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Bagian Rincian Isian Ketikan Form Donasi (Bagian 02 & 03 Form) -->
+                <div class="inspector-section">
+                    <h3 class="inspector-section-label">RINCIAN BARANG &amp; TUJUAN (KETIKAN FORM)</h3>
+
+                    <div class="inspector-mini-card">
+                        <div class="mini-card-avatar" aria-hidden="true">P</div>
+                        <div class="mini-card-copy">
+                            <strong id="inspectorPoskoName">-</strong>
+                            <span id="inspectorPoskoKota">POSKO TUJUAN (KETIKAN DONATUR)</span>
+                        </div>
+                        <span class="status-badge badge-status-pending" id="inspectorStatusBadge">MENUNGGU</span>
+                    </div>
+
+                    <div class="inspector-mini-card">
+                        <div class="mini-card-avatar" aria-hidden="true">Q</div>
+                        <div class="mini-card-copy">
+                            <strong id="inspectorQtyInfo">0 unit</strong>
+                            <span id="inspectorEtaInfo">ESTIMASI TANGGAL PENGIRIMAN</span>
+                        </div>
+                        <span class="status-badge badge-status-pending" id="inspectorCodeBadge">DNS-0000</span>
+                    </div>
+                </div>
+
+                <!-- Daftar Identitas Pengirim (Bagian 01 Form) & Riwayat Audit -->
+                <div class="inspector-section">
+                    <h3 class="inspector-section-label">IDENTITAS PENGIRIM &amp; SPESIFIKASI</h3>
+
+                    <dl class="inspector-kv-list">
+                        <div class="kv-row">
+                            <dt>Nama Donatur</dt>
+                            <dd id="inspectorDonorName">-</dd>
+                        </div>
+                        <div class="kv-row">
+                            <dt>Email / Gmail</dt>
+                            <dd id="inspectorDonorEmail">-</dd>
+                        </div>
+                        <div class="kv-row">
+                            <dt>Alamat Pengirim</dt>
+                            <dd id="inspectorDonorAddress">-</dd>
+                        </div>
+                        <div class="kv-row">
+                            <dt>Spesifikasi</dt>
+                            <dd id="inspectorSpecText">-</dd>
+                        </div>
+                        <div class="kv-row">
+                            <dt>Dipantau Oleh</dt>
+                            <dd id="inspectorAdminName">BELUM DIPANTAU</dd>
+                        </div>
+                        <div class="kv-row">
+                            <dt>Waktu Update</dt>
+                            <dd id="inspectorUpdatedTime">-</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- Footer Inspector: Tautan Aksi Sekunder -->
+                <div class="inspector-footer">
+                    <button type="button" class="inspector-footer-link btn-proof-preview" id="btnInspectorOpenPhoto" data-img="" data-donor="" data-barang="" data-posko="" data-kode="">
+                        <span>LIHAT BUKTI FOTO BARANG</span>
+                        <span aria-hidden="true">&#8599;</span>
+                    </button>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- MODAL PRATINJAU FOTO BARANG DONASI -->
+    <div id="modalBuktiTransfer" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitleProof">
+        <div class="modal-window">
+            <div class="modal-header">
+                <div>
+                    <p class="editorial-breadcrumb">INSPECTOR <span>/</span> BUKTI FOTO FISIK</p>
+                    <h3 id="modalTitleProof" class="modal-title">Pratinjau Foto Kondisi Barang</h3>
+                    <p class="modal-subtitle">Kode Pengajuan: <strong id="modalKodeDonasi">-</strong></p>
+                </div>
+                <button type="button" class="modal-btn-close" id="btnCloseModalProof" aria-label="Tutup Pratinjau">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-image-wrapper">
+                    <img id="modalImgProof" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Foto Barang Donasi" class="modal-proof-img">
+                </div>
+                <div class="modal-details-bar">
+                    <div class="modal-detail-item">
+                        <span>PENGIRIM</span>
+                        <strong id="modalDonorName">-</strong>
+                    </div>
+                    <div class="modal-detail-item">
+                        <span>BARANG &amp; JUMLAH</span>
+                        <strong id="modalBarangInfo">-</strong>
+                    </div>
+                    <div class="modal-detail-item">
+                        <span>POSKO TUJUAN</span>
+                        <strong id="modalPoskoInfo">-</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <a id="btnBukaGambarTab" href="admin.html" target="_blank" rel="noopener noreferrer" class="btn-open-tab">
+                    BUKA UKURAN PENUH &#8599;
+                </a>
+                <button type="button" class="btn-close-secondary" id="btnCloseModalProofBottom">TUTUP</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFIKASI STATUS LIVE -->
+    <div id="toastContainer" class="toast-stack" role="status" aria-live="polite"></div>
+
+    <script src="js/lenis.min.js"></script>
+    <script src="js/smooth-scroll.js"></script>
+    <script src="js/admin.js?v=20261126_idmenu"></script>
+</body>
+</html>
