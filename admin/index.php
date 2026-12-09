@@ -712,7 +712,7 @@ $firstDecisionVal = ($firstStatus === 'ditolak') ? 'ditolak' : 'disetujui';
             </div>
             <div class="modal-footer modal-footer-confirm">
                 <button type="button" class="btn-confirm-no" id="btnConfirmDeleteNo">NO</button>
-                <button type="button" class="btn-confirm-yes" id="btnConfirmDeleteYes">YES, HAPUS</button>
+                <button type="button" class="btn-confirm-yes" id="btnConfirmDeleteYes">YES</button>
             </div>
         </div>
     </div>
