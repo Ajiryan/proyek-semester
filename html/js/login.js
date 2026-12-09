@@ -510,6 +510,11 @@
     function persistClientSessionAndRedirect(user) {
       const role = user.role || 'donatur';
       sessionStorage.setItem('userRole', role);
+      if (role === 'admin') {
+        sessionStorage.setItem('admin_tab_verified', '1');
+      } else {
+        sessionStorage.removeItem('admin_tab_verified');
+      }
       localStorage.setItem('isLoggedIn', 'true');
       localStorage.setItem('userRole', role);
       localStorage.setItem('userName', user.nama_lengkap || user.nama || '');
@@ -521,7 +526,7 @@
       }
 
       const target = getSafeRedirectUrl(user.redirect_url || (role === 'admin' ? 'admin.html' : 'donasi.html'), role);
-      window.location.href = target;
+      window.location.replace(target);
     }
 
     async function authenticateWithGoogleAccount(namaLengkap, email, fotoProfil) {

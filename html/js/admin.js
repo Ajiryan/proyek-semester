@@ -1277,6 +1277,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // 10. Pemuatan Data & Proteksi Sesi Server + Anti-History/BFCache untuk html/admin.html
     let hasVerifiedAdminSession = false;
 
+    function hasValidAdminTabGate() {
+        try {
+            return sessionStorage.getItem('admin_tab_verified') === '1';
+        } catch (e) {
+            return false;
+        }
+    }
+
     function purgeAdminDomAndHide() {
         document.body.classList.add('auth-checking');
         const grid = document.getElementById('donasiCardGrid');
@@ -1285,6 +1293,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function loadAdminDashboardData() {
+        // Tolak otomatis jika halaman dibuka langsung dari History browser / tab baru tanpa login di tab ini
+        if (!hasValidAdminTabGate()) {
+            hasVerifiedAdminSession = false;
+            purgeAdminDomAndHide();
+            window.location.replace('login.html?redirect=admin.html&error=unauthenticated');
+            return;
+        }
+
         try {
             const res = await fetch(`../api/donasi.php?mode=admin&_ts=${Date.now()}`, {
                 method: 'GET',
