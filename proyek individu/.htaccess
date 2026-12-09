@@ -1,0 +1,54 @@
+# Hardening Keamanan Apache - Platform Donasi & Tanggap Bencana
+Options -Indexes
+
+# 1. Blokir akses HTTP langsung ke direktori internal server
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:config|classes|database|vendor|\.git)(?:/|$) - [F,L,NC]
+</IfModule>
+
+# 2. Blokir akses publik ke file konfigurasi, migrasi SQL, dan manifes dependensi
+<FilesMatch "^(\.env(\..+)?|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|\.gitignore)$|\.(sql|log|bak|ini|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 3. Security Headers Dasar (OWASP A02:2025 Security Misconfiguration)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Content-Security-Policy "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), geolocation=(), microphone=()"
+    Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+</IfModule>
+
+# 4. Optimasi Performa: Cache Aset Statis & Kompresi GZIP (Tugas 14)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType font/ttf "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|jpg|jpeg|png|webp|gif|svg|ico|woff2|ttf)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript text/javascript application/json image/svg+xml
+</IfModule>
