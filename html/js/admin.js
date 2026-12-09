@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let currentCsrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-    let currentAdminSection = 'verifikasi';
+    let currentAdminSection = 'form-pengisian';
 
     const STATUS_META = {
         menunggu: {
@@ -58,75 +58,19 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const SECTION_CONFIG = {
-        overview: {
-            group: 'PEMANTAUAN',
-            crumb: 'RINGKASAN DATA',
-            title: 'Ringkasan Data Pengajuan Donasi',
-            subtitle: 'Ikhtisar menyeluruh seluruh pengajuan barang bantuan, total unit barang, dan status verifikasi.',
-            modeLabel: 'MODE: RINGKASAN DATA'
+        'form-pengisian': {
+            group: 'MENU ADMIN',
+            crumb: 'FORM PENGISIAN',
+            title: 'Form Pengisian Donasi',
+            subtitle: 'Seluruh data isian form pengajuan donasi barang bantuan dari donatur. Keputusan verifikasi diatur per pengajuan di panel detail kanan.',
+            modeLabel: 'MODE: FORM PENGISIAN'
         },
-        'activity-log': {
-            group: 'PEMANTAUAN',
-            crumb: 'RIWAYAT VERIFIKASI',
-            title: 'Riwayat Keputusan Verifikasi Admin',
-            subtitle: 'Menampilkan petugas admin pemantau, waktu pembaruan status, serta hasil verifikasi tiap pengajuan.',
-            modeLabel: 'MODE: RIWAYAT VERIFIKASI'
-        },
-        'unit-value': {
-            group: 'PEMANTAUAN',
-            crumb: 'JUMLAH & UNIT',
-            title: 'Rekapitulasi Jumlah & Unit Barang',
-            subtitle: 'Menampilkan kartu pengajuan diurutkan dari jumlah unit barang terbesar beserta rincian kuantitasnya.',
-            modeLabel: 'MODE: URUTAN JUMLAH UNIT TERBESAR'
-        },
-        posko: {
-            group: 'DATA ISIAN FORM',
-            crumb: 'DATA PENGIRIM',
-            title: 'Data Identitas & Domisili Pengirim',
-            subtitle: 'Menampilkan hasil ketikan Bagian 01 Form Donasi: Nama Lengkap Donatur, Email / Gmail, dan Alamat Pengirim.',
-            modeLabel: 'BAGIAN 01 FORM: IDENTITAS PENGIRIM'
-        },
-        logistik: {
-            group: 'DATA ISIAN FORM',
-            crumb: 'RINCIAN BARANG',
-            title: 'Rincian Jenis & Spesifikasi Barang',
-            subtitle: 'Menampilkan hasil ketikan Bagian 02 Form Donasi: Jenis Barang, Jumlah Unit, Spesifikasi Kondisi, dan Foto.',
-            modeLabel: 'BAGIAN 02 FORM: RINCIAN & KONDISI BARANG'
-        },
-        jadwal: {
-            group: 'DATA ISIAN FORM',
-            crumb: 'POSKO & JADWAL',
-            title: 'Posko Tujuan & Jadwal Pengiriman',
-            subtitle: 'Menampilkan hasil ketikan Bagian 03 Form Donasi: Nama Posko Penerima Tujuan dan Estimasi Tanggal Pengiriman.',
-            modeLabel: 'BAGIAN 03 FORM: POSKO & JADWAL KIRIM'
-        },
-        menunggu: {
-            group: 'KONTROL STATUS',
-            crumb: 'MENUNGGU',
-            title: 'Pengajuan Menunggu Verifikasi',
-            subtitle: 'Daftar pengajuan berstatus Menunggu yang memerlukan keputusan Disetujui atau Ditolak di panel kanan.',
-            modeLabel: 'FILTER STATUS: MENUNGGU'
-        },
-        disetujui: {
-            group: 'KONTROL STATUS',
-            crumb: 'DISETUJUI',
-            title: 'Pengajuan Donasi Disetujui',
-            subtitle: 'Daftar paket bantuan yang telah lolos pemeriksaan dan ditetapkan berstatus Disetujui.',
-            modeLabel: 'FILTER STATUS: DISETUJUI'
-        },
-        ditolak: {
-            group: 'KONTROL STATUS',
-            crumb: 'DITOLAK',
-            title: 'Pengajuan Donasi Ditolak',
-            subtitle: 'Daftar pengajuan yang ditetapkan berstatus Ditolak karena belum memenuhi kriteria kelayakan.',
-            modeLabel: 'FILTER STATUS: DITOLAK'
-        },
-        verifikasi: {
-            group: 'KONTROL STATUS',
-            crumb: 'VERIFIKASI DONASI',
-            title: 'Verifikasi Donasi',
-            subtitle: 'Paket logistik bantuan yang diajukan donatur ke posko darurat. Keputusan verifikasi diatur per pengajuan di panel detail kanan.',
-            modeLabel: 'MODE: VERIFIKASI DONASI'
+        'riwayat-perubahan': {
+            group: 'MENU ADMIN',
+            crumb: 'RIWAYAT PERUBAHAN',
+            title: 'Riwayat Perubahan & Verifikasi',
+            subtitle: 'Catatan perubahan status verifikasi, petugas admin pemantau, serta waktu pembaruan terakhir dari tiap pengajuan donasi.',
+            modeLabel: 'MODE: RIWAYAT PERUBAHAN'
         }
     };
 
@@ -509,25 +453,44 @@ document.addEventListener('DOMContentLoaded', () => {
     const tabButtons = document.querySelectorAll('.filter-tab-item[data-status-tab]');
     const sidebarSectionBtns = document.querySelectorAll('.sidebar-item[data-admin-section]');
 
+    function buildCardDetailGrid(items) {
+        const grid = document.createElement('div');
+        grid.className = 'card-detail-grid';
+
+        items.forEach(({ label, value, full }) => {
+            const item = document.createElement('div');
+            item.className = full ? 'card-detail-item is-full' : 'card-detail-item';
+
+            const lbl = document.createElement('span');
+            lbl.className = 'card-detail-label';
+            lbl.textContent = label;
+
+            const val = document.createElement('span');
+            val.className = 'card-detail-value';
+            val.textContent = value && String(value).trim() !== '' ? String(value) : '-';
+
+            item.append(lbl, val);
+            grid.appendChild(item);
+        });
+
+        return grid;
+    }
+
     function updateCardsPresentationForSection(sectionKey) {
         const grid = document.getElementById('donasiCardGrid');
         if (!grid) return;
         const cards = Array.from(grid.querySelectorAll('.donasi-card.donasi-row'));
         if (cards.length === 0) return;
 
-        // Urutkan kartu sesuai konteks menu: jumlah unit terbesar untuk 'unit-value', default ID terbaru untuk lainnya
-        cards.sort((a, b) => {
-            if (sectionKey === 'unit-value') {
-                return Number(b.getAttribute('data-jumlah') || 0) - Number(a.getAttribute('data-jumlah') || 0);
-            }
-            return Number(b.getAttribute('data-id') || 0) - Number(a.getAttribute('data-id') || 0);
-        });
+        // Urutkan kartu: terbaru berdasarkan ID
+        cards.sort((a, b) => Number(b.getAttribute('data-id') || 0) - Number(a.getAttribute('data-id') || 0));
         cards.forEach((c) => grid.appendChild(c));
 
-        // Sesuaikan isi teks pada tiap kartu agar persis mencerminkan menu kiri yang sedang dipilih
+        // Sesuaikan isi teks & detail lengkap pada tiap kartu sesuai menu kiri yang aktif
         cards.forEach((card) => {
             const kode = card.getAttribute('data-kode') || 'DNS-0000';
             const status = card.getAttribute('data-status') || 'menunggu';
+            const meta = STATUS_META[status] || STATUS_META.menunggu;
             const barang = card.getAttribute('data-barang') || '-';
             const jumlah = card.getAttribute('data-jumlah') || '0';
             const satuan = card.getAttribute('data-satuan') || 'unit';
@@ -537,89 +500,81 @@ document.addEventListener('DOMContentLoaded', () => {
             const alamat = card.getAttribute('data-alamat') || '-';
             const posko = card.getAttribute('data-posko') || '-';
             const estimasi = card.getAttribute('data-estimasi') || '-';
+            const created = card.getAttribute('data-created') || '-';
             const updated = card.getAttribute('data-updated') || '-';
             const adminName = card.getAttribute('data-admin') || 'BELUM DIPANTAU';
-            const hasFoto = Boolean((card.getAttribute('data-foto') || '').trim());
+            const catatan = card.getAttribute('data-catatan') || '';
 
             const stripCatEl = card.querySelector('.strip-category');
             const stripMetaEl = card.querySelector('.strip-meta');
             const titleEl = card.querySelector('.card-item-title');
             const subEl = card.querySelector('.card-item-subtitle');
             const descEl = card.querySelector('.card-item-desc');
+            const bodyEl = card.querySelector('.card-main-body');
 
-            if (sectionKey === 'activity-log') {
-                if (stripCatEl) stripCatEl.textContent = `AUDIT · ${kode}`;
+            let detailItems = [];
+
+            if (sectionKey === 'riwayat-perubahan') {
+                if (stripCatEl) stripCatEl.textContent = `RIWAYAT PERUBAHAN · ${kode}`;
                 if (stripMetaEl) {
                     stripMetaEl.className = status === 'ditolak' ? 'strip-meta is-alert' : 'strip-meta';
-                    stripMetaEl.textContent = `UPDATE: ${updated}`;
+                    stripMetaEl.textContent = `UPDATE TERAKHIR: ${updated}`;
                 }
-                if (titleEl) titleEl.textContent = `Pemantau: ${adminName}`;
-                if (subEl) subEl.textContent = `${barang} (${jumlah} ${satuan})`;
-                if (descEl) descEl.textContent = `Pengirim: ${pengirim} — Posko: ${posko}`;
-            } else if (sectionKey === 'unit-value') {
-                if (stripCatEl) stripCatEl.textContent = `KUANTITAS · ${kode}`;
-                if (stripMetaEl) {
-                    stripMetaEl.className = 'strip-meta';
-                    stripMetaEl.textContent = `VOLUME: ${jumlah} ${satuan.toUpperCase()}`;
-                }
-                if (titleEl) titleEl.textContent = `${jumlah} ${satuan} — ${barang}`;
-                if (subEl) subEl.textContent = `Donatur: ${pengirim}`;
-                if (descEl) descEl.textContent = `Tujuan: ${posko}${spesifikasi !== '' && spesifikasi !== '-' ? ' — ' + spesifikasi : ''}`;
-            } else if (sectionKey === 'posko') {
-                // DATA PENGIRIM (Bagian 01 Form Donasi)
-                if (stripCatEl) stripCatEl.textContent = `PENGIRIM · ${kode}`;
-                if (stripMetaEl) {
-                    stripMetaEl.className = 'strip-meta';
-                    stripMetaEl.textContent = email;
-                }
-                if (titleEl) titleEl.textContent = pengirim;
-                if (subEl) subEl.textContent = `Email: ${email}`;
-                if (descEl) descEl.textContent = `Alamat: ${alamat} · Barang: ${barang} (${jumlah} ${satuan})`;
-            } else if (sectionKey === 'logistik') {
-                // RINCIAN BARANG (Bagian 02 Form Donasi)
-                if (stripCatEl) stripCatEl.textContent = `BARANG · ${kode}`;
-                if (stripMetaEl) {
-                    stripMetaEl.className = 'strip-meta';
-                    stripMetaEl.textContent = hasFoto ? 'FOTO TERLAMPIR' : 'TANPA FOTO';
-                }
-                if (titleEl) titleEl.textContent = barang;
-                if (subEl) subEl.textContent = `Jumlah: ${jumlah} ${satuan}`;
-                if (descEl) descEl.textContent = `Spesifikasi & Kondisi: ${spesifikasi !== '' ? spesifikasi : '-'}`;
-            } else if (sectionKey === 'jadwal') {
-                // POSKO & JADWAL KIRIM (Bagian 03 Form Donasi)
-                if (stripCatEl) stripCatEl.textContent = `POSKO · ${kode}`;
-                if (stripMetaEl) {
-                    stripMetaEl.className = 'strip-meta';
-                    stripMetaEl.textContent = `KIRIM: ${estimasi}`;
-                }
-                if (titleEl) titleEl.textContent = posko;
-                if (subEl) subEl.textContent = `Estimasi Tanggal Kirim: ${estimasi}`;
-                if (descEl) descEl.textContent = `Paket: ${barang} (${jumlah} ${satuan}) · Pengirim: ${pengirim}`;
+                if (titleEl) titleEl.textContent = `${barang} (${jumlah} ${satuan})`;
+                if (subEl) subEl.textContent = `Dipantau Oleh: ${adminName} · Pengirim: ${pengirim}`;
+                if (descEl) descEl.classList.add('is-hidden');
+
+                detailItems = [
+                    { label: 'STATUS VERIFIKASI', value: meta.label },
+                    { label: 'DIPANTAU OLEH', value: adminName },
+                    { label: 'WAKTU PERUBAHAN', value: updated },
+                    { label: 'WAKTU PENGAJUAN', value: created },
+                    { label: 'PENGIRIM & POSKO', value: `${pengirim} → ${posko}` },
+                    { label: 'CATATAN / SPESIFIKASI', value: catatan.trim() !== '' ? catatan : (spesifikasi.trim() !== '' ? spesifikasi : '-'), full: true }
+                ];
             } else {
-                // Default (RINGKASAN DATA, VERIFIKASI, MENUNGGU, DISETUJUI, DITOLAK)
-                if (stripCatEl) stripCatEl.textContent = kode;
+                // Default: FORM PENGISIAN (menampilkan seluruh isi data form donasi secara utuh)
+                if (stripCatEl) stripCatEl.textContent = `FORM PENGISIAN · ${kode}`;
                 if (stripMetaEl) {
                     stripMetaEl.className = status === 'ditolak' ? 'strip-meta is-alert' : 'strip-meta';
                     stripMetaEl.textContent = status === 'ditolak'
-                        ? `PERLU TINJAUAN · ${estimasi}`
-                        : `EST. ${estimasi}`;
+                        ? `PERLU TINJAUAN · KIRIM: ${estimasi}`
+                        : `ESTIMASI KIRIM: ${estimasi}`;
                 }
                 if (titleEl) titleEl.textContent = barang;
-                if (subEl) subEl.textContent = `${jumlah} ${satuan} · ${pengirim}`;
-                if (descEl) descEl.textContent = spesifikasi !== '' && spesifikasi !== '-'
-                    ? `${posko} — ${spesifikasi}`
-                    : posko;
+                if (subEl) subEl.textContent = `Jumlah: ${jumlah} ${satuan} · Pengirim: ${pengirim}`;
+                if (descEl) descEl.classList.add('is-hidden');
+
+                detailItems = [
+                    { label: 'NAMA PENGIRIM', value: pengirim },
+                    { label: 'EMAIL / GMAIL', value: email },
+                    { label: 'POSKO TUJUAN', value: posko },
+                    { label: 'ESTIMASI TANGGAL KIRIM', value: estimasi },
+                    { label: 'ALAMAT PENGIRIM', value: alamat, full: true },
+                    { label: 'SPESIFIKASI & KONDISI BARANG', value: spesifikasi.trim() !== '' ? spesifikasi : '-', full: true }
+                ];
+            }
+
+            if (bodyEl) {
+                const existingDetail = bodyEl.querySelector('.card-detail-grid');
+                const newDetail = buildCardDetailGrid(detailItems);
+                if (existingDetail) {
+                    existingDetail.replaceWith(newDetail);
+                } else {
+                    bodyEl.appendChild(newDetail);
+                }
             }
         });
     }
 
     function syncActiveSidebarUI(activeSectionKey) {
-        currentAdminSection = activeSectionKey;
+        const resolvedSection = SECTION_CONFIG[activeSectionKey] ? activeSectionKey : 'form-pengisian';
+        currentAdminSection = resolvedSection;
         sidebarSectionBtns.forEach((btn) => {
             const sec = btn.getAttribute('data-admin-section') || '';
             const rawLabel = btn.getAttribute('data-label') || sec.toUpperCase();
             const textEl = btn.querySelector('.sidebar-item-text');
-            const isMatch = sec === activeSectionKey;
+            const isMatch = sec === resolvedSection;
 
             btn.classList.toggle('active', isMatch);
             if (isMatch) {
@@ -637,7 +592,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        const cfg = SECTION_CONFIG[activeSectionKey] || SECTION_CONFIG.verifikasi;
+        const cfg = SECTION_CONFIG[resolvedSection] || SECTION_CONFIG['form-pengisian'];
         const elCrumb = document.getElementById('sectionBreadcrumb');
         const elTitle = document.getElementById('panelDonasiTitle');
         const elSub = document.getElementById('sectionSubtitle');
@@ -656,7 +611,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (elSub) elSub.textContent = cfg.subtitle;
         if (elModeBadge && cfg.modeLabel) elModeBadge.textContent = cfg.modeLabel;
 
-        updateCardsPresentationForSection(activeSectionKey);
+        updateCardsPresentationForSection(resolvedSection);
     }
 
     function syncActiveTabUI(selectedStatus) {
@@ -702,7 +657,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     sidebarSectionBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-            const sectionKey = btn.getAttribute('data-admin-section') || 'verifikasi';
+            const sectionKey = btn.getAttribute('data-admin-section') || 'form-pengisian';
             const statusFilter = btn.getAttribute('data-status-filter') || 'ALL';
             const syncDecision = btn.getAttribute('data-sync-decision') || '';
 
@@ -722,14 +677,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (filterSelect) {
                 filterSelect.value = targetStatus;
             }
-
-            const tabToSection = {
-                ALL: 'verifikasi',
-                disetujui: 'disetujui',
-                ditolak: 'ditolak',
-                menunggu: 'menunggu'
-            };
-            syncActiveSidebarUI(tabToSection[targetStatus] || 'verifikasi');
 
             const syncDecision = (targetStatus === 'disetujui' || targetStatus === 'ditolak') ? targetStatus : '';
             applyClientFilters(syncDecision);
@@ -1181,5 +1128,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.location.replace('login.html?logout=1');
             });
         });
+    } else {
+        syncActiveSidebarUI(currentAdminSection);
     }
 });

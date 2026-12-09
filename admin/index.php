@@ -180,7 +180,7 @@ $firstDecisionVal = ($firstStatus === 'ditolak') ? 'ditolak' : 'disetujui';
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&amp;display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../html/css/lenis.css">
-    <link rel="stylesheet" href="../html/css/admin.css?v=20261126_2btn">
+    <link rel="stylesheet" href="../html/css/admin.css?v=20261210_v1">
 </head>
 <body class="admin-app" data-page="admin-php">
 
@@ -202,101 +202,24 @@ $firstDecisionVal = ($firstStatus === 'ditolak') ? 'ditolak' : 'disetujui';
             </div>
 
             <nav class="sidebar-menu" aria-label="Menu Section Administrator">
-                <!-- Grup 1: PEMANTAUAN -->
                 <div class="nav-group">
                     <div class="nav-group-header">
                         <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="12" cy="12" r="9" stroke-width="1.6"></circle>
-                            <polyline points="10 8 16 12 10 16" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                            <rect x="4" y="4" width="16" height="16" rx="2" stroke-width="1.6"></rect>
+                            <path d="M8 9h8M8 13h8M8 17h5" stroke-width="1.6" stroke-linecap="round"></path>
                         </svg>
-                        <span class="menu-label">PEMANTAUAN</span>
+                        <span class="menu-label">MENU ADMIN</span>
                     </div>
-                    <button type="button" class="sidebar-item" data-admin-section="overview" data-status-filter="ALL" data-label="RINGKASAN-DATA">
+                    <button type="button" class="sidebar-item active" aria-current="page" data-admin-section="form-pengisian" data-status-filter="ALL" data-label="FORM-PENGISIAN">
                         <span class="sidebar-item-label-wrap">
-                            <span class="sidebar-item-text">RINGKASAN DATA</span>
+                            <span class="sidebar-item-text terminal-active-path">../FORM-PENGISIAN</span>
                             <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
                         </span>
                         <span class="sidebar-meta-num" id="cardTotalTransaksi"><?= (int)$stats['total_transaksi']; ?></span>
                     </button>
-                    <button type="button" class="sidebar-item" data-admin-section="activity-log" data-status-filter="ALL" data-label="RIWAYAT-VERIFIKASI">
+                    <button type="button" class="sidebar-item" data-admin-section="riwayat-perubahan" data-status-filter="ALL" data-label="RIWAYAT-PERUBAHAN">
                         <span class="sidebar-item-label-wrap">
-                            <span class="sidebar-item-text">RIWAYAT VERIFIKASI</span>
-                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
-                        </span>
-                    </button>
-                    <button type="button" class="sidebar-item" data-admin-section="unit-value" data-status-filter="ALL" data-label="JUMLAH-UNIT">
-                        <span class="sidebar-item-label-wrap">
-                            <span class="sidebar-item-text">JUMLAH &amp; UNIT</span>
-                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
-                        </span>
-                        <span class="sidebar-meta-num" id="cardTotalUnit"><?= (int)$stats['total_unit_terkumpul']; ?></span>
-                    </button>
-                </div>
-
-                <!-- Grup 2: DATA ISIAN FORM (Sesuai 3 Bagian Form Ketikan Donatur) -->
-                <div class="nav-group">
-                    <div class="nav-group-header">
-                        <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <rect x="9" y="3" width="6" height="5" rx="1" stroke-width="1.6"></rect>
-                            <rect x="3" y="15" width="6" height="5" rx="1" stroke-width="1.6"></rect>
-                            <rect x="15" y="15" width="6" height="5" rx="1" stroke-width="1.6"></rect>
-                            <path d="M12 8v4M6 15v-3h12v3" stroke-width="1.6" stroke-linecap="round"></path>
-                        </svg>
-                        <span class="menu-label">DATA ISIAN FORM</span>
-                    </div>
-                    <button type="button" class="sidebar-item" data-admin-section="posko" data-status-filter="ALL" data-label="DATA-PENGIRIM">
-                        <span class="sidebar-item-label-wrap">
-                            <span class="sidebar-item-text">DATA PENGIRIM</span>
-                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
-                        </span>
-                    </button>
-                    <button type="button" class="sidebar-item" data-admin-section="logistik" data-status-filter="ALL" data-label="RINCIAN-BARANG">
-                        <span class="sidebar-item-label-wrap">
-                            <span class="sidebar-item-text">RINCIAN BARANG</span>
-                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
-                        </span>
-                    </button>
-                    <button type="button" class="sidebar-item" data-admin-section="jadwal" data-status-filter="ALL" data-label="POSKO-JADWAL">
-                        <span class="sidebar-item-label-wrap">
-                            <span class="sidebar-item-text">POSKO &amp; JADWAL</span>
-                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
-                        </span>
-                    </button>
-                </div>
-
-                <!-- Grup 3: KONTROL STATUS (Keputusan Status Tersinkron dengan Panel Kanan) -->
-                <div class="nav-group">
-                    <div class="nav-group-header">
-                        <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="12" cy="12" r="9" stroke-width="1.6"></circle>
-                            <path d="M9.5 12h5M12.5 9.5L15 12l-2.5 2.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
-                        <span class="menu-label">KONTROL STATUS</span>
-                    </div>
-                    <button type="button" class="sidebar-item" data-admin-section="menunggu" data-status-filter="menunggu" data-label="MENUNGGU">
-                        <span class="sidebar-item-label-wrap">
-                            <span class="sidebar-item-text">MENUNGGU</span>
-                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
-                        </span>
-                        <span class="sidebar-meta-num" id="sidebarPendingCount"><?= (int)$stats['total_menunggu']; ?></span>
-                    </button>
-                    <button type="button" class="sidebar-item" data-admin-section="disetujui" data-status-filter="disetujui" data-label="DISETUJUI" data-sync-decision="disetujui">
-                        <span class="sidebar-item-label-wrap">
-                            <span class="sidebar-item-text">DISETUJUI</span>
-                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
-                        </span>
-                        <span class="sidebar-meta-num" id="cardTotalDisetujui"><?= (int)$stats['total_disetujui']; ?></span>
-                    </button>
-                    <button type="button" class="sidebar-item" data-admin-section="ditolak" data-status-filter="ditolak" data-label="DITOLAK" data-sync-decision="ditolak">
-                        <span class="sidebar-item-label-wrap">
-                            <span class="sidebar-item-text">DITOLAK</span>
-                            <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
-                        </span>
-                        <span class="sidebar-meta-num" id="cardTotalDitolak"><?= (int)$stats['total_ditolak']; ?></span>
-                    </button>
-                    <button type="button" class="sidebar-item active" aria-current="page" data-admin-section="verifikasi" data-status-filter="ALL" data-label="VERIFIKASI">
-                        <span class="sidebar-item-label-wrap">
-                            <span class="sidebar-item-text terminal-active-path">../VERIFIKASI</span>
+                            <span class="sidebar-item-text">RIWAYAT PERUBAHAN</span>
                             <span class="terminal-cursor-box" aria-hidden="true">&#9608;</span>
                         </span>
                     </button>
@@ -366,9 +289,9 @@ $firstDecisionVal = ($firstStatus === 'ditolak') ? 'ditolak' : 'disetujui';
 
                     <div class="editorial-page-header">
                         <div class="editorial-header-copy">
-                            <p class="editorial-breadcrumb" id="sectionBreadcrumb">KONTROL STATUS <span>/</span> VERIFIKASI DONASI</p>
-                            <h1 class="editorial-h1" id="panelDonasiTitle">Verifikasi Donasi</h1>
-                            <p class="editorial-subtitle" id="sectionSubtitle">Paket logistik bantuan yang diajukan donatur ke posko darurat. Keputusan verifikasi diatur per pengajuan di panel detail kanan.</p>
+                            <p class="editorial-breadcrumb" id="sectionBreadcrumb">MENU ADMIN <span>/</span> FORM PENGISIAN</p>
+                            <h1 class="editorial-h1" id="panelDonasiTitle">Form Pengisian Donasi</h1>
+                            <p class="editorial-subtitle" id="sectionSubtitle">Seluruh data isian form pengajuan donasi barang bantuan dari donatur. Keputusan verifikasi diatur per pengajuan di panel detail kanan.</p>
                         </div>
                         <div class="editorial-header-actions">
                             <a href="index.php" class="btn-cta-primary">
@@ -393,7 +316,7 @@ $firstDecisionVal = ($firstStatus === 'ditolak') ? 'ditolak' : 'disetujui';
                                 <strong class="context-metric-val" id="ctxTotalMenunggu"><?= (int)$stats['total_menunggu']; ?></strong>
                             </div>
                         </div>
-                        <span class="status-badge badge-status-pending" id="ctxModeBadge">MODE: VERIFIKASI DONASI</span>
+                        <span class="status-badge badge-status-pending" id="ctxModeBadge">MODE: FORM PENGISIAN</span>
                     </div>
 
                     <div class="editorial-filter-bar">
@@ -757,6 +680,6 @@ $firstDecisionVal = ($firstStatus === 'ditolak') ? 'ditolak' : 'disetujui';
 
     <script src="../html/js/lenis.min.js"></script>
     <script src="../html/js/smooth-scroll.js"></script>
-    <script src="../html/js/admin.js?v=20261126_idmenu"></script>
+    <script src="../html/js/admin.js?v=20261210_v1"></script>
 </body>
 </html>
