@@ -4,11 +4,11 @@ Options -Indexes
 # 1. Blokir akses HTTP langsung ke direktori internal server
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^(?:config|classes|database|vendor|\.git)(?:/|$) - [F,L,NC]
+    RewriteRule ^(?:config|classes|database|docs|vendor|\.git)(?:/|$) - [F,L,NC]
 </IfModule>
 
-# 2. Blokir akses publik ke file konfigurasi, migrasi SQL, dan manifes dependensi
-<FilesMatch "^(\.env(\..+)?|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|\.gitignore)$|\.(sql|log|bak|ini|sh)$">
+# 2. Blokir akses publik ke file konfigurasi, migrasi SQL, dokumentasi, dan manifes dependensi
+<FilesMatch "^(\.env(\..+)?|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|\.gitignore)$|\.(sql|log|bak|ini|sh|md)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -26,6 +26,7 @@ Options -Indexes
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Permissions-Policy "camera=(), geolocation=(), microphone=()"
     Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
 </IfModule>
 
 # 4. Optimasi Performa: Cache Aset Statis & Kompresi GZIP (Tugas 14)
