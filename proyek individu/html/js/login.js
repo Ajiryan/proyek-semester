@@ -27,9 +27,7 @@
     const submitOverlay = document.getElementById('auth-submit-overlay');
     const overlayStatusText = document.getElementById('overlay-status-text');
 
-    // =========================================================================
     // 1. AUTO-CAROUSEL PANEL KIRI (3 SLIDE + PAGINATION DOTS INTERAKTIF)
-    // =========================================================================
     const slides = Array.from(document.querySelectorAll('.showcase-slide'));
     const dots = Array.from(document.querySelectorAll('.carousel-dot[data-carousel-target]'));
     const showcasePanel = document.querySelector('.login-showcase-panel');
@@ -99,9 +97,7 @@
 
     startCarouselAutoPlay();
 
-    // =========================================================================
     // 2. SINKRONISASI FLOATING LABEL (TERMASUK AUTOFILL BROWSER)
-    // =========================================================================
     const floatingInputs = Array.from(document.querySelectorAll('.floating-field .form-input-control'));
 
     function syncFloatingFieldState(inputEl) {
@@ -124,9 +120,7 @@
     syncAllFloatingFields();
     setTimeout(syncAllFloatingFields, 250);
 
-    // =========================================================================
     // 3. EXPANDING CIRCLE SUBMIT OVERLAY ANIMATION
-    // =========================================================================
     function openSubmitOverlay(triggerBtn, statusMsg = 'Memverifikasi...') {
       if (!submitOverlay || !splitCard) return;
 
@@ -165,48 +159,9 @@
       submitOverlay.setAttribute('aria-hidden', 'true');
     }
 
-    // =========================================================================
     // 4. GOOGLE OAUTH & DEVICE ACCOUNT CHOOSER
-    // =========================================================================
     const DEVICE_GOOGLE_STORAGE_KEY = 'device_google_accounts_v2';
-    const DEFAULT_DEVICE_GOOGLE_ACCOUNTS = [
-      {
-        name: 'saii god321',
-        email: 'user@example.com',
-        avatarCls: 'google-avatar-orange',
-        avatarImg: ''
-      },
-      {
-        name: 'renn hytam wak',
-        email: 'user2@example.com',
-        avatarCls: 'google-avatar-slate',
-        avatarImg: 'img/avatars/ajiryanhikmahakbar.png'
-      },
-      {
-        name: 'sho Mekdi',
-        email: 'user3@example.com',
-        avatarCls: 'google-avatar-dark',
-        avatarImg: ''
-      },
-      {
-        name: 'Aji Ryan Hikmah Albar',
-        email: 'user4@example.com',
-        avatarCls: 'google-avatar-blue',
-        avatarImg: 'img/avatars/ajryhial.png'
-      },
-      {
-        name: 'toriko naomi',
-        email: 'user5@example.com',
-        avatarCls: 'google-avatar-pink',
-        avatarImg: ''
-      },
-      {
-        name: 'irzan amba',
-        email: 'user6@example.com',
-        avatarCls: 'google-avatar-blue',
-        avatarImg: ''
-      }
-    ];
+    const DEFAULT_DEVICE_GOOGLE_ACCOUNTS = [];
 
     let isServerOAuthEnabled = true;
 
@@ -258,11 +213,16 @@
     function isAllowedAvatarSource(src) {
       if (typeof src !== 'string' || !src.trim()) return false;
       const clean = src.trim();
-      return clean.startsWith('img/avatars/') || clean.startsWith('https://');
-    }
-
-    function getGoogleAvatarAutoUrl(email) {
-      return `https://unavatar.io/google/${encodeURIComponent(email.trim().toLowerCase())}?fallback=false`;
+      if (clean.startsWith('img/avatars/')) return true;
+      try {
+        const parsed = new URL(clean);
+        return parsed.protocol === 'https:' && (
+          parsed.hostname === 'googleusercontent.com' ||
+          parsed.hostname.endsWith('.googleusercontent.com')
+        );
+      } catch (e) {
+        return false;
+      }
     }
 
     function getRecordedDeviceGoogleAccounts() {
@@ -325,18 +285,18 @@
         avatarDiv.className = `google-acc-avatar-exact ${acc.avatarCls || 'google-avatar-emerald'}`;
         const fallbackLetter = (acc.name || acc.email || 'g').trim().charAt(0).toLowerCase();
 
-        const resolvedImgSrc = isAllowedAvatarSource(acc.avatarImg)
-          ? acc.avatarImg.trim()
-          : getGoogleAvatarAutoUrl(acc.email);
-
-        const img = document.createElement('img');
-        img.src = resolvedImgSrc;
-        img.alt = '';
-        img.referrerPolicy = 'no-referrer';
-        img.addEventListener('error', () => {
+        if (isAllowedAvatarSource(acc.avatarImg)) {
+          const img = document.createElement('img');
+          img.src = acc.avatarImg.trim();
+          img.alt = '';
+          img.referrerPolicy = 'no-referrer';
+          img.addEventListener('error', () => {
+            avatarDiv.textContent = fallbackLetter;
+          });
+          avatarDiv.appendChild(img);
+        } else {
           avatarDiv.textContent = fallbackLetter;
-        });
-        avatarDiv.appendChild(img);
+        }
 
         const textCol = document.createElement('div');
         textCol.className = 'google-acc-text-col';
@@ -355,7 +315,7 @@
         itemBtn.addEventListener('click', () => {
           const finalAvatar = isAllowedAvatarSource(acc.avatarImg)
             ? acc.avatarImg.trim()
-            : getGoogleAvatarAutoUrl(acc.email);
+            : '';
           authenticateWithGoogleAccount(acc.name, acc.email, finalAvatar);
         });
 
@@ -499,10 +459,9 @@
         const newEmail = document.getElementById('google-new-email').value.trim().toLowerCase();
         if (!newName || !newEmail) return;
 
-        const autoAvatar = getGoogleAvatarAutoUrl(newEmail);
-        saveDeviceGoogleAccount(newName, newEmail, autoAvatar);
+        saveDeviceGoogleAccount(newName, newEmail, '');
         formAddGoogle.reset();
-        authenticateWithGoogleAccount(newName, newEmail, autoAvatar);
+        authenticateWithGoogleAccount(newName, newEmail, '');
       });
     }
 
@@ -528,6 +487,9 @@
       localStorage.removeItem('userName');
       localStorage.removeItem('userEmail');
       localStorage.removeItem('userAvatar');
+      localStorage.removeItem('donasi_form_draft_v2');
+      localStorage.removeItem('user_donasi_history');
+      localStorage.removeItem(DEVICE_GOOGLE_STORAGE_KEY);
       showAuthNotification('Anda telah berhasil keluar (logout) dan sesi telah diakhiri.', 'success');
     }
 
@@ -539,7 +501,10 @@
       if (rawRedirect && allowedTargets.includes(rawRedirect)) {
         return rawRedirect;
       }
-      return defaultUrl;
+      if (typeof defaultUrl === 'string' && allowedTargets.includes(defaultUrl)) {
+        return defaultUrl;
+      }
+      return 'donasi.html';
     }
 
     function persistClientSessionAndRedirect(user) {
@@ -609,9 +574,7 @@
       }
     }
 
-    // =========================================================================
     // 5. PROSES SUBMIT LOGIN & REGISTER DENGAN EXPANDING OVERLAY
-    // =========================================================================
     if (formLogin) {
       formLogin.addEventListener('submit', async (e) => {
         e.preventDefault();

@@ -231,12 +231,13 @@ if (isset($_GET['code'])) {
         ]
     );
 
-    $email   = strtolower(trim((string)($profileData['email'] ?? '')));
-    $name    = trim((string)($profileData['name'] ?? ''));
-    $picture = trim((string)($profileData['picture'] ?? ''));
+    $email         = strtolower(trim((string)($profileData['email'] ?? '')));
+    $emailVerified = ($profileData['email_verified'] ?? false) === true;
+    $name          = trim((string)($profileData['name'] ?? ''));
+    $picture       = trim((string)($profileData['picture'] ?? ''));
 
-    if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        renderPopupResult(false, 'Data email dari akun Google tidak ditemukan.');
+    if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || !$emailVerified) {
+        renderPopupResult(false, 'Email akun Google tidak valid atau belum terverifikasi oleh Google.');
     }
 
     try {

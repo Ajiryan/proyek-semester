@@ -115,9 +115,8 @@ class UserRepository {
             if (($existing['role'] ?? '') === 'admin') {
                 return 'ADMIN_RESTRICTED';
             }
-            // Jika request tidak berasal dari callback OAuth server-side Google yang terverifikasi,
-            // tolak akses ke akun yang didaftarkan secara manual menggunakan password (foto_profil kosong/NULL)
-            if (!$verifiedByGoogleServer && empty($existing['foto_profil'])) {
+            // Tanpa verifikasi OAuth server-side Google, tolak semua pengambilalihan akun eksisting
+            if (!$verifiedByGoogleServer) {
                 return 'PASSWORD_ACCOUNT_PROTECTED';
             }
             if ($safeAvatar !== null && $safeAvatar !== ($existing['foto_profil'] ?? null)) {
@@ -156,7 +155,10 @@ class UserRepository {
             return $trimmed;
         }
         if (str_starts_with($trimmed, 'https://') && filter_var($trimmed, FILTER_VALIDATE_URL)) {
-            return $trimmed;
+            $host = strtolower((string)parse_url($trimmed, PHP_URL_HOST));
+            if ($host === 'googleusercontent.com' || str_ends_with($host, '.googleusercontent.com')) {
+                return $trimmed;
+            }
         }
         return null;
     }

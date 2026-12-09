@@ -12,9 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
         navAdminItem.classList.add('is-hidden');
     }
 
-    // =========================================================================
     // A. FLOATING LABEL SYNCHRONIZATION & INTERACTIVE BUTTON RIPPLE
-    // =========================================================================
     const floatingInputs = Array.from(document.querySelectorAll('.floating-donasi-control .floating-donasi-input'));
 
     function syncFloatingControl(inputEl) {
@@ -56,9 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     attachButtonRipple();
 
-    // =========================================================================
     // B. VERIFIKASI SESI DONATUR & RIWAYAT PENGAJUAN
-    // =========================================================================
     async function verifyDonorSessionAndLoadHistory() {
         try {
             const res = await fetch('../api/auth.php?action=check_session', {
@@ -125,6 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         try {
                             await fetch('../api/auth.php?action=logout', {
                                 method: 'POST',
+                                headers: { 'X-CSRF-Token': activeCsrfToken || '' },
                                 credentials: 'same-origin'
                             });
                         } catch (err) {}
@@ -134,6 +131,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         localStorage.removeItem('userName');
                         localStorage.removeItem('userEmail');
                         localStorage.removeItem('userAvatar');
+                        localStorage.removeItem('donasi_form_draft_v2');
+                        localStorage.removeItem('user_donasi_history');
+                        localStorage.removeItem('device_google_accounts_v2');
                         window.location.replace('login.html?logout=1');
                     }
                 };
@@ -241,9 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const storedUserEmail = localStorage.getItem('userEmail');
     verifyDonorSessionAndLoadHistory();
 
-    // =========================================================================
     // C. SELEKTOR ELEMEN FORMULIR & MODAL
-    // =========================================================================
     const formDonasi = document.querySelector('#donasi-form');
     const inputNama = document.querySelector('#nama-donatur');
     const inputEmail = document.querySelector('#email-donatur');
@@ -371,9 +369,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================================================
     // D. LOGIKA UNGGAH FOTO KONDISI BARANG
-    // =========================================================================
     function isSafeImageSrc(val) {
         if (typeof val !== 'string') return false;
         const trimmed = val.trim();
@@ -456,9 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================================================
     // E. SIMPAN & PULIHKAN DRAFT OTOMATIS
-    // =========================================================================
     function setDraftStatusMessage(message) {
         if (!draftStatusEl) return;
         draftStatusEl.textContent = message;
@@ -560,9 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================================================
     // F. KONTROL POP-UP MODAL LOADING (TAHAP 1) & SUKSES (TAHAP 2)
-    // =========================================================================
     function openLoadingModal() {
         if (!modalSukses) return;
         isSubmittingDonasi = true;
@@ -715,9 +707,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================================================
     // G. VALIDASI INPUT KETIKAN & PENGIRIMAN KE REST API
-    // =========================================================================
     function resetErrors() {
         if (errorSummary) errorSummary.classList.add('is-hidden');
         if (errorList) errorList.replaceChildren();

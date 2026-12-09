@@ -18,9 +18,7 @@ AuthMiddleware::startSecureSession();
 
 $method = $_SERVER['REQUEST_METHOD'];
 
-// =======================================================
 // METHOD POST: Login, Register, Logout, Update Profile
-// =======================================================
 if ($method === 'POST') {
     try {
         $fetchSite = strtolower(trim((string)($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '')));
@@ -39,8 +37,20 @@ if ($method === 'POST') {
         }
         $action = trim((string)($payload['action'] ?? $_GET['action'] ?? 'login'));
 
-        // 1. Aksi LOGOUT: Hapus & invalidasi penuh sesi server + cookie
+        // 1. Aksi LOGOUT: Hapus & invalidasi penuh sesi server + cookie (wajib CSRF token jika sesi aktif)
         if ($action === 'logout') {
+            $activeUser = AuthMiddleware::currentUser();
+            if ($activeUser !== null) {
+                $submittedCsrf = (string)($payload['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
+                if (!AuthMiddleware::verifyCsrfToken($submittedCsrf)) {
+                    http_response_code(403);
+                    echo json_encode([
+                        'status'  => 'forbidden',
+                        'message' => 'Token keamanan (CSRF) tidak valid untuk mengakhiri sesi.'
+                    ], JSON_UNESCAPED_UNICODE);
+                    exit;
+                }
+            }
             AuthMiddleware::destroySession();
             http_response_code(200);
             echo json_encode([
@@ -127,13 +137,17 @@ if ($method === 'POST') {
             exit;
         }
 
-        // 2b. Aksi GOOGLE AUTH: Hanya untuk fallback lokal bila OAuth 2.0 server (.env) belum dikonfigurasi
+        // 2b. Aksi GOOGLE AUTH: Hanya untuk fallback lokal eksplisit bila OAuth 2.0 server (.env) belum dikonfigurasi
         if ($action === 'google_auth') {
-            $remoteIp        = (string)($_SERVER['REMOTE_ADDR'] ?? '');
-            $appEnv          = strtolower(trim((string)($_ENV['APP_ENV'] ?? 'local')));
-            $realOAuthActive = trim((string)($_ENV['GOOGLE_CLIENT_ID'] ?? '')) !== ''
+            $remoteIp            = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+            $appEnv              = strtolower(trim((string)($_ENV['APP_ENV'] ?? 'production')));
+            $allowLocalFallback  = strtolower(trim((string)($_ENV['ALLOW_LOCAL_GOOGLE_FALLBACK'] ?? 'false'))) === 'true';
+            $realOAuthActive     = trim((string)($_ENV['GOOGLE_CLIENT_ID'] ?? '')) !== ''
                 && trim((string)($_ENV['GOOGLE_CLIENT_SECRET'] ?? '')) !== '';
-            $isLocalReq      = in_array($remoteIp, ['127.0.0.1', '::1'], true) && $appEnv !== 'production' && !$realOAuthActive;
+            $isLocalReq          = in_array($remoteIp, ['127.0.0.1', '::1'], true)
+                && $appEnv === 'local'
+                && $allowLocalFallback
+                && !$realOAuthActive;
 
             if (!$isLocalReq) {
                 http_response_code(403);
@@ -155,11 +169,6 @@ if ($method === 'POST') {
                     'message' => 'Alamat email akun Google tidak valid.'
                 ], JSON_UNESCAPED_UNICODE);
                 exit;
-            }
-
-            // Jika belum ada URL foto spesifik, gunakan resolver avatar publik Google untuk email tersebut
-            if ($fotoProfil === '') {
-                $fotoProfil = 'https://unavatar.io/google/' . rawurlencode($email) . '?fallback=false';
             }
 
             $lockoutRemaining = AuthMiddleware::getLoginLockoutRemaining($email);
@@ -378,9 +387,7 @@ if ($method === 'POST') {
     }
 }
 
-// =======================================================
 // METHOD GET: check_session, profile, logout, users (admin)
-// =======================================================
 if ($method === 'GET') {
     $action = trim((string)($_GET['action'] ?? ''));
 
@@ -444,19 +451,12 @@ if ($method === 'GET') {
     }
 
     if ($action === 'logout') {
-        $submittedCsrf = (string)($_GET['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
-        if (!AuthMiddleware::verifyCsrfToken($submittedCsrf)) {
-            header('Allow: POST');
-            http_response_code(405);
-            echo json_encode([
-                'status'  => 'fail',
-                'message' => 'Gunakan method POST atau sertakan CSRF token yang valid untuk mengakhiri sesi.'
-            ], JSON_UNESCAPED_UNICODE);
-            exit;
-        }
-        AuthMiddleware::destroySession();
-        http_response_code(200);
-        echo json_encode(['status' => 'success', 'message' => 'Sesi berakhir.'], JSON_UNESCAPED_UNICODE);
+        header('Allow: POST');
+        http_response_code(405);
+        echo json_encode([
+            'status'  => 'fail',
+            'message' => 'Method GET tidak diizinkan untuk logout. Gunakan POST dengan CSRF token yang valid.'
+        ], JSON_UNESCAPED_UNICODE);
         exit;
     }
 

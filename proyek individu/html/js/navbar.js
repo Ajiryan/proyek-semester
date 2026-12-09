@@ -164,9 +164,10 @@
 
     // 8. Aktifkan Filter Berita Otomatis jika Dibuka dari Mega-Menu Halaman Lain (?filter=banjir|logistik|medis)
     const params = new URLSearchParams(window.location.search);
-    const urlFilter = params.get('filter');
+    const urlFilter = (params.get('filter') || '').trim();
     if (urlFilter) {
-      const targetPill = document.querySelector(`.news-filter-pill[data-news-filter="${urlFilter}"]`);
+      const targetPill = Array.from(document.querySelectorAll('.news-filter-pill'))
+        .find((pill) => pill.getAttribute('data-news-filter') === urlFilter);
       if (targetPill) {
         setTimeout(() => {
           targetPill.click();

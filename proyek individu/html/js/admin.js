@@ -1,15 +1,11 @@
-/**
- * ==========================================================================
- * JAVASCRIPT ADMIN WORKSPACE — EDITORIAL-UTILITARIAN 3-COLUMN CONTROLLER
- * Lokasi: html/js/admin.js
- * Fitur:
- *   - Interactive Left Sidebar Sections (Monitor, Orchestrate, Control)
- *     dengan indikator path terminal `../NAMA-SECTION █`
- *   - Sinkronisasi Keputusan Status (../DISETUJUI █ / ../DITOLAK █) antara
- *     Menu Kiri, Tab Tengah, dan Panel Inspector Kanan
- *   - 100% Terisolasi untuk Admin (Tanpa link navigasi ke halaman User)
- * ==========================================================================
- */
+// JAVASCRIPT ADMIN WORKSPACE — EDITORIAL-UTILITARIAN 3-COLUMN CONTROLLER
+// Lokasi: html/js/admin.js
+// Fitur:
+//   - Interactive Left Sidebar Sections (Monitor, Orchestrate, Control)
+//     dengan indikator path terminal `../NAMA-SECTION █`
+//   - Sinkronisasi Keputusan Status (../DISETUJUI █ / ../DITOLAK █) antara
+//     Menu Kiri, Tab Tengah, dan Panel Inspector Kanan
+//   - 100% Terisolasi untuk Admin (Tanpa link navigasi ke halaman User)
 
 document.addEventListener('DOMContentLoaded', () => {
     const pageType = document.body.getAttribute('data-page') || '';
@@ -1167,6 +1163,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 try {
                     await fetch('../api/auth.php?action=logout', {
                         method: 'POST',
+                        headers: { 'X-CSRF-Token': currentCsrfToken || '' },
                         credentials: 'same-origin'
                     });
                 } catch (e) {}
@@ -1175,8 +1172,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 localStorage.removeItem('userRole');
                 localStorage.removeItem('userName');
                 localStorage.removeItem('userEmail');
+                localStorage.removeItem('userAvatar');
                 localStorage.removeItem('adminEmail');
                 localStorage.removeItem('adminSession');
+                localStorage.removeItem('donasi_form_draft_v2');
+                localStorage.removeItem('user_donasi_history');
+                localStorage.removeItem('device_google_accounts_v2');
                 window.location.replace('login.html?logout=1');
             });
         });

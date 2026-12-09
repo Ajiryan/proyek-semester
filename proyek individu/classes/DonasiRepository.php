@@ -155,23 +155,26 @@ class DonasiRepository {
      * Mengembalikan: 'ok' | 'not_found' | 'forbidden' | 'locked'
      */
     public function updateDonasiMilikDonatur(int $donasiId, int $ownerUserId, string $alamatPengirim, string $estimasiPengiriman, ?string $spesifikasi = null): string {
-        $check = $this->db->prepare("SELECT id, user_id, status FROM donasi WHERE id = ? LIMIT 1");
-        $check->execute([$donasiId]);
-        $existing = $check->fetch();
-
-        if (!$existing) {
-            return 'not_found';
-        }
-        if ((int)$existing['user_id'] !== $ownerUserId) {
-            return 'forbidden';
-        }
-        if ((string)$existing['status'] !== 'menunggu') {
-            return 'locked';
-        }
-
         $this->db->beginTransaction();
         try {
-            $upd = $this->db->prepare("UPDATE donasi SET alamat_pengirim = ?, estimasi_pengiriman = ? WHERE id = ? AND user_id = ?");
+            $check = $this->db->prepare("SELECT id, user_id, status FROM donasi WHERE id = ? LIMIT 1 FOR UPDATE");
+            $check->execute([$donasiId]);
+            $existing = $check->fetch();
+
+            if (!$existing) {
+                $this->db->rollBack();
+                return 'not_found';
+            }
+            if ((int)$existing['user_id'] !== $ownerUserId) {
+                $this->db->rollBack();
+                return 'forbidden';
+            }
+            if ((string)$existing['status'] !== 'menunggu') {
+                $this->db->rollBack();
+                return 'locked';
+            }
+
+            $upd = $this->db->prepare("UPDATE donasi SET alamat_pengirim = ?, estimasi_pengiriman = ? WHERE id = ? AND user_id = ? AND status = 'menunggu'");
             $upd->execute([$alamatPengirim, $estimasiPengiriman, $donasiId, $ownerUserId]);
 
             if ($spesifikasi !== null) {
@@ -208,8 +211,11 @@ class DonasiRepository {
             return 'locked';
         }
 
-        $del = $this->db->prepare("DELETE FROM donasi WHERE id = ? AND user_id = ?");
+        $del = $this->db->prepare("DELETE FROM donasi WHERE id = ? AND user_id = ? AND status = 'menunggu'");
         $del->execute([$donasiId, $ownerUserId]);
+        if ($del->rowCount() === 0) {
+            return 'locked';
+        }
         return 'ok';
     }
 
