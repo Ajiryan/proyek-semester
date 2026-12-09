@@ -180,7 +180,7 @@ $firstDecisionVal = ($firstStatus === 'ditolak') ? 'ditolak' : 'disetujui';
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&amp;display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../html/css/lenis.css">
-    <link rel="stylesheet" href="../html/css/admin.css?v=20261210_v1">
+    <link rel="stylesheet" href="../html/css/admin.css?v=20261210_v2">
 </head>
 <body class="admin-app" data-page="admin-php">
 
@@ -484,6 +484,14 @@ $firstDecisionVal = ($firstStatus === 'ditolak') ? 'ditolak' : 'disetujui';
                                                         FOTO &#8599;
                                                     </button>
                                                 <?php endif; ?>
+                                                <button type="button"
+                                                    class="btn-delete-donasi card-delete-trigger"
+                                                    data-id="<?= $idDonasi; ?>"
+                                                    data-kode="<?= e($kodeResi); ?>"
+                                                    data-barang="<?= e($namaBarang); ?>"
+                                                    data-donor="<?= e($namaDonor); ?>">
+                                                    HAPUS
+                                                </button>
                                                 <span class="card-avatar-chip" title="Donatur: <?= e($namaDonor); ?>"><?= e($donorInitial); ?></span>
                                             </div>
                                         </footer>
@@ -628,6 +636,15 @@ $firstDecisionVal = ($firstStatus === 'ditolak') ? 'ditolak' : 'disetujui';
                         <span>LIHAT BUKTI FOTO BARANG</span>
                         <span aria-hidden="true">&#8599;</span>
                     </button>
+                    <button type="button"
+                        class="inspector-delete-btn btn-delete-donasi"
+                        id="btnInspectorDeleteDonasi"
+                        data-id="<?= $firstId; ?>"
+                        data-kode="<?= e($firstKode); ?>"
+                        data-barang="<?= e($firstBarang); ?>"
+                        data-donor="<?= e($firstDonor); ?>">
+                        HAPUS RIWAYAT DONASI
+                    </button>
                 </div>
             </aside>
 
@@ -680,6 +697,6 @@ $firstDecisionVal = ($firstStatus === 'ditolak') ? 'ditolak' : 'disetujui';
 
     <script src="../html/js/lenis.min.js"></script>
     <script src="../html/js/smooth-scroll.js"></script>
-    <script src="../html/js/admin.js?v=20261210_v1"></script>
+    <script src="../html/js/admin.js?v=20261210_v2"></script>
 </body>
 </html>

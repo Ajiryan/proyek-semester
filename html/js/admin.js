@@ -393,6 +393,73 @@ document.addEventListener('DOMContentLoaded', () => {
             btnPhoto.setAttribute('data-posko', posko);
             btnPhoto.setAttribute('data-kode', kode);
         }
+
+        const btnInspectorDel = document.getElementById('btnInspectorDeleteDonasi');
+        if (btnInspectorDel) {
+            btnInspectorDel.setAttribute('data-id', id);
+            btnInspectorDel.setAttribute('data-kode', kode);
+            btnInspectorDel.setAttribute('data-barang', barang);
+            btnInspectorDel.setAttribute('data-donor', pengirim);
+            btnInspectorDel.disabled = false;
+        }
+    }
+
+    function resetInspectorEmptyState() {
+        const setTxt = (id, val) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = val;
+        };
+        setTxt('inspectorItemTitle', 'Pilih Pengajuan');
+        setTxt('inspectorItemSubtitle', 'Belum ada pengajuan donasi');
+        setTxt('inspectorAlertTitle', '• STATUS PENGAJUAN');
+        setTxt('inspectorAlertDesc', 'Belum ada data pengajuan donasi yang tersedia.');
+        setTxt('inspectorPoskoName', '-');
+        setTxt('inspectorQtyInfo', '0 unit');
+        setTxt('inspectorEtaInfo', 'ESTIMASI TANGGAL PENGIRIMAN');
+        setTxt('inspectorCodeBadge', 'DNS-0000');
+        setTxt('inspectorDonorName', '-');
+        setTxt('inspectorDonorEmail', '-');
+        setTxt('inspectorDonorAddress', '-');
+        setTxt('inspectorSpecText', '-');
+        setTxt('inspectorAdminName', 'BELUM DIPANTAU');
+        setTxt('inspectorUpdatedTime', '-');
+
+        const elAlertBox = document.getElementById('inspectorAlertBox');
+        if (elAlertBox) elAlertBox.className = 'inspector-alert-box alert-neutral';
+
+        const elStatusBadge = document.getElementById('inspectorStatusBadge');
+        if (elStatusBadge) {
+            elStatusBadge.className = 'status-badge badge-status-pending';
+            elStatusBadge.textContent = '• MENUNGGU';
+        }
+
+        const elThumb = document.getElementById('inspectorThumbImg');
+        const elFallback = document.getElementById('inspectorIconFallback');
+        if (elThumb) {
+            elThumb.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=';
+            elThumb.classList.add('is-hidden');
+        }
+        if (elFallback) {
+            elFallback.textContent = 'DNS';
+            elFallback.classList.remove('is-hidden');
+        }
+
+        const elForm = document.getElementById('inspectorUpdateForm');
+        const elIdInput = document.getElementById('inspectorDonasiIdInput');
+        if (elForm) elForm.setAttribute('data-donasi-id', '0');
+        if (elIdInput) elIdInput.value = '';
+
+        const btnPhoto = document.getElementById('btnInspectorOpenPhoto');
+        if (btnPhoto) btnPhoto.setAttribute('data-img', '');
+
+        const btnInspectorDel = document.getElementById('btnInspectorDeleteDonasi');
+        if (btnInspectorDel) {
+            btnInspectorDel.setAttribute('data-id', '0');
+            btnInspectorDel.setAttribute('data-kode', '');
+            btnInspectorDel.setAttribute('data-barang', '');
+            btnInspectorDel.setAttribute('data-donor', '');
+            btnInspectorDel.disabled = true;
+        }
     }
 
     function bindCardInteraction(cardEl) {
@@ -813,6 +880,106 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.form-update-donasi').forEach(bindUpdateFormSubmit);
 
+    // 8B. Handler Hapus Riwayat Kotak Donasi (Kartu & Inspector Kanan)
+    async function handleDeleteDonasi(triggerBtn) {
+        const donasiId = String(triggerBtn.getAttribute('data-id') || '0');
+        if (!donasiId || donasiId === '0') {
+            showToast('Pilih salah satu kotak donasi terlebih dahulu.', 'error');
+            return;
+        }
+
+        const kode = triggerBtn.getAttribute('data-kode') || `DNS-${donasiId.padStart(4, '0')}`;
+        const barang = triggerBtn.getAttribute('data-barang') || 'pengajuan ini';
+        const donor = triggerBtn.getAttribute('data-donor') || 'Donatur';
+
+        const confirmed = window.confirm(
+            `Hapus permanen riwayat donasi ${kode} (${barang} dari ${donor})?\nTindakan ini tidak dapat dibatalkan.`
+        );
+        if (!confirmed) return;
+
+        const safeId = CSS.escape(donasiId);
+        const relatedBtns = document.querySelectorAll(`.btn-delete-donasi[data-id="${safeId}"]`);
+        relatedBtns.forEach((b) => { b.disabled = true; });
+
+        try {
+            const formData = new FormData();
+            formData.set('donasi_id', donasiId);
+            if (currentCsrfToken) {
+                formData.set('csrf_token', currentCsrfToken);
+            }
+
+            const targetUrl = isClientAdminPage
+                ? '../admin/delete_donasi.php'
+                : 'delete_donasi.php';
+
+            const response = await fetch(targetUrl, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    ...(currentCsrfToken ? { 'X-CSRF-Token': currentCsrfToken } : {})
+                },
+                credentials: 'same-origin',
+                body: formData
+            });
+
+            if (response.status === 401 || response.status === 403) {
+                const errJson = await response.json().catch(() => null);
+                showToast((errJson && errJson.message) || 'Sesi berakhir atau akses ditolak.', 'error');
+                if (response.status === 401) {
+                    setTimeout(() => {
+                        window.location.href = isClientAdminPage ? 'login.html?error=unauthorized' : 'login.php?error=unauthorized';
+                    }, 1200);
+                }
+                return;
+            }
+
+            const result = await response.json();
+            if (response.ok && result.status === 'success') {
+                const card = document.querySelector(`.donasi-card.donasi-row[data-id="${safeId}"]`);
+                const wasSelected = card ? card.classList.contains('is-selected') : false;
+                if (card) card.remove();
+
+                if (result.data && result.data.statistik) {
+                    renderStatistikCards(result.data.statistik);
+                }
+
+                const remainingCards = document.querySelectorAll('.donasi-card.donasi-row');
+                if (remainingCards.length === 0) {
+                    renderDonasiCards([]);
+                    resetInspectorEmptyState();
+                } else {
+                    applyClientFilters();
+                    if (wasSelected) {
+                        const firstVisible = document.querySelector('.donasi-card.donasi-row:not(.row-hidden)');
+                        if (firstVisible) {
+                            selectCardIntoInspector(firstVisible, false);
+                        } else {
+                            resetInspectorEmptyState();
+                        }
+                    }
+                }
+
+                showToast(result.message || `Riwayat donasi ${kode} berhasil dihapus.`, 'success');
+            } else {
+                showToast((result && result.message) || 'Gagal menghapus riwayat donasi.', 'error');
+            }
+        } catch (err) {
+            console.error('Delete donasi error:', err);
+            showToast('Gagal menghubungi server saat menghapus donasi.', 'error');
+        } finally {
+            relatedBtns.forEach((b) => { b.disabled = false; });
+        }
+    }
+
+    document.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('.btn-delete-donasi');
+        if (delBtn) {
+            e.stopPropagation();
+            handleDeleteDonasi(delBtn);
+        }
+    });
+
     // 9. Render Grid Kartu 3 Kolom untuk html/admin.html
     function formatDateShort(dateStr) {
         if (!dateStr) return '-';
@@ -1008,6 +1175,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 btnPhoto.textContent = 'FOTO ↗';
                 footerRight.appendChild(btnPhoto);
             }
+
+            const btnDelete = document.createElement('button');
+            btnDelete.type = 'button';
+            btnDelete.className = 'btn-delete-donasi card-delete-trigger';
+            btnDelete.setAttribute('data-id', String(idDonasi));
+            btnDelete.setAttribute('data-kode', kodeResi);
+            btnDelete.setAttribute('data-barang', namaBarang);
+            btnDelete.setAttribute('data-donor', namaDonor);
+            btnDelete.textContent = 'HAPUS';
+            footerRight.appendChild(btnDelete);
 
             const avatarChip = document.createElement('span');
             avatarChip.className = 'card-avatar-chip';

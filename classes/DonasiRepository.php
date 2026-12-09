@@ -330,6 +330,49 @@ class DonasiRepository {
     }
 
     /**
+     * Menghapus pengajuan/riwayat donasi oleh Admin secara permanen (Prepared Statement + Transaksi).
+     * Mengembalikan array info donasi yang dihapus (termasuk foto_barang), atau null jika tidak ditemukan.
+     */
+    public function hapusDonasiByAdmin(int $donasiId): ?array {
+        if ($donasiId <= 0) {
+            return null;
+        }
+
+        $this->db->beginTransaction();
+        try {
+            $check = $this->db->prepare(
+                "SELECT d.id, d.nama_pengirim, dd.nama_barang, dd.foto_barang
+                 FROM donasi d
+                 LEFT JOIN detail_donasi dd ON d.id = dd.donasi_id
+                 WHERE d.id = ?
+                 LIMIT 1
+                 FOR UPDATE"
+            );
+            $check->execute([$donasiId]);
+            $existing = $check->fetch();
+
+            if (!$existing) {
+                $this->db->rollBack();
+                return null;
+            }
+
+            $delDetail = $this->db->prepare("DELETE FROM detail_donasi WHERE donasi_id = ?");
+            $delDetail->execute([$donasiId]);
+
+            $delDonasi = $this->db->prepare("DELETE FROM donasi WHERE id = ?");
+            $delDonasi->execute([$donasiId]);
+
+            $this->db->commit();
+            return $existing;
+        } catch (\Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+            throw $e;
+        }
+    }
+
+    /**
      * Menghitung ringkasan statistik pengajuan donasi
      */
     public function getStatistikDonasi(?int $onlyUserId = null): array {
