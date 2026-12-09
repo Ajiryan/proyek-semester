@@ -41,27 +41,25 @@
               btnOpenLogin.href = '#logout';
               btnOpenLogin.onclick = async (e) => {
                 e.preventDefault();
-                if (confirm('Apakah Anda yakin ingin keluar (Logout)?')) {
-                  try {
-                    await fetch('../api/auth.php?action=logout', {
-                      method: 'POST',
-                      headers: { 'X-CSRF-Token': data.csrf_token || '' },
-                      credentials: 'same-origin'
-                    });
-                  } catch (err) {
-                    // Abaikan kegagalan jaringan saat logout
-                  }
-                  sessionStorage.clear();
-                  localStorage.removeItem('isLoggedIn');
-                  localStorage.removeItem('userRole');
-                  localStorage.removeItem('userName');
-                  localStorage.removeItem('userEmail');
-                  localStorage.removeItem('userAvatar');
-                  localStorage.removeItem('donasi_form_draft_v2');
-                  localStorage.removeItem('user_donasi_history');
-                  localStorage.removeItem('device_google_accounts_v2');
-                  window.location.href = 'login.html?logout=1';
+                try {
+                  await fetch('../api/auth.php?action=logout', {
+                    method: 'POST',
+                    headers: { 'X-CSRF-Token': data.csrf_token || '' },
+                    credentials: 'same-origin'
+                  });
+                } catch (err) {
+                  // Abaikan kegagalan jaringan saat logout
                 }
+                sessionStorage.clear();
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userRole');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('userAvatar');
+                localStorage.removeItem('donasi_form_draft_v2');
+                localStorage.removeItem('user_donasi_history');
+                localStorage.removeItem('device_google_accounts_v2');
+                window.location.href = 'login.html?logout=1';
               };
             }
             return;
