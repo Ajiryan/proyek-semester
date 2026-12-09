@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="text-scale" content="scale">
+    <meta name="description" content="Formulir pengajuan donasi barang bantuan dan pemantauan riwayat pengiriman logistik ke posko resmi tanggap bencana Kota Tarakan.">
+    <title>Formulir Donasi - Donasi &amp; Peduli</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23047857'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
+
+    <!-- Tipografi Resmi (Plus Jakarta Sans, Geist Sans & Geist Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap"
+        onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    </noscript>
+
+    <!-- Stylesheets Eksternal -->
+    <link rel="stylesheet" href="css/lenis.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/shadcn-ui.min.css?v=1.3.0">
+    <link rel="stylesheet" href="css/donasi.min.css?v=20261208_min2">
+    <link rel="stylesheet" href="css/navbar.min.css?v=20261208_min2">
+
+    <!-- Scripts Eksternal -->
+    <script defer src="js/lenis.min.js"></script>
+    <script defer src="js/smooth-scroll.js"></script>
+    <script defer src="js/shadcn-ui.min.js?v=1.3.0"></script>
+    <script defer src="js/navbar.js?v=20261126_mega2"></script>
+    <script type="module" src="js/donasi.js?v=20261126_split6"></script>
+</head>
+
+<body>
+
+    <!-- LAPISAN BACKGROUND ARSITEKTURAL + AURORA BENCANA -->
+    <div class="donasi-bg-photo" aria-hidden="true"></div>
+    <div class="donasi-bg-aurora" aria-hidden="true"></div>
+    <div class="donasi-bg-grid" aria-hidden="true"></div>
+
+    <!-- HEADER NAVIGASI SERAGAM SELURUH HALAMAN -->
+    <header class="site-topbar" id="site-topbar">
+        <div class="site-topbar-inner">
+            <a href="dashboard.html" class="brand-container">
+                <div class="brand-icon-wrap">
+                    <svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                        </path>
+                    </svg>
+                </div>
+                <span class="brand-title">Donasi <span>&amp; Peduli</span></span>
+            </a>
+
+            <button type="button" id="nav-mobile-toggle" class="nav-hamburger-btn" aria-expanded="false"
+                aria-controls="site-nav-collapse" aria-label="Buka menu navigasi">
+                <span class="hamburger-box" aria-hidden="true">
+                    <span class="hamburger-line line-1"></span>
+                    <span class="hamburger-line line-2"></span>
+                    <span class="hamburger-line line-3"></span>
+                </span>
+            </button>
+
+            <div class="site-nav-collapse" id="site-nav-collapse">
+                <nav class="site-nav" aria-label="Navigasi Utama">
+                    <ul id="main-nav-list" class="site-nav-list">
+                        <li>
+                            <a href="dashboard.html" class="nav-item-link" data-nav="beranda">Beranda</a>
+                        </li>
+
+                        <!-- DROPDOWN 1: PANTAUAN & BERITA -->
+                        <li class="nav-mega-item">
+                            <button type="button" class="nav-item-link nav-mega-trigger" data-mega-trigger="pantauan"
+                                aria-expanded="false" aria-controls="mega-panel-pantauan">
+                                <span>Pantauan &amp; Berita</span>
+                                <svg class="nav-chevron-icon" width="16" height="16" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+
+                            <div id="mega-panel-pantauan" class="mega-menu-panel">
+                                <div class="mega-menu-grid">
+                                    <div class="mega-main-col">
+                                        <div class="mega-group">
+                                            <span class="mega-group-title">Pantauan Real-Time</span>
+                                            <div class="mega-items-grid">
+                                                <a href="dashboard.html#berita" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Radar Gempa BMKG</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Parameter magnitudo &amp; peta ShakeMap TEWS terkini.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="dashboard.html#katalog-berita" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Katalog Berita Bencana</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Laporan situasi darurat dan distribusi posko nasional.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="dashboard.html#standar-heading" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Prioritas Logistik Posko</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Standar kelayakan dan daftar kebutuhan barang fisik.</span>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                        <div class="mega-group">
+                                            <span class="mega-group-title">Filter Situasi Wilayah</span>
+                                            <div class="mega-items-grid">
+                                                <a href="dashboard.html?filter=banjir#katalog-berita" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Banjir &amp; Evakuasi</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Titik pengungsian warga &amp; respons banjir wilayah.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="dashboard.html?filter=logistik#katalog-berita" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Logistik &amp; Dapur Umum</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Distribusi pangan siap saji, beras, dan air bersih.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="dashboard.html?filter=medis#katalog-berita" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Medis &amp; Vulkanik</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Pasokan obat P3K, masker N95, dan selimut darurat.</span>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mega-spotlight-col">
+                                        <span class="mega-group-title">Update Sistem</span>
+                                        <a href="dashboard.html#berita" class="mega-spotlight-card">
+                                            <div class="mega-spotlight-thumb">
+                                                <img src="img/berita/gempa-1.jpg" loading="lazy" decoding="async" alt="Integrasi Live BMKG TEWS">
+                                                <span class="mega-spotlight-tag">BMKG TEWS</span>
+                                            </div>
+                                            <strong class="mega-spotlight-title">Integrasi Pantauan Seismik Real-Time</strong>
+                                            <span class="mega-spotlight-desc">Sinkronisasi otomatis data gempa terkini setiap 30 detik.</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- DROPDOWN 2: LAYANAN DONASI -->
+                        <li class="nav-mega-item">
+                            <button type="button" class="nav-item-link nav-mega-trigger" data-mega-trigger="layanan"
+                                aria-expanded="false" aria-controls="mega-panel-layanan">
+                                <span>Layanan Donasi</span>
+                                <svg class="nav-chevron-icon" width="16" height="16" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+
+                            <div id="mega-panel-layanan" class="mega-menu-panel">
+                                <div class="mega-menu-grid">
+                                    <div class="mega-main-col">
+                                        <div class="mega-group">
+                                            <span class="mega-group-title">Penyaluran Bantuan Barang</span>
+                                            <div class="mega-items-grid">
+                                                <a href="#donasi-form" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Formulir Pengajuan Donasi</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Ajukan bantuan pangan, sandang, dan obat-obatan fisik.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="#riwayat-donasi-list" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Riwayat &amp; Status Donasi</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Pantau status verifikasi pengajuan bantuan Anda.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="#tanggal-pengiriman" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Penjadwalan Pengiriman</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Atur pengiriman via kurir ekspedisi atau antar langsung.</span>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                        <div class="mega-group">
+                                            <span class="mega-group-title">Akun &amp; Akses Donatur</span>
+                                            <div class="mega-items-grid">
+                                                <a href="login.html" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Masuk Akun Donatur</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Akses akun terdaftar dengan email atau Google OAuth.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="login.html?mode=register" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Daftar Donatur Baru</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Registrasi akun donatur baru secara cepat dan aman.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="dashboard.html#overview-heading" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Cakupan Posko Wilayah</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Ringkasan metrik distribusi dan jangkauan posko aktif.</span>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mega-spotlight-col">
+                                        <span class="mega-group-title">Sorotan Posko</span>
+                                        <a href="#donasi-form" class="mega-spotlight-card">
+                                            <div class="mega-spotlight-thumb">
+                                                <img src="img/berita/berita-7-logistik.jpg" loading="lazy" decoding="async" alt="Penyaluran Donasi Barang Fisik">
+                                                <span class="mega-spotlight-tag">100% Fisik</span>
+                                            </div>
+                                            <strong class="mega-spotlight-title">Penyaluran Logistik Tepat Sasaran</strong>
+                                            <span class="mega-spotlight-desc">Setiap bantuan fisik diverifikasi langsung oleh petugas posko.</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li id="nav-admin-item" class="is-hidden">
+                            <a href="admin.html" class="nav-item-link">Panel Admin</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- KANAN: Tombol Aksi Sekunder (Outline) & Primer (Solid) -->
+                <div class="site-topbar-actions">
+                    <a href="login.html" id="btn-open-login" class="nav-btn-outline" data-nav="login">Login / Registrasi</a>
+                    <a href="donasi.html" id="btn-open-donasi" class="nav-btn-cta" aria-current="page">
+                        <span>Form Donasi</span>
+                        <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div id="mega-menu-backdrop" class="mega-menu-backdrop" aria-hidden="true"></div>
+
+    <!-- KONTEN UTAMA: DETACHED SPLIT-SCREEN (2 KOTAK TERPISAH BERDAMPINGAN) -->
+    <main class="shadcn-page-shell">
+
+        <!-- HERO HEADER RINGKAS DENGAN BREADCRUMB & BADGE -->
+        <div class="donasi-hero-header">
+            <div class="hero-top-pills">
+                <nav aria-label="Breadcrumb" class="breadcrumb shadcn-hero-breadcrumb">
+                    <ol>
+                        <li><a href="dashboard.html">Beranda</a></li>
+                        <li aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m9 18 6-6-6-6"></path>
+                            </svg>
+                        </li>
+                        <li><span aria-current="page">Formulir Donasi</span></li>
+                    </ol>
+                </nav>
+
+                <span class="badge shadcn-live-badge">
+                    <span class="status-live-dot" aria-hidden="true"></span>
+                    Penerimaan Bantuan Aktif
+                </span>
+            </div>
+
+            <h1 class="page-title" id="form-heading">Formulir Pengajuan Donasi Barang</h1>
+            <p class="page-subtitle">Ketikkan identitas pengirim, rincian bantuan fisik, serta posko tujuan untuk
+                diverifikasi langsung oleh tim posko tanggap bencana.</p>
+        </div>
+
+        <!-- ==================================================================
+             WRAPPER 2 KOTAK TERPISAH (DETACHED SPLIT-SCREEN)
+             - Kotak Kiri (~39%): Khusus 1 Gambar Statis (Sticky di Desktop)
+             - Kotak Kanan (~61%): Area Form Pengisian dengan Floating Label
+             ================================================================== -->
+        <div class="donasi-detached-split">
+
+            <!-- KOTAK KIRI (~39%): KHUSUS 1 GAMBAR STATIS PORTRAIT MEMANJANG KE BAWAH -->
+            <aside class="donasi-static-image-card" aria-label="Visual Penyaluran Logistik Bencana">
+                <div class="static-image-frame">
+                    <img src="img/berita/posko-donasi-portrait.webp?v=20261208_webp1"
+                        fetchpriority="high" decoding="async"
+                        alt="Tumpukan kotak bantuan logistik pangan (Food) dan obat-obatan (Medicine) untuk penyintas bencana"
+                        class="static-cover-img">
+                </div>
+                <div class="static-image-overlay">
+                    <span class="static-image-badge">
+                        <span class="status-live-dot" aria-hidden="true"></span>
+                        Posko Logistik Darurat
+                    </span>
+                    <h2 class="static-image-title">Bantuan Fisik Tepat Sasaran untuk Penyintas Bencana</h2>
+                    <p class="static-image-caption">
+                        Setiap paket pangan, sandang, dan obat-obatan yang Anda ajukan diverifikasi langsung oleh petugas posko penerima.
+                    </p>
+                </div>
+            </aside>
+
+            <!-- KOTAK KANAN (~61%): AREA FORM PENGISIAN -->
+            <section class="card shadcn-main-card" aria-labelledby="form-heading">
+
+                <!-- Header Form -->
+                <header class="shadcn-card-header">
+                    <div class="form-header-brand-row">
+                        <div class="form-header-emblem" aria-hidden="true">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"
+                                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div class="shadcn-card-heading-group">
+                            <h2 class="shadcn-card-title-lg">Lembar Pengajuan Bantuan Logistik</h2>
+                            <p class="shadcn-card-desc-lg">Seluruh kolom diisi dengan ketikan langsung. Kolom bertanda <span class="req">*</span> wajib dilengkapi.</p>
+                        </div>
+                    </div>
+                    <span class="badge shadcn-badge-lg" data-variant="secondary">3 Bagian Isian</span>
+                </header>
+
+                <!-- Isi Form -->
+                <div class="shadcn-card-content">
+
+                    <!-- Banner Simpan Draft Otomatis -->
+                    <div id="draft-alert" class="shadcn-draft-banner">
+                        <div class="shadcn-draft-info">
+                            <div class="shadcn-draft-icon" aria-hidden="true">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                    <polyline stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="17 21 17 13 7 13 7 21"></polyline>
+                                    <polyline stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="7 3 7 8 15 8"></polyline>
+                                </svg>
+                            </div>
+                            <div class="shadcn-draft-copy">
+                                <strong class="shadcn-draft-heading">Penyimpanan Draft Otomatis</strong>
+                                <span id="draft-status" class="shadcn-draft-sub">Isian tersimpan otomatis sebagai draft di
+                                    peramban ini.</span>
+                            </div>
+                        </div>
+                        <button type="button" id="btn-clear-draft" class="btn shadcn-btn-reset anim-btn" data-variant="destructive" data-size="sm">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"
+                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            <span>Reset Formulir</span>
+                        </button>
+                    </div>
+
+                    <!-- Alert Ringkasan Galat Validasi -->
+                    <div id="errorSummary" role="alert" aria-live="polite" class="shadcn-error-box is-hidden" tabindex="-1">
+                        <div class="shadcn-error-head">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                            <h2>Mohon periksa kembali isian berikut:</h2>
+                        </div>
+                        <ul id="errorList" class="error-list-items"></ul>
+                    </div>
+
+                    <form id="donasi-form" action="../api/donasi.php" method="POST" novalidate class="shadcn-form-stack">
+
+                        <!-- BAGIAN 01: IDENTITAS PENGIRIM -->
+                        <fieldset class="shadcn-section">
+                            <legend class="shadcn-section-legend">
+                                <span class="badge shadcn-step-badge" aria-hidden="true">01</span>
+                                <span>Identitas Pengirim Donasi</span>
+                            </legend>
+                            <p class="shadcn-section-desc">Data donatur untuk pencatatan resi tanda terima resmi dan pemantauan status bantuan.</p>
+
+                            <div class="shadcn-section-fields">
+                                <div class="shadcn-grid-two">
+                                    <!-- Field 1: Nama Lengkap Donatur (Floating Label) -->
+                                    <div class="field shadcn-field">
+                                        <div class="floating-donasi-control">
+                                            <input type="text" id="nama-donatur" name="nama" autocomplete="name" enterkeyhint="next" required
+                                                aria-describedby="hint-nama error-nama"
+                                                placeholder=" " class="floating-donasi-input">
+                                            <label for="nama-donatur" class="floating-donasi-label">
+                                                Nama Lengkap Donatur <span class="req" aria-hidden="true">*</span>
+                                            </label>
+                                            <span class="field-right-icon" aria-hidden="true">
+                                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                                                    <circle cx="12" cy="7" r="4"></circle>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                        <span id="hint-nama" class="shadcn-field-hint">Nama sesuai identitas pengirim bantuan</span>
+                                        <span class="field-error" id="error-nama" aria-live="polite"></span>
+                                    </div>
+
+                                    <!-- Field 2: Alamat Email / Gmail (Floating Label) -->
+                                    <div class="field shadcn-field">
+                                        <div class="floating-donasi-control">
+                                            <input type="email" id="email-donatur" name="email" autocomplete="email" spellcheck="false" enterkeyhint="next" required
+                                                aria-describedby="hint-email error-email"
+                                                placeholder=" " class="floating-donasi-input">
+                                            <label for="email-donatur" class="floating-donasi-label">
+                                                Alamat Email / Gmail <span class="req" aria-hidden="true">*</span>
+                                            </label>
+                                            <span class="field-right-icon" aria-hidden="true">
+                                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                        <span id="hint-email" class="shadcn-field-hint">Digunakan untuk pengiriman nomor resi donasi</span>
+                                        <span class="field-error" id="error-email" aria-live="polite"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Field 3: Alamat Pengirim / Domisili (Full-Width Floating Label) -->
+                                <div class="field shadcn-field-single">
+                                    <div class="floating-donasi-control">
+                                        <input type="text" id="alamat-donatur" name="alamat" autocomplete="address-line1" enterkeyhint="next" required
+                                            aria-describedby="hint-alamat error-alamat"
+                                            placeholder=" " class="floating-donasi-input">
+                                        <label for="alamat-donatur" class="floating-donasi-label">
+                                            Alamat Pengirim / Domisili <span class="req" aria-hidden="true">*</span>
+                                        </label>
+                                        <span class="field-right-icon" aria-hidden="true">
+                                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                                                <circle cx="12" cy="10" r="3"></circle>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                    <span id="hint-alamat" class="shadcn-field-hint">Tuliskan nama jalan, nomor rumah, kelurahan, atau kota pengirim</span>
+                                    <span class="field-error" id="error-alamat" aria-live="polite"></span>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <hr class="shadcn-divider" aria-hidden="true">
+
+                        <!-- BAGIAN 02: RINCIAN & FOTO BARANG BANTUAN -->
+                        <fieldset class="shadcn-section">
+                            <legend class="shadcn-section-legend">
+                                <span class="badge shadcn-step-badge" aria-hidden="true">02</span>
+                                <span>Rincian &amp; Kondisi Barang Bantuan</span>
+                            </legend>
+                            <p class="shadcn-section-desc">Ketik jenis barang, angka jumlah unit/paket, serta spesifikasi kondisi barang secara jelas.</p>
+
+                            <div class="shadcn-section-fields">
+                                <div class="shadcn-grid-two">
+                                    <!-- Field 4: Jenis / Nama Barang Donasi (Floating Label) -->
+                                    <div class="field shadcn-field">
+                                        <div class="floating-donasi-control">
+                                            <input type="text" id="kategori-barang" name="kategori" enterkeyhint="next" required
+                                                aria-describedby="hint-kategori error-kategori"
+                                                placeholder=" " class="floating-donasi-input">
+                                            <label for="kategori-barang" class="floating-donasi-label">
+                                                Jenis / Nama Barang Donasi <span class="req" aria-hidden="true">*</span>
+                                            </label>
+                                            <span class="field-right-icon" aria-hidden="true">
+                                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="m7.5 4.27 9 5.15"></path>
+                                                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+                                                    <path d="m3.3 7 8.7 5 8.7-5"></path>
+                                                    <path d="M12 22V12"></path>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                        <span id="hint-kategori" class="shadcn-field-hint">Misal: Sembako Beras, Selimut, Obat P3K</span>
+                                        <span class="field-error" id="error-kategori" aria-live="polite"></span>
+                                    </div>
+
+                                    <!-- Field 5: Jumlah Barang (Floating Label) -->
+                                    <div class="field shadcn-field">
+                                        <div class="floating-donasi-control">
+                                            <input type="text" inputmode="numeric" id="jumlah-unit" name="jumlah" enterkeyhint="next" required
+                                                aria-describedby="hint-jumlah error-jumlah"
+                                                placeholder=" " class="floating-donasi-input">
+                                            <label for="jumlah-unit" class="floating-donasi-label">
+                                                Jumlah Barang (Unit / Paket) <span class="req" aria-hidden="true">*</span>
+                                            </label>
+                                            <span class="field-right-icon" aria-hidden="true">
+                                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="4" x2="20" y1="9" y2="9"></line>
+                                                    <line x1="4" x2="20" y1="15" y2="15"></line>
+                                                    <line x1="10" x2="8" y1="3" y2="21"></line>
+                                                    <line x1="16" x2="14" y1="3" y2="21"></line>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                        <span id="hint-jumlah" class="shadcn-field-hint">Ketik angka saja antara 1 sampai 5000</span>
+                                        <span class="field-error" id="error-jumlah" aria-live="polite"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Field 6: Spesifikasi & Kondisi Barang (Textarea Floating Label) -->
+                                <div class="field shadcn-field-single">
+                                    <div class="floating-donasi-control floating-textarea-control">
+                                        <textarea id="detail-barang" name="detail" rows="4" required
+                                            aria-describedby="hint-detail error-detail"
+                                            placeholder=" " class="textarea shadcn-textarea floating-donasi-input"></textarea>
+                                        <label for="detail-barang" class="floating-donasi-label">
+                                            Spesifikasi &amp; Kondisi Barang <span class="req" aria-hidden="true">*</span>
+                                        </label>
+                                        <span class="field-right-icon textarea-right-icon" aria-hidden="true">
+                                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                                <polyline points="14 2 14 8 20 8"></polyline>
+                                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                    <span id="hint-detail" class="shadcn-field-hint">Tuliskan ukuran, isi paket, kelayakan, atau masa berlaku bila makanan/obat (minimal 10 karakter)</span>
+                                    <span class="field-error" id="error-detail" aria-live="polite"></span>
+                                </div>
+
+                                <!-- Field 7: Foto Kondisi Barang (Label di Atas untuk File Upload) -->
+                                <div class="field shadcn-field-single">
+                                    <div class="shadcn-label-row">
+                                        <label for="input-foto-barang" class="shadcn-label">Foto Kondisi Barang</label>
+                                        <span class="badge shadcn-badge-opt" data-variant="secondary">Opsional, Disarankan</span>
+                                    </div>
+                                    <input type="file" id="input-foto-barang" accept="image/*" class="is-hidden">
+
+                                    <button type="button" id="drop-zone-foto" class="empty shadcn-dropzone anim-btn">
+                                        <span class="shadcn-dropzone-icon" aria-hidden="true">
+                                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                                <polyline stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" points="17 8 12 3 7 8"></polyline>
+                                                <line stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" x1="12" y1="3" x2="12" y2="15"></line>
+                                            </svg>
+                                        </span>
+                                        <span class="shadcn-dropzone-copy">
+                                            <strong class="shadcn-dropzone-title">Klik atau seret foto kondisi barang ke area ini</strong>
+                                            <span class="shadcn-dropzone-desc">Mendukung format JPG, PNG, atau WEBP &bull; Ukuran maksimal 5 MB</span>
+                                        </span>
+                                    </button>
+
+                                    <!-- Preview Foto Terunggah -->
+                                    <div id="preview-foto-box" class="shadcn-photo-item">
+                                        <img id="preview-foto-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Pratinjau Kondisi Barang" class="preview-img">
+                                        <div class="preview-meta">
+                                            <strong id="preview-foto-name" class="preview-meta-name">nama-foto.jpg</strong>
+                                            <div class="preview-meta-badges">
+                                                <span id="preview-foto-size" class="badge shadcn-badge-opt" data-variant="outline">0 KB</span>
+                                                <span class="badge shadcn-badge-ready">Siap Dilampirkan</span>
+                                            </div>
+                                        </div>
+                                        <button type="button" id="btn-hapus-foto" class="btn shadcn-btn-remove anim-btn" data-variant="destructive" data-size="sm">
+                                            <span>Hapus Foto</span>
+                                        </button>
+                                    </div>
+                                    <span class="field-error" id="error-foto" aria-live="polite"></span>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <hr class="shadcn-divider" aria-hidden="true">
+
+                        <!-- BAGIAN 03: POSKO TUJUAN & JADWAL PENGIRIMAN -->
+                        <fieldset class="shadcn-section">
+                            <legend class="shadcn-section-legend">
+                                <span class="badge shadcn-step-badge" aria-hidden="true">03</span>
+                                <span>Posko Tujuan &amp; Jadwal Pengiriman</span>
+                            </legend>
+                            <p class="shadcn-section-desc">Ketik nama posko penerima dan tanggal rencana pengiriman bantuan Anda.</p>
+
+                            <div class="shadcn-section-fields">
+                                <div class="shadcn-grid-two">
+                                    <!-- Field 8: Posko Penerima Tujuan (Floating Label) -->
+                                    <div class="field shadcn-field">
+                                        <div class="floating-donasi-control">
+                                            <input type="text" id="posko-tujuan" name="posko" enterkeyhint="next" required
+                                                aria-describedby="hint-posko error-posko"
+                                                placeholder=" " class="floating-donasi-input">
+                                            <label for="posko-tujuan" class="floating-donasi-label">
+                                                Posko Penerima Tujuan <span class="req" aria-hidden="true">*</span>
+                                            </label>
+                                            <span class="field-right-icon" aria-hidden="true">
+                                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path>
+                                                    <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path>
+                                                    <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path>
+                                                    <path d="M10 6h4"></path>
+                                                    <path d="M10 10h4"></path>
+                                                    <path d="M10 14h4"></path>
+                                                    <path d="M10 18h4"></path>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                        <span id="hint-posko" class="shadcn-field-hint">Misal: Posko BPBD Kota Tarakan</span>
+                                        <span class="field-error" id="error-posko" aria-live="polite"></span>
+                                    </div>
+
+                                    <!-- Field 9: Estimasi Tanggal Pengiriman (Date Picker Kalender) -->
+                                    <div class="field shadcn-field">
+                                        <div class="floating-donasi-control floating-date-control has-value">
+                                            <input type="date" id="tanggal-pengiriman" name="tanggal" required
+                                                aria-describedby="hint-tanggal error-tanggal"
+                                                class="floating-donasi-input date-picker-input">
+                                            <label for="tanggal-pengiriman" class="floating-donasi-label">
+                                                Estimasi Tanggal Pengiriman <span class="req" aria-hidden="true">*</span>
+                                            </label>
+                                            <span class="field-right-icon date-right-icon" aria-hidden="true">
+                                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M8 2v4"></path>
+                                                    <path d="M16 2v4"></path>
+                                                    <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                                                    <path d="M3 10h18"></path>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                        <span id="hint-tanggal" class="shadcn-field-hint">Klik untuk memilih tanggal pengiriman dari kalender</span>
+                                        <span class="field-error" id="error-tanggal" aria-live="polite"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <hr class="shadcn-divider" aria-hidden="true">
+
+                        <!-- CHECKBOX CARD PERNYATAAN KELAYAKAN -->
+                        <div class="field shadcn-field-single">
+                            <label class="shadcn-check-card">
+                                <input type="checkbox" id="check-kelayakan" name="kelayakan" required
+                                    aria-describedby="error-kelayakan" class="input shadcn-checkbox">
+                                <span class="shadcn-check-text">
+                                    <strong class="shadcn-check-title">Pernyataan Kelayakan Barang Bantuan</strong>
+                                    <span class="shadcn-check-desc">Saya menyatakan bahwa barang bantuan yang diajukan dalam
+                                        kondisi <strong>bersih, layak pakai atau konsumsi</strong>, serta sesuai dengan
+                                        keterangan yang saya tuliskan.</span>
+                                </span>
+                            </label>
+                            <span class="field-error" id="error-kelayakan" aria-live="polite"></span>
+                        </div>
+
+                        <!-- FOOTER AKSI TOMBOL INTERAKTIF -->
+                        <div class="shadcn-form-footer">
+                            <a href="dashboard.html" class="btn shadcn-btn-back anim-btn" data-variant="outline" data-size="lg">
+                                <span class="btn-arrow-left" aria-hidden="true">&larr;</span>
+                                <span>Kembali ke Beranda</span>
+                            </a>
+                            <button type="submit" id="btn-submit-donasi" class="btn shadcn-btn-submit anim-btn" data-variant="primary" data-size="lg">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                </svg>
+                                <span id="btn-submit-label">Kirim Pengajuan Donasi</span>
+                                <span class="btn-arrow-right" aria-hidden="true">&rarr;</span>
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- KARTU RIWAYAT PENGAJUAN DONASI -->
+        <section class="card shadcn-history-card" id="riwayat-donasi-card" aria-labelledby="riwayat-heading">
+            <header class="shadcn-card-header">
+                <div class="shadcn-card-heading-group">
+                    <h2 class="shadcn-card-title-lg" id="riwayat-heading">Riwayat Pengajuan Donasi Saya</h2>
+                    <p class="shadcn-card-desc-lg">Daftar pengajuan bantuan pada akun Anda beserta status verifikasi terbaru dari admin posko.</p>
+                </div>
+                <span class="badge shadcn-badge-lg" data-variant="outline">Sinkron Akun</span>
+            </header>
+            <div class="shadcn-card-content">
+                <div id="riwayat-donasi-list" class="item-group shadcn-history-list">
+                    <p class="history-empty-text">Memuat riwayat donasi Anda...</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================================
+         POP-UP MODAL LOADING & SUKSES (<dialog id="modal-sukses">)
+         - Tahap 1: State Loading (Spinner Melingkar + "Memproses donasi...")
+         - Tahap 2: State Sukses (Centang Beranimasi + "Donasi Berhasil!" +
+           "Terima kasih sudah berdonasi")
+         ====================================================================== -->
+    <dialog id="modal-sukses" class="dialog shadcn-dialog" aria-labelledby="modal-title" data-lenis-prevent>
+        <div class="shadcn-dialog-panel">
+
+            <!-- TAHAP 1: STATE LOADING -->
+            <div id="modal-state-loading" class="modal-loading-stage">
+                <div class="modal-spinner-ring" aria-hidden="true">
+                    <svg class="modal-spinner-svg" viewBox="0 0 100 100">
+                        <circle class="modal-spinner-track" cx="50" cy="50" r="40"></circle>
+                        <circle class="modal-spinner-arc" cx="50" cy="50" r="40"></circle>
+                    </svg>
+                    <div class="modal-spinner-core">
+                        <svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                            </path>
+                        </svg>
+                    </div>
+                </div>
+                <p id="modal-loading-text" class="modal-loading-title">Memproses donasi...</p>
+                <span class="modal-loading-sub">Mohon tunggu sebentar, data bantuan Anda sedang dikirim ke posko.</span>
+            </div>
+
+            <!-- TAHAP 2: STATE SUKSES (LAYOUT HORIZONTAL 2 KOLOM) -->
+            <div id="modal-state-success" class="modal-success-stage modal-success-horizontal is-hidden">
+                <!-- KOLOM KIRI: Ikon Centang + Ucapan Terima Kasih -->
+                <div class="modal-success-left">
+                    <div class="modal-check-badge" aria-hidden="true">
+                        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline class="checkmark-draw-path" points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h2 id="modal-title" class="shadcn-dialog-title">Donasi Berhasil!</h2>
+                    <p class="modal-thankyou-headline">Terima kasih telah berdonasi</p>
+                    <p class="shadcn-dialog-desc">Data pengajuan bantuan barang Anda telah tercatat di sistem posko bencana.</p>
+                </div>
+
+                <!-- KOLOM KANAN: Status Pengajuan, Info Email & Tombol Aksi -->
+                <div class="modal-success-right">
+                    <div class="modal-status-heading">
+                        <span>Status Pengajuan Donasi</span>
+                    </div>
+
+                    <div class="shadcn-dialog-body">
+                        <div class="modal-summary-list">
+                            <div id="modal-summary-photo-container" class="modal-photo-box">
+                                <img id="modal-summary-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="
+                                    alt="Foto Donasi" class="modal-photo-img">
+                            </div>
+                            <div id="modal-summary-content"></div>
+                        </div>
+
+                        <div class="shadcn-gmail-alert">
+                            <div class="gmail-icon-badge" aria-hidden="true">
+                                <svg class="gmail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                </svg>
+                            </div>
+                            <div class="gmail-text">
+                                <h3>Notifikasi Bukti Persetujuan via Gmail</h3>
+                                <p>
+                                    Email bukti persetujuan <strong>baru akan dikirim</strong> ke akun
+                                    <strong id="modal-target-email" class="gmail-target-highlight">alamat@gmail.com</strong>
+                                    setelah pengajuan Anda <strong>disetujui oleh Admin</strong>.
+                                </p>
+                                <p class="gmail-footnote">Saat ini status masih <em>Menunggu Verifikasi</em>. Pantau pembaruan status pada bagian Riwayat Pengajuan Donasi.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="shadcn-dialog-footer">
+                        <button type="button" id="btn-modal-dashboard" class="btn shadcn-btn-modal anim-btn" data-variant="outline">
+                            <span>Ke Beranda</span>
+                        </button>
+                        <button type="button" id="btn-modal-again" class="btn shadcn-btn-modal anim-btn" data-variant="primary">
+                            <span>Selesai &amp; Tutup</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </dialog>
+
+    <!-- FOOTER -->
+    <footer class="shadcn-footer">
+        <p>&copy; 2026 Donasi &amp; Peduli &mdash; Bersama Membantu Korban Bencana Indonesia.</p>
+    </footer>
+
+</body>
+
+</html>

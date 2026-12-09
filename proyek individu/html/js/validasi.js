@@ -108,7 +108,7 @@ export function renderErrors(formElement, errors) {
   const errorSummaryList = document.querySelector('#errorSummaryList');
 
   if (errorSummaryList) {
-    errorSummaryList.innerHTML = '';
+    errorSummaryList.replaceChildren();
   }
 
   const fieldKeys = Object.keys(errors);

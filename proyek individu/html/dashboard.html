@@ -1,247 +1,1105 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Platform Donasi - Berbagi Kebaikan</title>
-    <link rel="stylesheet" href="css/style-dashboard.css">
-    <script type="module" src="js/app.js"></script>
+    <meta name="description" content="Platform Donasi Barang & Tanggap Bencana Kota Tarakan: pantauan gempa BMKG real-time, berita darurat, dan saluran donasi logistik ke posko resmi.">
+    <title>Donasi &amp; Peduli</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23047857'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap"
+        onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    </noscript>
+    <link rel="preload" as="image" href="img/berita/gempa-1.webp?v=2" fetchpriority="high">
+    <link rel="stylesheet" href="css/lenis.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/dashboard.min.css?v=20261208_min2">
+    <link rel="stylesheet" href="css/navbar.min.css?v=20261208_min2">
+
+    <script defer src="js/lenis.min.js"></script>
+    <script defer src="js/smooth-scroll.js"></script>
+    <script defer src="js/navbar.js?v=20261126_mega2"></script>
+    <script type="module" src="js/app.js?v=20261208_perf1"></script>
 </head>
+
 <body>
 
-    <!-- 1. HEADER & NAVIGASI -->
-    <header>
-        <h1>Platform Donasi Bencana & Peduli Sesama</h1>
-        <nav aria-label="Navigasi Utama">
-            <ul>
-                <li><a href="#berita">1. Berita Lapangan</a></li>
-                <li><a href="#daftar-donasi-section">2. Daftar Donasi</a></li>
-                <li><a href="#panduan">3. Cara Berdonasi</a></li>
-                <li><a href="#auth" id="btn-open-login">4. Login / Registrasi</a></li>
-                <li><a href="#form-donasi" id="btn-open-donasi">5. Ingin Berdonasi</a></li>
-            </ul>
-        </nav>
+    <!-- ======================================================================
+         1. STICKY MODERN NAVBAR DENGAN MEGA-MENU DROPDOWN
+         ====================================================================== -->
+    <header class="site-topbar" id="site-topbar">
+        <div class="site-topbar-inner">
+            <!-- KIRI: Logo / Nama Brand Aplikasi -->
+            <a href="dashboard.html" class="brand-container">
+                <div class="brand-icon-wrap">
+                    <svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                        </path>
+                    </svg>
+                </div>
+                <span class="brand-title">Donasi <span>&amp; Peduli</span></span>
+            </a>
+
+            <!-- Tombol Hamburger Mobile / Tablet -->
+            <button type="button" id="nav-mobile-toggle" class="nav-hamburger-btn" aria-expanded="false"
+                aria-controls="site-nav-collapse" aria-label="Buka menu navigasi">
+                <span class="hamburger-box" aria-hidden="true">
+                    <span class="hamburger-line line-1"></span>
+                    <span class="hamburger-line line-2"></span>
+                    <span class="hamburger-line line-3"></span>
+                </span>
+            </button>
+
+            <!-- TENGAH & KANAN: Navigasi + Mega-Menu + Tombol Aksi -->
+            <div class="site-nav-collapse" id="site-nav-collapse">
+                <nav class="site-nav" aria-label="Navigasi Utama">
+                    <ul id="main-nav-list" class="site-nav-list">
+                        <li>
+                            <a href="#berita" class="nav-item-link active" aria-current="page" data-nav="berita">Beranda</a>
+                        </li>
+
+                        <!-- DROPDOWN 1: PANTAUAN & BERITA -->
+                        <li class="nav-mega-item">
+                            <button type="button" class="nav-item-link nav-mega-trigger" data-mega-trigger="pantauan"
+                                aria-expanded="false" aria-controls="mega-panel-pantauan">
+                                <span>Pantauan &amp; Berita</span>
+                                <svg class="nav-chevron-icon" width="16" height="16" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+
+                            <div id="mega-panel-pantauan" class="mega-menu-panel">
+                                <div class="mega-menu-grid">
+                                    <div class="mega-main-col">
+                                        <div class="mega-group">
+                                            <span class="mega-group-title">Pantauan Real-Time</span>
+                                            <div class="mega-items-grid">
+                                                <a href="#berita" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Radar Gempa BMKG</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Parameter magnitudo &amp; peta ShakeMap TEWS terkini.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="#katalog-berita" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Katalog Berita Bencana</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Laporan situasi darurat dan distribusi posko nasional.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="#standar-heading" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Prioritas Logistik Posko</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Standar kelayakan dan daftar kebutuhan barang fisik.</span>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                        <div class="mega-group">
+                                            <span class="mega-group-title">Filter Situasi Wilayah</span>
+                                            <div class="mega-items-grid">
+                                                <a href="#katalog-berita" class="mega-menu-item" data-mega-news-filter="banjir">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Banjir &amp; Evakuasi</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Titik pengungsian warga &amp; respons banjir wilayah.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="#katalog-berita" class="mega-menu-item" data-mega-news-filter="logistik">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Logistik &amp; Dapur Umum</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Distribusi pangan siap saji, beras, dan air bersih.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="#katalog-berita" class="mega-menu-item" data-mega-news-filter="medis">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Medis &amp; Vulkanik</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Pasokan obat P3K, masker N95, dan selimut darurat.</span>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mega-spotlight-col">
+                                        <span class="mega-group-title">Update Sistem</span>
+                                        <a href="#berita" class="mega-spotlight-card">
+                                            <div class="mega-spotlight-thumb">
+                                                <img src="img/berita/gempa-1.jpg" loading="lazy" decoding="async" alt="Integrasi Live BMKG TEWS">
+                                                <span class="mega-spotlight-tag">BMKG TEWS</span>
+                                            </div>
+                                            <strong class="mega-spotlight-title">Integrasi Pantauan Seismik Real-Time</strong>
+                                            <span class="mega-spotlight-desc">Sinkronisasi otomatis data gempa terkini setiap 30 detik.</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- DROPDOWN 2: LAYANAN DONASI -->
+                        <li class="nav-mega-item">
+                            <button type="button" class="nav-item-link nav-mega-trigger" data-mega-trigger="layanan"
+                                aria-expanded="false" aria-controls="mega-panel-layanan">
+                                <span>Layanan Donasi</span>
+                                <svg class="nav-chevron-icon" width="16" height="16" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+
+                            <div id="mega-panel-layanan" class="mega-menu-panel">
+                                <div class="mega-menu-grid">
+                                    <div class="mega-main-col">
+                                        <div class="mega-group">
+                                            <span class="mega-group-title">Penyaluran Bantuan Barang</span>
+                                            <div class="mega-items-grid">
+                                                <a href="donasi.html" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Formulir Pengajuan Donasi</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Ajukan bantuan pangan, sandang, dan obat-obatan fisik.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="donasi.html#riwayat-donasi-list" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Riwayat &amp; Status Donasi</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Pantau status verifikasi pengajuan bantuan Anda.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="donasi.html#donasi-form" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Penjadwalan Pengiriman</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Atur pengiriman via kurir ekspedisi atau antar langsung.</span>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                        <div class="mega-group">
+                                            <span class="mega-group-title">Akun &amp; Akses Donatur</span>
+                                            <div class="mega-items-grid">
+                                                <a href="login.html" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Masuk Akun Donatur</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Akses akun terdaftar dengan email atau Google OAuth.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="login.html?mode=register" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Daftar Donatur Baru</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Registrasi akun donatur baru secara cepat dan aman.</span>
+                                                    </span>
+                                                </a>
+
+                                                <a href="#overview-heading" class="mega-menu-item">
+                                                    <span class="mega-item-icon" aria-hidden="true">
+                                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="mega-item-body">
+                                                        <span class="mega-item-title">
+                                                            <span>Cakupan Posko Wilayah</span>
+                                                            <span class="mega-item-arrow" aria-hidden="true">&rarr;</span>
+                                                        </span>
+                                                        <span class="mega-item-desc">Ringkasan metrik distribusi dan jangkauan posko aktif.</span>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mega-spotlight-col">
+                                        <span class="mega-group-title">Sorotan Posko</span>
+                                        <a href="donasi.html" class="mega-spotlight-card">
+                                            <div class="mega-spotlight-thumb">
+                                                <img src="img/berita/berita-7-logistik.jpg" loading="lazy" decoding="async" alt="Penyaluran Donasi Barang Fisik">
+                                                <span class="mega-spotlight-tag">100% Fisik</span>
+                                            </div>
+                                            <strong class="mega-spotlight-title">Penyaluran Logistik Tepat Sasaran</strong>
+                                            <span class="mega-spotlight-desc">Setiap bantuan fisik diverifikasi langsung oleh petugas posko.</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li id="nav-admin-item" class="is-hidden">
+                            <a href="admin.html" class="nav-item-link">Panel Admin</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- KANAN: Tombol Aksi Sekunder (Outline) & Primer (Solid) -->
+                <div class="site-topbar-actions">
+                    <a href="login.html" id="btn-open-login" class="nav-btn-outline" data-nav="login">Login / Registrasi</a>
+                    <a href="donasi.html" id="btn-open-donasi" class="nav-btn-cta">
+                        <span>Form Donasi</span>
+                        <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </div>
     </header>
+    <div id="mega-menu-backdrop" class="mega-menu-backdrop" aria-hidden="true"></div>
 
-    <!-- MAIN CONTENT -->
-    <main>
+    <!-- MAIN CONTENT EDITORIAL-MODERN -->
+    <main class="editorial-dashboard-main">
 
-        <!-- SECTION 1: Berita Lapangan -->
-        <section id="berita" aria-labelledby="heading-berita">
-            <h2 id="heading-berita">Berita Lapangan Terkini</h2>
-            <article>
-                <h3>Update Kondisi Posko Bencana</h3>
-                <img src="posko.jpg" alt="Aktivitas penyaluran bantuan barang di posko bencana">
-                <p>Proses verifikasi dan penerimaan barang donasi di lokasi posko berjalan dengan lancar. Tim relawan terus melakukan pemeriksaan fisik barang yang diterima.</p>
-                <a href="#berita-detail" title="Baca selengkapnya mengenai update berita lapangan">Baca artikel selengkapnya</a>
+        <!-- ==================================================================
+             2. HERO / HEADER BANNER BERBINGKAI (Framed Rounded Card 2 Kolom)
+             ================================================================== -->
+        <section id="berita" class="editorial-section-block" aria-labelledby="heading-berita">
+            <article class="bmkg-hero-card">
+
+                <!-- Kolom Kiri Asimetris (~58%): Status Badge, H1 Besar, Parameter BMKG, & 2 Tombol Pill -->
+                <div class="bmkg-body">
+                    <div class="hero-status-toprow">
+                        <div class="bmkg-live-pill">
+                            <span class="bmkg-live-dot" aria-hidden="true"></span>
+                            <span>PERINGATAN RESMI BMKG</span>
+                        </div>
+
+                        <button type="button" id="bmkg-live-refresh-btn" class="bmkg-refresh-btn"
+                            title="Klik untuk menyegarkan data gempa BMKG sekarang">
+                            <span class="bmkg-refresh-dot" aria-hidden="true"></span>
+                            <span id="bmkg-sync-status">Sinkron Real-Time BMKG...</span>
+                            <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-copy-block">
+                        <span class="bmkg-kategori-tag">Informasi Gempa Bumi Terkini (Real-Time)</span>
+                        <h2 id="heading-berita" class="page-header-title">
+                            Berita Bencana Terkini &amp; Pantauan Gempa.
+                        </h2>
+                        <p class="page-header-desc">
+                            Laporan langsung aktivitas gempa BMKG dan situasi penanganan bencana nasional terkini untuk
+                            mempercepat penyaluran bantuan logistik darurat.
+                        </p>
+                    </div>
+
+                    <!-- Baris Pusat Gempa & Magnitudo -->
+                    <div class="bmkg-header-row">
+                        <div id="bmkg-mag-badge" class="bmkg-mag"><span>M</span><span>5.3</span></div>
+                        <div class="bmkg-title-area">
+                            <h3 id="bmkg-wilayah" class="bmkg-title">Pusat Gempa: 241 km Timur Laut RAJA AMPAT - PAPUA
+                                BARAT DAYA</h3>
+                        </div>
+                    </div>
+
+                    <!-- Grid 2x2 Parameter Inti Gempa BMKG -->
+                    <div class="bmkg-details-grid">
+                        <div class="bmkg-param-card">
+                            <div class="bmkg-param-header">
+                                <span class="bmkg-param-icon icon-time" aria-hidden="true">
+                                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </span>
+                                <span class="bmkg-param-label">Waktu Kejadian</span>
+                            </div>
+                            <span class="bmkg-param-value" id="bmkg-waktu">23 Nov 2026 | 18:24:32 WIB</span>
+                        </div>
+
+                        <div class="bmkg-param-card">
+                            <div class="bmkg-param-header">
+                                <span class="bmkg-param-icon icon-coord" aria-hidden="true">
+                                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                        </path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </span>
+                                <span class="bmkg-param-label">Titik Koordinat</span>
+                            </div>
+                            <span class="bmkg-param-value" id="bmkg-koor">1.44 LU, 131.96 BT</span>
+                        </div>
+
+                        <div class="bmkg-param-card">
+                            <div class="bmkg-param-header">
+                                <span class="bmkg-param-icon icon-depth" aria-hidden="true">
+                                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                                            d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                                    </svg>
+                                </span>
+                                <span class="bmkg-param-label">Kedalaman Pusat</span>
+                            </div>
+                            <span class="bmkg-param-value" id="bmkg-dlm">10 km</span>
+                        </div>
+
+                        <div class="bmkg-param-card card-potensi">
+                            <div class="bmkg-param-header">
+                                <span class="bmkg-param-icon icon-hazard" aria-hidden="true">
+                                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                                            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                                        </path>
+                                    </svg>
+                                </span>
+                                <span class="bmkg-param-label">Potensi Bahaya</span>
+                            </div>
+                            <span class="bmkg-param-value val-safe" id="bmkg-potensi">Tidak berpotensi tsunami</span>
+                        </div>
+                    </div>
+
+                    <!-- Banner Status & Skala MMI -->
+                    <div class="bmkg-footer-banners">
+                        <div class="bmkg-status-banner aman" id="bmkg-status-box">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                class="bmkg-status-icon" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"
+                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                                </path>
+                            </svg>
+                            <span id="bmkg-instruksi">Gempa ini dirasakan untuk diteruskan pada masyarakat sebagai
+                                informasi kesiapsiagaan.</span>
+                        </div>
+
+                        <div id="bmkg-dirasakan" class="bmkg-notice">
+                            <strong>Wilayah Dirasakan (Skala MMI):</strong> II - III Sorong, II Raja Ampat. Masyarakat
+                            diimbau tetap tenang dan memantau informasi resmi BMKG.
+                        </div>
+                    </div>
+
+                    <!-- 2 Tombol Pill (Primary Solid & Secondary Outline) -->
+                    <div class="hero-cta-pills">
+                        <a href="donasi.html" class="btn-pill-primary">
+                            <span>Salurkan Donasi Barang</span>
+                            <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="#katalog-berita" class="btn-pill-outline">
+                            <span>Jelajahi Berita Bencana</span>
+                            <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (~42%): Visual Peta Guncangan Shakemap BMKG Menyatu di Dalam Bingkai -->
+                <div class="bmkg-media">
+                    <div class="bmkg-media-topbar">
+                        <span class="bmkg-media-caption">PETA GUNCANGAN SHAKEMAP</span>
+                        <span class="bmkg-media-hint">BMKG TEWS</span>
+                    </div>
+
+                    <div class="bmkg-img-container">
+                        <img id="bmkg-img" src="img/berita/gempa-1.webp?v=2"
+                            fetchpriority="high" decoding="async" width="720" height="450" alt="Peta Guncangan Gempa BMKG">
+                    </div>
+                </div>
+
             </article>
         </section>
 
-        <!-- SECTION TAMBAHAN: Integrasi REST API (Tugas OBE) -->
-        <section id="api-integration-section" aria-labelledby="heading-api-data">
-            <h2 id="heading-api-data">Data Posko & Relawan (Live REST API)</h2>
-            <p>Informasi status dan data penugasan relawan yang diambil secara langsung melalui Web API.</p>
-            
-            <!-- Kontrol API: Tombol Retry & Indikator Pesan -->
-            <div class="api-controls" style="margin-bottom: 1rem; display: flex; gap: 1rem; align-items: center;">
-                <button type="button" id="btn-retry-api" class="btn-secondary btn-sm">Coba Muat Ulang (Retry)</button>
-                <span id="api-message" aria-live="polite" style="font-weight: 600; font-size: 0.875rem;"></span>
-            </div>
-
-            <!-- Kontainer Render Data API dengan State Aman -->
-            <ul id="api-output" style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem;">
-                <!-- Data API akan dirender secara dinamis lewat JavaScript -->
-            </ul>
-        </section>
-        
-        <!-- FITUR INTERAKTIF 1 & 2: Status Filter Tabs, Dynamic Render, & Live Search -->
-        <section id="daftar-donasi-section" aria-labelledby="heading-daftar-donasi">
-            <h2 id="heading-daftar-donasi">Daftar Donasi Terkumpul</h2>
-
-            <!-- Status Filter Tabs (Semua / Terverifikasi / Pending) -->
-            <div class="status-tabs">
-                <button type="button" class="tab-status active" data-status="semua">Semua Status</button>
-                <button type="button" class="tab-status" data-status="Terverifikasi">Terverifikasi</button>
-                <button type="button" class="tab-status" data-status="Pending">Pending</button>
-            </div>
-
-            <!-- Controls: Live Search & Filter Kategori -->
-            <div class="filter-bar">
-                <input type="text" id="search-input" placeholder="Cari nama donatur atau detail barang...">
-                <div class="filter-buttons">
-                    <button type="button" class="btn-filter active" data-kategori="semua">Semua Kategori</button>
-                    <button type="button" class="btn-filter" data-kategori="pakaian">Pakaian</button>
-                    <button type="button" class="btn-filter" data-kategori="logistik">Logistik</button>
-                    <button type="button" class="btn-filter" data-kategori="obat">Obat-obatan</button>
+        <!-- ==================================================================
+             3. RINGKASAN & STATISTIK UTAMA (Asymmetric 2-Column + 3 KPI Row)
+             ================================================================== -->
+        <section class="editorial-overview-section" aria-labelledby="overview-heading">
+            <div class="overview-asymmetric-row">
+                <div class="overview-label-col">
+                    <span class="editorial-eyebrow" id="overview-heading">Misi Kemanusiaan</span>
+                </div>
+                <div class="overview-statement-col">
+                    <p class="overview-large-copy">
+                        Menghubungkan kepedulian donatur dengan posko tanggap darurat di seluruh Indonesia. Kami
+                        memantau peringatan bencana secara real-time, memverifikasi kelayakan fisik setiap bantuan, dan
+                        memastikan distribusi tiba di titik terdampak.
+                    </p>
                 </div>
             </div>
 
-            <p id="total-info"></p>
+            <div class="overview-metrics-grid">
+                <div class="metric-kpi-item">
+                    <strong class="metric-kpi-value">Real-Time</strong>
+                    <span class="metric-kpi-label">Integrasi langsung peringatan gempa BMKG TEWS &amp; pantauan bencana nasional</span>
+                </div>
+                <div class="metric-kpi-item">
+                    <strong class="metric-kpi-value">8+ Wilayah</strong>
+                    <span class="metric-kpi-label">Liputan aktif penanganan banjir, erupsi vulkanik, evakuasi, dan dapur umum</span>
+                </div>
+                <div class="metric-kpi-item">
+                    <strong class="metric-kpi-value">100% Fisik</strong>
+                    <span class="metric-kpi-label">Penyaluran barang logistik terverifikasi langsung oleh petugas posko penerima</span>
+                </div>
+            </div>
 
-            <div id="daftar-donasi-container">
-                <!-- Data render via JavaScript (Safe DOM Updates) -->
+            <div class="overview-link-row">
+                <a href="#panduan" class="editorial-underline-link">
+                    <span>Pelajari tahapan penyaluran bantuan</span>
+                    <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                </a>
             </div>
         </section>
 
-        <!-- SECTION 2: Panduan Berdonasi -->
-        <section id="panduan" aria-labelledby="heading-panduan">
-            <h2 id="heading-panduan">Panduan & Cara Berdonasi</h2>
-            <p>Ikuti langkah-langkah mudah berikut untuk menyalurkan barang donasi Anda:</p>
-            <ol>
-                <li>Masuk ke akun Anda atau daftar jika belum memiliki akun.</li>
-                <li>Isi form pengajuan donasi dengan menyertakan detail barang dan kategori.</li>
-                <li>Pilih posko tujuan terdekat.</li>
-                <li>Tunggu verifikasi persetujuan dari admin.</li>
-                <li>Kirimkan barang ke posko setelah menerima notifikasi persetujuan.</li>
-            </ol>
+        <!-- ==================================================================
+             4. GRID DATA / KARTU BERITA BENCANA (Asymmetric & Filterable Grid)
+             ================================================================== -->
+        <section id="katalog-berita" class="editorial-news-section" aria-labelledby="news-grid-heading">
+            <div class="editorial-section-head">
+                <div class="section-head-left">
+                    <span class="editorial-eyebrow">Laporan Lapangan</span>
+                    <h2 id="news-grid-heading" class="editorial-section-title">Berita Bencana Nasional</h2>
+                </div>
+                <div class="section-head-right">
+                    <p class="section-head-summary">
+                        Dokumentasi penyaluran sembako BNPB, pelayanan dapur umum Kemensos, armada medis PMI, hingga
+                        evakuasi tim gabungan di berbagai daerah terdampak.
+                    </p>
+                    <div class="news-header-controls">
+                        <button type="button" class="news-nav-btn prev-btn" id="news-prev-btn"
+                            aria-label="Sebelumnya">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                                    d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="news-nav-btn next-btn" id="news-next-btn"
+                            aria-label="Selanjutnya">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                                    d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                        <a href="donasi.html" class="editorial-underline-link">
+                            <span>Kirim bantuan sekarang</span>
+                            <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris Tab Filter Pill -->
+            <div class="editorial-filter-pills" role="tablist" aria-label="Filter Kategori Berita Bencana">
+                <button type="button" role="tab" class="news-filter-pill active" aria-selected="true"
+                    data-news-filter="all">
+                    <span>Semua Laporan</span>
+                </button>
+                <button type="button" role="tab" class="news-filter-pill" aria-selected="false"
+                    data-news-filter="banjir">
+                    <span>Banjir &amp; Evakuasi</span>
+                </button>
+                <button type="button" role="tab" class="news-filter-pill" aria-selected="false"
+                    data-news-filter="logistik">
+                    <span>Logistik &amp; Dapur Umum</span>
+                </button>
+                <button type="button" role="tab" class="news-filter-pill" aria-selected="false"
+                    data-news-filter="medis">
+                    <span>Medis &amp; Vulkanik</span>
+                </button>
+            </div>
+
+            <!-- Grid Kartu 2 Kolom Asimetris (60/40 baris pertama, 50/50 baris berikutnya) -->
+            <div class="news-slider-wrapper">
+                <div class="news-slider-container" id="news-slider-container">
+
+                    <!-- Berita 1: Tema Biru (Penyaluran Paket Sembako BNPB Banjir) -->
+                    <article class="news-card theme-blue" data-news-cat="banjir logistik">
+                        <div class="news-card-img-wrap">
+                            <img src="img/berita/berita-1-banjir.jpg" loading="lazy" decoding="async"
+                                alt="Penyaluran Paket Bantuan Sembako BNPB kepada Warga Terdampak Banjir">
+                            <span class="news-badge">Banjir &amp; Longsor</span>
+                        </div>
+                        <div class="news-card-content">
+                            <div class="news-editorial-bar">
+                                <h3 class="news-card-title">
+                                    <a href="https://bnpb.go.id" target="_blank" rel="noopener noreferrer"
+                                        class="news-title-link">
+                                        <span>Penyaluran Paket Sembako dan Logistik BNPB Tiba bagi Warga Terdampak Banjir</span>
+                                        <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </h3>
+                                <div class="news-meta">
+                                    <span class="news-source">BNPB Indonesia</span>
+                                    <span class="news-date">Hari ini, 09:30 WIB</span>
+                                </div>
+                            </div>
+                            <p class="news-card-desc">Ratusan paket logistik bahan pangan pokok dan perlengkapan darurat didistribusikan langsung oleh tim BNPB kepada warga terdampak banjir.</p>
+                            <a href="https://bnpb.go.id" target="_blank" rel="noopener noreferrer"
+                                class="news-read-more">
+                                <span>Baca Selengkapnya</span>
+                                <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Berita 2: Tema Amber (Posko Dapur Umum & Konsumsi Pengungsi) -->
+                    <article class="news-card theme-amber" data-news-cat="logistik">
+                        <div class="news-card-img-wrap">
+                            <img src="img/berita/berita-7-logistik.jpg" loading="lazy" decoding="async"
+                                alt="Pelayanan Makanan dan Minuman bagi Anak dan Warga di Posko Bencana">
+                            <span class="news-badge">Dapur Umum Darurat</span>
+                        </div>
+                        <div class="news-card-content">
+                            <div class="news-editorial-bar">
+                                <h3 class="news-card-title">
+                                    <a href="https://kemensos.go.id" target="_blank" rel="noopener noreferrer"
+                                        class="news-title-link">
+                                        <span>Posko Dapur Umum Salurkan Ribuan Porsi Konsumsi bagi Pengungsi dan Anak-Anak</span>
+                                        <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </h3>
+                                <div class="news-meta">
+                                    <span class="news-source">Kemensos RI / Posko Darurat</span>
+                                    <span class="news-date">Hari ini, 08:15 WIB</span>
+                                </div>
+                            </div>
+                            <p class="news-card-desc">Relawan posko darurat memastikan kebutuhan makanan siap saji, minuman bersih, dan asupan gizi anak-anak pengungsi terpenuhi setiap hari.</p>
+                            <a href="https://kemensos.go.id" target="_blank" rel="noopener noreferrer"
+                                class="news-read-more">
+                                <span>Baca Selengkapnya</span>
+                                <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Berita 3: Tema Ungu (Cuaca Ekstrem Hujan Lebat & Genangan Banjir) -->
+                    <article class="news-card theme-purple" data-news-cat="banjir">
+                        <div class="news-card-img-wrap">
+                            <img src="img/berita/berita-3-cuaca.jpg" loading="lazy" decoding="async"
+                                alt="Genangan Banjir Akibat Curah Hujan Tinggi di Pemukiman Warga Indonesia">
+                            <span class="news-badge">Cuaca Ekstrem</span>
+                        </div>
+                        <div class="news-card-content">
+                            <div class="news-editorial-bar">
+                                <h3 class="news-card-title">
+                                    <a href="https://bmkg.go.id" target="_blank" rel="noopener noreferrer"
+                                        class="news-title-link">
+                                        <span>Waspada Curah Hujan Tinggi dan Genangan Banjir di Kawasan Pemukiman</span>
+                                        <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </h3>
+                                <div class="news-meta">
+                                    <span class="news-source">Pusat Meteorologi BMKG</span>
+                                    <span class="news-date">Kemarin, 19:40 WIB</span>
+                                </div>
+                            </div>
+                            <p class="news-card-desc">BMKG merilis peringatan dini cuaca ekstrem untuk sejumlah wilayah Indonesia. Warga diimbau mewaspadai luapan drainase dan genangan jalan.</p>
+                            <a href="https://bmkg.go.id" target="_blank" rel="noopener noreferrer"
+                                class="news-read-more">
+                                <span>Baca Selengkapnya</span>
+                                <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Berita 4: Tema Hijau Emerald (Siaga Medis & Armada PMI) -->
+                    <article class="news-card theme-emerald" data-news-cat="medis">
+                        <div class="news-card-img-wrap">
+                            <img src="img/berita/berita-4-pmi.jpg" loading="lazy" fetchpriority="low"
+                                alt="Markas dan Armada Pelayanan Darurat Palang Merah Indonesia">
+                            <span class="news-badge">Kesehatan &amp; Medis</span>
+                        </div>
+                        <div class="news-card-content">
+                            <div class="news-editorial-bar">
+                                <h3 class="news-card-title">
+                                    <a href="https://pmi.or.id" target="_blank" rel="noopener noreferrer"
+                                        class="news-title-link">
+                                        <span>Markas PMI Siagakan Armada Medis, Obat-obatan P3K, dan Layanan Darurat</span>
+                                        <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </h3>
+                                <div class="news-meta">
+                                    <span class="news-source">Palang Merah Indonesia (PMI)</span>
+                                    <span class="news-date">Kemarin, 14:20 WIB</span>
+                                </div>
+                            </div>
+                            <p class="news-card-desc">Tim kesehatan PMI menyiagakan armada pelayanan medis keliling serta pasokan obat-obatan P3K, vitamin, dan salep kulit bagi warga terdampak.</p>
+                            <a href="https://pmi.or.id" target="_blank" rel="noopener noreferrer"
+                                class="news-read-more">
+                                <span>Baca Selengkapnya</span>
+                                <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Berita 5: Tema Merah Rose (Erupsi Gunung Api Indonesia - PVMBG) -->
+                    <article class="news-card theme-rose" data-news-cat="medis">
+                        <div class="news-card-img-wrap">
+                            <img src="img/berita/berita-5-gunung.jpg" loading="lazy" fetchpriority="low"
+                                alt="Kolom Abu Vulkanik Erupsi Gunung Api di Indonesia">
+                            <span class="news-badge">Aktivitas Vulkanik</span>
+                        </div>
+                        <div class="news-card-content">
+                            <div class="news-editorial-bar">
+                                <h3 class="news-card-title">
+                                    <a href="https://magma.esdm.go.id" target="_blank" rel="noopener noreferrer"
+                                        class="news-title-link">
+                                        <span>Status Gunung Api Siaga: Kolom Abu Vulkanik Terpantau, Radius Bahaya Dikosongkan</span>
+                                        <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </h3>
+                                <div class="news-meta">
+                                    <span class="news-source">PVMBG / Badan Geologi</span>
+                                    <span class="news-date">Hari ini, 07:10 WIB</span>
+                                </div>
+                            </div>
+                            <p class="news-card-desc">Petugas mengarahkan warga di sekitar lereng menuju titik pengungsian aman serta mendistribusikan masker pelindung pernapasan.</p>
+                            <a href="https://magma.esdm.go.id" target="_blank" rel="noopener noreferrer"
+                                class="news-read-more">
+                                <span>Baca Selengkapnya</span>
+                                <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Berita 6: Tema Teal (Evakuasi Warga Terjebak Banjir) -->
+                    <article class="news-card theme-teal" data-news-cat="banjir">
+                        <div class="news-card-img-wrap">
+                            <img src="img/berita/berita-6-evakuasi.jpg" loading="lazy" fetchpriority="low"
+                                alt="Tim Petugas Gabungan Mengevakuasi Warga dari Kepungan Banjir">
+                            <span class="news-badge">Evakuasi Terpadu</span>
+                        </div>
+                        <div class="news-card-content">
+                            <div class="news-editorial-bar">
+                                <h3 class="news-card-title">
+                                    <a href="https://basarnas.go.id" target="_blank" rel="noopener noreferrer"
+                                        class="news-title-link">
+                                        <span>Tim Gabungan Evakuasi Puluhan Warga Lansia dan Keluarga dari Kepungan Banjir</span>
+                                        <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </h3>
+                                <div class="news-meta">
+                                    <span class="news-source">Basarnas &amp; Tim Gabungan</span>
+                                    <span class="news-date">Hari ini, 06:45 WIB</span>
+                                </div>
+                            </div>
+                            <p class="news-card-desc">Operasi penyelamatan menggunakan perahu darurat berhasil menjangkau pemukiman padat penduduk yang tergenang luapan air sungai.</p>
+                            <a href="https://basarnas.go.id" target="_blank" rel="noopener noreferrer"
+                                class="news-read-more">
+                                <span>Baca Selengkapnya</span>
+                                <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Berita 7: Tema Amber (Distribusi Logistik Pangan Jalur Udara) -->
+                    <article class="news-card theme-amber" data-news-cat="logistik">
+                        <div class="news-card-img-wrap">
+                            <img src="img/berita/berita-2-pangan.jpg" loading="lazy" fetchpriority="low"
+                                alt="Pengiriman Ribuan Kardus Bantuan Pangan ke Wilayah Bencana di Indonesia">
+                            <span class="news-badge">Distribusi Logistik</span>
+                        </div>
+                        <div class="news-card-content">
+                            <div class="news-editorial-bar">
+                                <h3 class="news-card-title">
+                                    <a href="https://bnpb.go.id" target="_blank" rel="noopener noreferrer"
+                                        class="news-title-link">
+                                        <span>Pengiriman Ribuan Kardus Bantuan Pangan dan Kebutuhan Balita Dipercepat</span>
+                                        <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </h3>
+                                <div class="news-meta">
+                                    <span class="news-source">BNPB / Posko Logistik Nasional</span>
+                                    <span class="news-date">Kemarin, 21:15 WIB</span>
+                                </div>
+                            </div>
+                            <p class="news-card-desc">Distribusi logistik makanan siap saji, susu balita, dan kebutuhan pokok diberangkatkan melalui jalur udara menuju posko induk daerah bencana.</p>
+                            <a href="https://bnpb.go.id" target="_blank" rel="noopener noreferrer"
+                                class="news-read-more">
+                                <span>Baca Selengkapnya</span>
+                                <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Berita 8: Tema Biru (Penyaluran Bantuan ke Wilayah Terisolasi) -->
+                    <article class="news-card theme-blue" data-news-cat="logistik banjir">
+                        <div class="news-card-img-wrap">
+                            <img src="img/berita/berita-8-relawan.jpg" loading="lazy" fetchpriority="low"
+                                alt="Penyaluran Sembako dan Minyak Goreng menggunakan Helikopter ke Wilayah Terdampak Bencana">
+                            <span class="news-badge">Aksi Kemanusiaan</span>
+                        </div>
+                        <div class="news-card-content">
+                            <div class="news-editorial-bar">
+                                <h3 class="news-card-title">
+                                    <a href="https://bnpb.go.id" target="_blank" rel="noopener noreferrer"
+                                        class="news-title-link">
+                                        <span>Satgas Darurat Salurkan Sembako dan Minyak Goreng ke Desa Terisolasi</span>
+                                        <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </h3>
+                                <div class="news-meta">
+                                    <span class="news-source">Satgas Tanggap Darurat</span>
+                                    <span class="news-date">Kemarin, 16:30 WIB</span>
+                                </div>
+                            </div>
+                            <p class="news-card-desc">Armada helikopter dikerahkan untuk mengantarkan kotak bantuan sembako ke desa terdampak banjir dan tanah longsor yang akses jalannya terputus.</p>
+                            <a href="https://bnpb.go.id" target="_blank" rel="noopener noreferrer"
+                                class="news-read-more">
+                                <span>Baca Selengkapnya</span>
+                                <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
         </section>
 
-        <!-- SECTION 3: Autentikasi Halaman / Non-modal fallback -->
-        <section id="auth" aria-labelledby="heading-auth">
-            <h2 id="heading-auth">Akun Donatur (Login / Registrasi)</h2>
-            <div>
-                <h3>Masuk Cepat (OAuth)</h3>
-                <button type="button" class="btn-google">Login via Google</button>
-                <button type="button" class="btn-facebook">Login via Facebook</button>
-            </div>
-            <hr>
-            <div>
-                <h3>Masuk / Daftar Manual</h3>
-                <form action="/login" method="POST">
-                    <div>
-                        <label for="email">Email atau Username:</label>
-                        <input type="email" id="email" name="email" required placeholder="contoh@email.com">
-                    </div>
-                    <div>
-                        <label for="password">Kata Sandi:</label>
-                        <input type="password" id="password" name="password" required>
-                    </div>
-                    <button type="submit">Masuk</button>
-                    <button type="button" class="btn-secondary">Daftar Akun Baru</button>
-                </form>
+        <!-- ==================================================================
+             5. DAFTAR INFORMASI / FITUR INTERAKTIF (Numbered Accordion 01-04)
+             ================================================================== -->
+        <section class="editorial-accordion-section" aria-labelledby="accordion-main-heading">
+            <div class="accordion-layout-grid">
+                <div class="accordion-sticky-left">
+                    <span class="editorial-eyebrow">Fokus Penyaluran</span>
+                    <h2 id="accordion-main-heading" class="editorial-section-title">Kebutuhan Logistik Prioritas</h2>
+                    <p class="accordion-side-desc">
+                        Empat kelompok bantuan fisik utama yang diterima posko darurat. Setiap pengajuan donatur
+                        diperiksa kelayakannya sebelum disalurkan kepada warga terdampak.
+                    </p>
+                </div>
+
+                <div class="accordion-list-right">
+                    <!-- Item 01 -->
+                    <details class="editorial-accordion-item" open>
+                        <summary class="editorial-accordion-summary">
+                            <span class="acc-num">01</span>
+                            <span class="acc-title">Pangan Pokok &amp; Kebutuhan Dapur Umum</span>
+                            <span class="acc-icon-circle" aria-hidden="true"></span>
+                        </summary>
+                        <div class="editorial-accordion-panel">
+                            <div class="acc-panel-copy">
+                                <p class="acc-panel-desc">
+                                    Pasokan bahan makanan tahan lama dan asupan gizi harian untuk mendukung operasional
+                                    dapur umum Kemensos serta posko pengungsian keluarga.
+                                </p>
+                                <ul class="acc-points-grid">
+                                    <li>Beras &amp; minyak goreng kemasan utuh</li>
+                                    <li>Makanan siap saji &amp; biskuit darurat</li>
+                                    <li>Susu balita &amp; bubur bayi terdaftar BPOM</li>
+                                    <li>Air minum kemasan tersegel resmi</li>
+                                </ul>
+                                <a href="donasi.html" class="editorial-underline-link">
+                                    <span>Salurkan paket pangan</span>
+                                    <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
+                            <img src="img/berita/berita-7-logistik.jpg"
+                                alt="Pelayanan konsumsi di posko dapur umum bencana" class="acc-panel-thumb"
+                                loading="lazy">
+                        </div>
+                    </details>
+
+                    <!-- Item 02 -->
+                    <details class="editorial-accordion-item">
+                        <summary class="editorial-accordion-summary">
+                            <span class="acc-num">02</span>
+                            <span class="acc-title">Obat-Obatan Medis &amp; Perlengkapan P3K</span>
+                            <span class="acc-icon-circle" aria-hidden="true"></span>
+                        </summary>
+                        <div class="editorial-accordion-panel">
+                            <div class="acc-panel-copy">
+                                <p class="acc-panel-desc">
+                                    Dukungan farmasi dan alat pertolongan pertama untuk pos kesehatan keliling Palang
+                                    Merah Indonesia (PMI) di lokasi banjir maupun erupsi gunung api.
+                                </p>
+                                <ul class="acc-points-grid">
+                                    <li>Kotak P3K, perban steril &amp; antiseptik</li>
+                                    <li>Masker medis &amp; pelindung pernapasan</li>
+                                    <li>Vitamin anak, dewasa &amp; oralit</li>
+                                    <li>Salep kulit &amp; obat demam masa aktif panjang</li>
+                                </ul>
+                                <a href="donasi.html" class="editorial-underline-link">
+                                    <span>Salurkan bantuan medis</span>
+                                    <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
+                            <img src="img/berita/berita-4-pmi.jpg"
+                                alt="Armada pelayanan medis Palang Merah Indonesia" class="acc-panel-thumb"
+                                loading="lazy">
+                        </div>
+                    </details>
+
+                    <!-- Item 03 -->
+                    <details class="editorial-accordion-item">
+                        <summary class="editorial-accordion-summary">
+                            <span class="acc-num">03</span>
+                            <span class="acc-title">Sandang Layak Pakai &amp; Selimut Pengungsi</span>
+                            <span class="acc-icon-circle" aria-hidden="true"></span>
+                        </summary>
+                        <div class="editorial-accordion-panel">
+                            <div class="acc-panel-copy">
+                                <p class="acc-panel-desc">
+                                    Perlindungan termal dan pakaian bersih bagi warga lansia, ibu, serta anak-anak yang
+                                    mengungsi dari rendaman banjir maupun kawasan rawan longsor.
+                                </p>
+                                <ul class="acc-points-grid">
+                                    <li>Selimut tebal &amp; jaket hangat bersih</li>
+                                    <li>Pakaian dewasa &amp; anak layak pakai</li>
+                                    <li>Matras tidur &amp; terpal tenda keluarga</li>
+                                    <li>Perlengkapan sanitasi &amp; kebersihan diri</li>
+                                </ul>
+                                <a href="donasi.html" class="editorial-underline-link">
+                                    <span>Salurkan bantuan sandang</span>
+                                    <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
+                            <img src="img/berita/berita-1-banjir.jpg" loading="lazy" decoding="async"
+                                alt="Penyaluran paket bantuan logistik bagi warga terdampak" class="acc-panel-thumb"
+                                loading="lazy">
+                        </div>
+                    </details>
+
+                    <!-- Item 04 -->
+                    <details class="editorial-accordion-item">
+                        <summary class="editorial-accordion-summary">
+                            <span class="acc-num">04</span>
+                            <span class="acc-title">Distribusi Posko &amp; Evakuasi Wilayah Terisolasi</span>
+                            <span class="acc-icon-circle" aria-hidden="true"></span>
+                        </summary>
+                        <div class="editorial-accordion-panel">
+                            <div class="acc-panel-copy">
+                                <p class="acc-panel-desc">
+                                    Koordinasi pengiriman bantuan menuju posko tujuan yang Anda ketikkan pada formulir,
+                                    termasuk dukungan distribusi ke titik pengungsian terpadu.
+                                </p>
+                                <ul class="acc-points-grid">
+                                    <li>Pencatatan resi pengajuan otomatis</li>
+                                    <li>Input posko tujuan fleksibel sesuai daerah</li>
+                                    <li>Jadwal pengiriman terencana oleh donatur</li>
+                                    <li>Pemantauan status Disetujui / Ditolak</li>
+                                </ul>
+                                <a href="donasi.html" class="editorial-underline-link">
+                                    <span>Buka formulir pengajuan</span>
+                                    <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
+                            <img src="img/berita/berita-6-evakuasi.jpg"
+                                alt="Operasi evakuasi warga terdampak banjir oleh tim gabungan" class="acc-panel-thumb"
+                                loading="lazy">
+                        </div>
+                    </details>
+                </div>
             </div>
         </section>
 
-        <!-- FITUR INTERAKTIF 3: Form Donasi dengan Validasi & Aksesibilitas (WAI-ARIA) -->
-        <section id="form-donasi" aria-labelledby="heading-donasi">
-            <h2 id="heading-donasi">Form Pengajuan Donasi Barang</h2>
-            <p id="draft-status"></p>
+        <!-- ==================================================================
+             6. ALUR / LANGKAH PROSES PANDUAN BERDONASI (4-Column Step Grid)
+             ================================================================== -->
+        <section id="panduan" class="editorial-steps-section" aria-labelledby="heading-panduan">
+            <div class="box-panduan">
+                <div class="box-panduan-header">
+                    <div class="steps-head-left">
+                        <span class="panduan-pill-tag">Alur Penyaluran Resmi</span>
+                        <h2 id="heading-panduan">Panduan Berdonasi</h2>
+                    </div>
+                    <p class="steps-head-right">
+                        Tata cara penyaluran barang bantuan untuk masyarakat terdampak melalui posko terpadu dalam empat
+                        tahapan yang transparan dan terverifikasi.
+                    </p>
+                </div>
 
-            <!-- Error Summary Box (Aksesibilitas) -->
-            <div id="errorSummary" role="alert" aria-live="polite" class="error-summary-box" style="display: none;" tabindex="-1">
-                <h3>Terdapat kesalahan pada pengisian formulir:</h3>
-                <ul id="errorList"></ul>
+                <div class="panduan-steps-grid">
+                    <div class="panduan-item">
+                        <span class="step-meta-label">Tahap 01</span>
+                        <div class="step-circle" aria-hidden="true">1</div>
+                        <h3>Pilih Kategori Barang</h3>
+                        <p>Tentukan barang bantuan yang ingin disalurkan: pakaian layak pakai, sembako makanan, atau
+                            obat-obatan medis.</p>
+                    </div>
+
+                    <div class="panduan-item">
+                        <span class="step-meta-label">Tahap 02</span>
+                        <div class="step-circle" aria-hidden="true">2</div>
+                        <h3>Tentukan Posko Tujuan</h3>
+                        <p>Ketikkan posko darurat penerima bantuan terdekat beserta perkiraan tanggal pengiriman barang
+                            Anda.</p>
+                    </div>
+
+                    <div class="panduan-item">
+                        <span class="step-meta-label">Tahap 03</span>
+                        <div class="step-circle" aria-hidden="true">3</div>
+                        <h3>Verifikasi Petugas Posko</h3>
+                        <p>Tim admin posko meninjau pengajuan Anda dari status <strong>Menunggu</strong> menjadi
+                            <strong>Disetujui</strong> atau <strong>Ditolak</strong>.</p>
+                    </div>
+
+                    <div class="panduan-item">
+                        <span class="step-meta-label">Tahap 04</span>
+                        <div class="step-circle" aria-hidden="true">4</div>
+                        <h3>Kirim &amp; Salurkan Barang</h3>
+                        <p>Kirimkan barang bantuan ke alamat posko yang dituju atau serahkan langsung ke relawan posko
+                            terdaftar.</p>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <form id="donasi-form" action="/submit-donasi" method="POST" novalidate>
-                <!-- Langkah 1 -->
-                <fieldset>
-                    <legend>Langkah 1: Data Diri &amp; Kategori Barang</legend>
-                    <div>
-                        <label for="nama-donatur">Nama Lengkap <span class="required-asterisk">*</span></label>
-                        <input type="text" id="nama-donatur" name="nama" required placeholder="Nama lengkap Anda">
-                        <span class="field-error" id="error-nama" aria-live="polite"></span>
-                    </div>
-                    <div>
-                        <label for="email-donatur">Alamat Email <span class="required-asterisk">*</span></label>
-                        <input type="email" id="email-donatur" name="email" required placeholder="contoh@email.com">
-                        <span class="field-error" id="error-email" aria-live="polite"></span>
-                    </div>
-                    <div>
-                        <label for="kategori-barang">Kategori Barang <span class="required-asterisk">*</span></label>
-                        <select id="kategori-barang" name="kategori" required>
-                            <option value="">-- Pilih Kategori --</option>
-                            <option value="pakaian">Pakaian / Tekstil</option>
-                            <option value="logistik">Sembako / Makanan</option>
-                            <option value="obat">Obat-obatan / Medis</option>
-                        </select>
-                        <span class="field-error" id="error-kategori" aria-live="polite"></span>
-                    </div>
-                </fieldset>
+        <!-- ==================================================================
+             7. BLOK HIGHLIGHT / PENGUMUMAN PENTING KEMANUSIAAN
+             ================================================================== -->
+        <section class="editorial-highlight-section" aria-label="Komitmen Transparansi Penyaluran Bencana">
+            <div class="editorial-quote-card">
+                <blockquote class="editorial-quote-text">
+                    &ldquo;Setiap paket bantuan fisik yang diajukan donatur diverifikasi secara langsung oleh petugas
+                    posko agar bantuan pangan, sandang, dan obat-obatan tiba dalam kondisi layak bagi keluarga
+                    terdampak bencana.&rdquo;
+                </blockquote>
 
-                <!-- Langkah 2 -->
-                <fieldset>
-                    <legend>Langkah 2: Detail Barang &amp; Posko Tujuan</legend>
-                    <div>
-                        <label for="jumlah-unit">Jumlah Unit Barang (10-500) <span class="required-asterisk">*</span></label>
-                        <input type="number" id="jumlah-unit" name="jumlah" min="10" max="500" required placeholder="Min 10, Max 500">
-                        <span class="field-error" id="error-jumlah" aria-live="polite"></span>
+                <div class="editorial-quote-AuthorBox">
+                    <div class="quote-author-badge">
+                        <span class="quote-avatar-circle" aria-hidden="true">DP</span>
+                        <div class="quote-author-meta">
+                            <strong>Posko Terpadu Donasi &amp; Peduli</strong>
+                            <span>Sinergi Informasi BMKG &bull; BNPB &bull; PMI</span>
+                        </div>
                     </div>
-                    <div>
-                        <label for="posko-tujuan">Pilih Posko Tujuan <span class="required-asterisk">*</span></label>
-                        <select id="posko-tujuan" name="posko" required>
-                            <option value="">-- Pilih Posko --</option>
-                            <option value="posko-1">Posko Utama Wilayah A</option>
-                            <option value="posko-2">Posko Darurat Wilayah B</option>
-                        </select>
-                        <span class="field-error" id="error-posko" aria-live="polite"></span>
-                    </div>
-                    <div>
-                        <label for="tanggal-pengiriman">Estimasi Tanggal Pengiriman <span class="required-asterisk">*</span></label>
-                        <input type="date" id="tanggal-pengiriman" name="tanggal" required>
-                        <span class="field-error" id="error-tanggal" aria-live="polite"></span>
-                    </div>
-                    <div style="grid-column: 1 / -1;">
-                        <label for="detail-barang">Detail Barang &amp; Jumlah <span class="required-asterisk">*</span></label>
-                        <textarea id="detail-barang" name="detail" rows="4" placeholder="Jelaskan kondisi dan spesifikasi barang (min. 10 karakter)..." required></textarea>
-                        <span class="field-error" id="error-detail" aria-live="polite"></span>
-                    </div>
-                </fieldset>
-
-                <!-- Langkah 3: Konfirmasi Kelayakan -->
-                <fieldset>
-                    <legend>Langkah 3: Konfirmasi</legend>
-                    <div style="display: flex; align-items: center; gap: 0.5rem;">
-                        <input type="checkbox" id="check-kelayakan" name="kelayakan" required>
-                        <label for="check-kelayakan">Saya menyatakan barang ini dalam kondisi layak pakai / baik.</label>
-                    </div>
-                    <span class="field-error" id="error-kelayakan" aria-live="polite"></span>
-                </fieldset>
-
-                <button type="submit">Kirim Pengajuan Donasi</button>
-            </form>
+                    <a href="donasi.html" class="quote-action-link">
+                        <span>Ajukan Donasi Barang</span>
+                        <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </div>
         </section>
 
     </main>
 
-    <!-- MODAL OVERLAY LOGIN MENGAMBANG -->
-    <div id="login-modal" class="modal-overlay" aria-hidden="true">
-        <div class="modal-card">
-            <!-- Tombol Tutup (X) -->
-            <button type="button" id="btn-close-modal" class="modal-close-btn" aria-label="Tutup Modal">&times;</button>
-
-            <h2>Silakan login terlebih dahulu</h2>
-            
-            <form id="login-form-modal" action="/login" method="POST">
-                <div class="modal-form-group">
-                    <label for="modal-username">Nama pengguna:</label>
-                    <input type="text" id="modal-username" name="username" placeholder="Masukkan nama pengguna" required>
-                </div>
-                
-                <div class="modal-form-group">
-                    <label for="modal-password">Kata sandi:</label>
-                    <input type="password" id="modal-password" name="password" placeholder="Masukkan kata sandi" required>
-                </div>
-
-                <div class="modal-form-checkbox">
-                    <input type="checkbox" id="remember-me" name="remember">
-                    <label for="remember-me">Ingat saya</label>
-                </div>
-
-                <button type="submit" class="btn-login-submit">Login</button>
-            </form>
-
-            <div class="modal-footer-links">
-                <a href="#lupa-sandi">Lupa kata sandi Anda?</a>
-                <p>Belum punya akun? <a href="#auth">Daftar sekarang</a>.</p>
+    <!-- FOOTER -->
+    <footer class="editorial-footer">
+        <div class="editorial-footer-inner">
+            <div class="footer-col-brand">
+                <strong>Donasi &amp; Peduli</strong>
+                <p>&copy; 2026 Platform Donasi &amp; Tanggap Bencana Indonesia. Seluruh hak cipta dilindungi.</p>
+            </div>
+            <div class="footer-col-links">
+                <span class="footer-col-label">Navigasi</span>
+                <a href="#berita">Beranda &amp; BMKG</a>
+                <a href="#katalog-berita">Berita Bencana</a>
+                <a href="#panduan">Panduan Berdonasi</a>
+                <a href="donasi.html">Form Donasi</a>
+            </div>
+            <div class="footer-col-links">
+                <span class="footer-col-label">Sumber Resmi</span>
+                <a href="https://bmkg.go.id" target="_blank" rel="noopener noreferrer">BMKG TEWS</a>
+                <a href="https://bnpb.go.id" target="_blank" rel="noopener noreferrer">BNPB Indonesia</a>
+                <a href="https://pmi.or.id" target="_blank" rel="noopener noreferrer">Palang Merah Indonesia</a>
             </div>
         </div>
-    </div>
-
-    <!-- FOOTER -->
-    <footer>
-        <p>&copy; 2026 Platform Donasi Bencana. Seluruh hak cipta dilindungi.</p>
     </footer>
 
 </body>
+
 </html>

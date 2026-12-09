@@ -1,9 +1,9 @@
-// 1. Array of Objects Data Donasi Sesuai Kategori & Posko pada HTML
+// 1. Array of Objects Data Donasi Sesuai Kategori, Posko, dan 3 Status Resmi (menunggu, disetujui, ditolak)
 export const dataDonasi = [
-  { id: 1, namaDonatur: "Andi Wijaya", kategori: "pakaian", posko: "posko-1", detail: "Selimut & Pakaian Dewasa", jumlahUnit: 25, status: "Terverifikasi" },
-  { id: 2, namaDonatur: "Budi Santoso", kategori: "logistik", posko: "posko-2", detail: "Sembako & Beras 10kg", jumlahUnit: 50, status: "Pending" },
-  { id: 3, namaDonatur: "Citra Lestari", kategori: "obat", posko: "posko-1", detail: "Vitamin & Pertolongan Pertama", jumlahUnit: 15, status: "Terverifikasi" },
-  { id: 4, namaDonatur: "Dewi Putri", kategori: "logistik", posko: "posko-1", detail: "Air Mineral Dus", jumlahUnit: 30, status: "Terverifikasi" }
+  { id: 1, namaDonatur: "Andi Wijaya", kategori: "pakaian", posko: "posko-1", detail: "Selimut & Pakaian Dewasa", jumlahUnit: 25, status: "disetujui" },
+  { id: 2, namaDonatur: "Budi Santoso", kategori: "logistik", posko: "posko-2", detail: "Sembako & Beras 10kg", jumlahUnit: 50, status: "menunggu" },
+  { id: 3, namaDonatur: "Citra Lestari", kategori: "obat", posko: "posko-1", detail: "Vitamin & Pertolongan Pertama", jumlahUnit: 15, status: "disetujui" },
+  { id: 4, namaDonatur: "Dewi Putri", kategori: "logistik", posko: "posko-1", detail: "Air Mineral Dus", jumlahUnit: 30, status: "ditolak" }
 ];
 
 // 2. Arrow Function dengan Method Array (.filter) & Error Handling
@@ -26,8 +26,8 @@ export const filterDonasiByKategori = (donasiArray, kategori) => {
 export const ringkasDataDonasi = (donasiArray) => {
   try {
     if (!Array.isArray(donasiArray)) throw new Error("Data tidak valid!");
-    return donasiArray.map(({ namaDonatur, kategori, posko, jumlahUnit }) => 
-      `Donatur: ${namaDonatur} | Kategori: ${kategori} | Posko: ${posko} | Total: ${jumlahUnit} unit`
+    return donasiArray.map(({ namaDonatur, kategori, posko, jumlahUnit, status }) =>
+      `Donatur: ${namaDonatur} | Kategori: ${kategori} | Posko: ${posko} | Total: ${jumlahUnit} unit | Status: ${status}`
     );
   } catch (error) {
     console.error("Error pada ringkasDataDonasi:", error.message);
