@@ -35,10 +35,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $email    = trim((string)($_POST['email'] ?? ''));
         $password = (string)($_POST['password'] ?? '');
 
-        $demoEmail    = trim((string)($_ENV['DEMO_ADMIN_EMAIL'] ?? 'admin1@example.com'));
+        $demoEmail    = trim((string)($_ENV['DEMO_ADMIN_EMAIL'] ?? ''));
         $demoPassword = (string)($_ENV['DEMO_ADMIN_PASSWORD'] ?? '');
         $isLocalDemoAllowed = in_array((string)($_SERVER['REMOTE_ADDR'] ?? ''), ['127.0.0.1', '::1'], true)
-            && strtolower(trim((string)($_ENV['APP_ENV'] ?? 'local'))) !== 'production'
+            && strtolower(trim((string)($_ENV['APP_ENV'] ?? 'production'))) === 'local'
             && strtolower(trim((string)($_ENV['ALLOW_DEMO_ADMIN'] ?? 'false'))) === 'true'
             && $demoEmail !== ''
             && $demoPassword !== '';
@@ -141,7 +141,7 @@ $csrfToken = $_SESSION['csrf_token'];
 
                 <div class="form-field">
                     <label for="email">Alamat Email Administrator</label>
-                    <input type="email" id="email" name="email" required placeholder="admin1@example.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" class="input-control">
+                    <input type="email" id="email" name="email" required placeholder="nama@email.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" class="input-control">
                 </div>
 
                 <div class="form-field">

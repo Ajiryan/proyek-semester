@@ -31,7 +31,7 @@ class KebutuhanRepository {
     public function getAllKebutuhan(?string $status = null, ?string $kategori = null, ?string $search = null): array {
         $sql = "SELECT k.id, k.user_id, k.nama_barang, k.jumlah, k.kategori, k.status, k.created_at,
                        COALESCE(u.nama, 'Posko Resmi BPBD Tarakan') AS pemohon, 
-                       COALESCE(u.email, 'posko@example.com') AS email_pemohon
+                       COALESCE(u.email, '-') AS email_pemohon
                 FROM kebutuhan k
                 LEFT JOIN users u ON k.user_id = u.id
                 WHERE 1=1";
@@ -67,7 +67,7 @@ class KebutuhanRepository {
     public function getKebutuhanById(int $id): ?array {
         $sql = "SELECT k.id, k.user_id, k.nama_barang, k.jumlah, k.kategori, k.status, k.created_at,
                        COALESCE(u.nama, 'Posko Resmi BPBD Tarakan') AS pemohon, 
-                       COALESCE(u.email, 'posko@example.com') AS email_pemohon
+                       COALESCE(u.email, '-') AS email_pemohon
                 FROM kebutuhan k
                 LEFT JOIN users u ON k.user_id = u.id
                 WHERE k.id = :id 

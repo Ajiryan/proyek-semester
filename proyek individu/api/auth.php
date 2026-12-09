@@ -242,9 +242,7 @@ if ($method === 'POST') {
                 exit;
             }
 
-            $email = (strtolower($rawIdentifier) === 'admin')
-                ? 'admin1@example.com'
-                : strtolower($rawIdentifier);
+            $email = strtolower($rawIdentifier);
 
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 http_response_code(422);

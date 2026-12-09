@@ -3,8 +3,7 @@
     "type": "project",
     "authors": [
         {
-            "name": "Aji Ryan Hikmah Albar",
-            "email": "user@example.com"
+            "name": "Aji Ryan Hikmah Albar"
         }
     ],
     "require": {

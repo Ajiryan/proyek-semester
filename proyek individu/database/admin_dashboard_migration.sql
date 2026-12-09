@@ -139,7 +139,7 @@ PREPARE stmt_fk FROM @sql_add_fk;
 EXECUTE stmt_fk;
 DEALLOCATE PREPARE stmt_fk;
 
--- 3. Seeder Akun Admin & Posko Resmi (ON DUPLICATE KEY aman tanpa merusak data existing)
+-- 3. Seeder Akun Contoh & Posko Resmi (ON DUPLICATE KEY aman tanpa merusak data existing)
 INSERT INTO `users` (`id`, `nama_lengkap`, `email`, `password`, `alamat`, `role`) VALUES
 (1, 'Administrator Pusat', 'admin1@example.com', '$2y$12$rlJpT19SLbot.M/eN.aXrOTKabZv0HK1GPo4DyG2S/Sc5oGdCSBt2', 'Mako BPBD Kota Tarakan', 'admin'),
 (2, 'Admin Logistik Posko', 'admin2@example.com', '$2y$12$rlJpT19SLbot.M/eN.aXrOTKabZv0HK1GPo4DyG2S/Sc5oGdCSBt2', 'Markas PMI Kota Tarakan', 'admin'),

@@ -48,15 +48,7 @@ PREPARE stmt_email_unique FROM @sql_email_unique;
 EXECUTE stmt_email_unique;
 DEALLOCATE PREPARE stmt_email_unique;
 
--- 3. Seeder Akun Demo Pengujian (Seluruh password tersimpan dalam hash bcrypt PASSWORD_DEFAULT)
--- Akun Admin Demo:
---   1) admin1@example.com   | Password: admin123
---   2) admin2@example.com | Password: admin123
--- Akun Donatur Demo:
---   3) donatur1@example.com   | Password: donatur123
---   4) donatur2@example.com | Password: donatur123
---   5) donatur3@example.com    | Password: donatur123
-
+-- 3. Seeder Akun Contoh (seluruh password tersimpan dalam hash bcrypt; ganti sebelum deployment)
 INSERT INTO `users` (`id`, `nama_lengkap`, `email`, `password`, `alamat`, `role`) VALUES
 (1, 'Administrator Pusat', 'admin1@example.com', '$2y$12$rlJpT19SLbot.M/eN.aXrOTKabZv0HK1GPo4DyG2S/Sc5oGdCSBt2', 'Mako BPBD Kota Tarakan', 'admin'),
 (2, 'Admin Logistik Posko', 'admin2@example.com', '$2y$12$rlJpT19SLbot.M/eN.aXrOTKabZv0HK1GPo4DyG2S/Sc5oGdCSBt2', 'Markas PMI Kota Tarakan', 'admin'),
