@@ -27,6 +27,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             } catch (e) {}
         }
+        document.querySelectorAll('form[action="login.php"]').forEach((loginForm) => {
+            loginForm.addEventListener('submit', () => {
+                try {
+                    sessionStorage.setItem('admin_tab_verified', '1');
+                } catch (e) {}
+            });
+        });
         return;
     }
 
@@ -1449,6 +1456,12 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     } else {
+        if (!hasValidAdminTabGate()) {
+            purgeAdminDomAndHide();
+            window.location.replace('login.php?error=unauthorized');
+            return;
+        }
+        document.body.classList.remove('auth-checking');
         syncActiveSidebarUI(currentAdminSection);
     }
 });

@@ -48,11 +48,12 @@ class AuthMiddleware {
             @ini_set('session.gc_maxlifetime', (string)$lifetime);
 
             $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-                || ((int)($_SERVER['SERVER_PORT'] ?? 80) === 443);
+                || ((int)($_SERVER['SERVER_PORT'] ?? 80) === 443)
+                || (strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https');
 
             if (!headers_sent()) {
                 session_set_cookie_params([
-                    'lifetime' => $lifetime,
+                    'lifetime' => 0,
                     'path'     => '/',
                     'secure'   => $isHttps,
                     'httponly' => true,

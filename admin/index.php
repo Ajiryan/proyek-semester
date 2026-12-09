@@ -185,7 +185,7 @@ $firstDecisionVal = ($firstStatus === 'ditolak') ? 'ditolak' : 'disetujui';
     <link rel="stylesheet" href="../html/css/lenis.css">
     <link rel="stylesheet" href="../html/css/admin.css?v=20261210_v4">
 </head>
-<body class="admin-app" data-page="admin-php">
+<body class="admin-app auth-checking" data-page="admin-php">
 
     <div id="adminDrawerBackdrop" class="drawer-backdrop is-hidden" aria-hidden="true"></div>
 
@@ -725,6 +725,6 @@ $firstDecisionVal = ($firstStatus === 'ditolak') ? 'ditolak' : 'disetujui';
 
     <script src="../html/js/lenis.min.js"></script>
     <script src="../html/js/smooth-scroll.js"></script>
-    <script src="../html/js/admin.js?v=20261210_v5"></script>
+    <script src="../html/js/admin.js?v=20261210_v7"></script>
 </body>
 </html>

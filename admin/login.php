@@ -181,6 +181,6 @@ $csrfToken = $_SESSION['csrf_token'];
 
     <script src="../html/js/lenis.min.js"></script>
     <script src="../html/js/smooth-scroll.js"></script>
-    <script src="../html/js/admin.js?v=20261125_rowan2"></script>
+    <script src="../html/js/admin.js?v=20261210_v7"></script>
 </body>
 </html>
