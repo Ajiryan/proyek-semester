@@ -6,14 +6,22 @@ Aplikasi web *full-stack* untuk pengelolaan **donasi barang bantuan logistik** d
 
 ## Daftar Isi
 
-- [Fitur Utama](#fitur-utama)
-- [Tech Stack & Arsitektur](#tech-stack--arsitektur)
-- [Struktur Direktori](#struktur-direktori)
-- [Skema Database](#skema-database)
-- [Dokumentasi Endpoint REST API](#dokumentasi-endpoint-rest-api)
-- [Keamanan Aplikasi](#keamanan-aplikasi)
-- [Panduan Instalasi Lokal](#panduan-instalasi-lokal)
-- [Pengembang](#pengembang)
+- [Platform Donasi Barang \& Tanggap Bencana — Kota Tarakan](#platform-donasi-barang--tanggap-bencana--kota-tarakan)
+  - [Daftar Isi](#daftar-isi)
+  - [Fitur Utama](#fitur-utama)
+    - [1. Beranda Publik \& Informasi Bencana (`html/dashboard.html`)](#1-beranda-publik--informasi-bencana-htmldashboardhtml)
+    - [2. Autentikasi \& Manajemen Akun (`html/login.html`)](#2-autentikasi--manajemen-akun-htmlloginhtml)
+    - [3. Pengajuan \& Riwayat Donasi Barang (`html/donasi.html`)](#3-pengajuan--riwayat-donasi-barang-htmldonasihtml)
+    - [4. Panel Verifikasi Administrator (`html/admin.html` \& `admin/index.php`)](#4-panel-verifikasi-administrator-htmladminhtml--adminindexphp)
+  - [Tech Stack \& Arsitektur](#tech-stack--arsitektur)
+  - [Struktur Direktori](#struktur-direktori)
+  - [Skema Database](#skema-database)
+  - [Dokumentasi Endpoint REST API](#dokumentasi-endpoint-rest-api)
+  - [Keamanan Aplikasi](#keamanan-aplikasi)
+  - [Panduan Instalasi Lokal](#panduan-instalasi-lokal)
+    - [Prasyarat](#prasyarat)
+    - [Langkah Instalasi](#langkah-instalasi)
+  - [Pengembang](#pengembang)
 
 ---
 
@@ -144,16 +152,17 @@ Database menggunakan nama **`db_donasi_barang`** (`utf8mb4_general_ci`) dengan r
 
 ## Keamanan Aplikasi
 
-Proyek ini menerapkan beberapa lapis perlindungan keamanan aplikasi web:
+Proyek ini menerapkan beberapa mekanisme keamanan aplikasi web pada sisi backend, frontend, dan server:
 
-- **Secure PHP Session:** Cookie sesi dikonfigurasi dengan `HttpOnly`, `SameSite=Lax`, regenerasi ID sesi saat login, dan batas waktu kedaluwarsa (`SESSION_LIFETIME`).
-- **Password Hashing:** Seluruh kata sandi disimpan menggunakan algoritma `bcrypt` (`password_hash` / `password_verify`).
-- **Role-Based Access Control (RBAC) & Anti-IDOR:** Pemisahan ketat hak akses antara `guest`, `donatur`, dan `admin` (`401`/`403`), serta validasi kepemilikan data pada operasi baca/ubah/hapus donatur.
-- **Perlindungan CSRF & Fetch Metadata:** Validasi `csrf_token` pada aksi sensitif serta pemeriksaan header Fetch Metadata untuk mencegah permintaan lintas situs yang tidak sah.
-- **Login Rate Limiting:** Membatasi percobaan login gagal berulang untuk mengurangi risiko *brute-force*.
-- **Anti SQL Injection & XSS:** Seluruh query database menggunakan **PDO Prepared Statements**, dan output HTML/JSON disanitasi dengan benar.
+- **Secure PHP Session:** Cookie sesi dikonfigurasi dengan `HttpOnly`, `SameSite=Lax`, flag `Secure` otomatis saat HTTPS, regenerasi ID sesi saat login, dan batas waktu kedaluwarsa (`SESSION_LIFETIME`).
+- **Password Hashing:** Kata sandi disimpan menggunakan algoritma `bcrypt` (`password_hash` / `password_verify`).
+- **Role-Based Access Control (RBAC) & Cek Kepemilikan:** Pemisahan hak akses antara `guest`, `donatur`, dan `admin` (`401`/`403`), serta validasi kepemilikan (`WHERE id = ? AND user_id = ?`) dengan penguncian baris transaksi (`FOR UPDATE`) untuk status `menunggu`.
+- **Mitigasi CSRF & Fetch Metadata:** Validasi `csrf_token` pada seluruh aksi mutasi (termasuk logout `POST`) serta pemeriksaan header `Sec-Fetch-Site` untuk menolak permintaan lintas situs.
+- **Autentikasi OAuth Terverifikasi:** Callback Google OAuth mewajibkan `email_verified === true`, membatasi host avatar (`*.googleusercontent.com`), dan menonaktifkan fallback lokal secara *fail-closed* secara default.
+- **Login Rate Limiting:** Membatasi percobaan login gagal berulang (maksimal 5 percobaan, lockout 300 detik) untuk mengurangi risiko *brute-force*.
+- **Mitigasi SQL Injection & XSS:** Seluruh query database menggunakan **PDO Prepared Statements** (`EMULATE_PREPARES => false`), dan rendering dinamis frontend menggunakan DOM API (`createElement` / `textContent`) tanpa `innerHTML`.
 - **Apache `.htaccess` Hardening:**
-  - Memblokir akses HTTP langsung ke `.env`, `config/`, `classes/`, dan `database/`.
+  - Memblokir akses HTTP langsung ke `.env`, `config/`, `classes/`, `database/`, dan `vendor/`.
   - Menonaktifkan eksekusi skrip PHP pada direktori `uploads/donasi/` serta memvalidasi tipe MIME dan ukuran foto unggahan (< 5 MB).
 
 ---
@@ -209,4 +218,3 @@ Proyek ini menerapkan beberapa lapis perlindungan keamanan aplikasi web:
 
 **Aji Ryan Hikmah Albar**  
 Program Studi Teknik Komputer — Universitas Borneo Tarakan
-
