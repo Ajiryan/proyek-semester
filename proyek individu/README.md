@@ -20,21 +20,25 @@ Aplikasi web *full-stack* untuk pengelolaan **donasi barang bantuan logistik** d
 ## Fitur Utama
 
 ### 1. Beranda Publik & Informasi Bencana (`html/dashboard.html`)
+
 - **Peringatan Dini Gempa Real-Time (BMKG):** Mengambil data gempa terkini secara langsung melalui proxy backend (`api/bmkg.php`).
 - **Berita & Edukasi Kebencanaan:** Daftar berita bencana nasional dan panduan prosedur penyerahan barang bantuan ke posko resmi.
 - **Statistik Publik:** Ringkasan jumlah transaksi dan total unit barang bantuan yang telah terkumpul.
 
 ### 2. Autentikasi & Manajemen Akun (`html/login.html`)
+
 - **Registrasi & Login Donatur:** Pendaftaran akun baru (peran dikunci sebagai `donatur` di sisi server) dan login berbasis sesi PHP yang aman.
 - **Integrasi Google OAuth 2.0 (Opsional):** Mendukung masuk menggunakan akun Google melalui `api/google_oauth.php` apabila kredensial OAuth dikonfigurasi pada `.env`.
 - **Manajemen Sesi & Profil:** Pemeriksaan status sesi otomatis, pembaruan data profil, serta invalidasi sesi penuh saat logout.
 
 ### 3. Pengajuan & Riwayat Donasi Barang (`html/donasi.html`)
+
 - **Formulir Donasi Terstruktur:** Input data pengirim, pemilihan posko tujuan resmi Kota Tarakan, estimasi tanggal pengiriman, rincian barang bantuan (nama, jumlah, satuan, spesifikasi), serta unggah foto bukti barang.
 - **Penyimpanan Draft Otomatis:** Menyimpan sementara isian formulir di sisi klien agar tidak hilang saat halaman dimuat ulang.
 - **Riwayat & Kontrol Kepemilikan:** Donatur dapat melihat status donasi miliknya (`menunggu`, `disetujui`, `ditolak`), serta mengubah atau membatalkan pengajuan miliknya sendiri.
 
 ### 4. Panel Verifikasi Administrator (`html/admin.html` & `admin/index.php`)
+
 - **Monitoring Donasi Terpusat:** Menampilkan seluruh pengajuan donasi masuk, detail barang, bukti foto, dan statistik operasional.
 - **Verifikasi & Catatan Admin:** Administrator dapat menyetujui (`disetujui`) atau menolak (`ditolak`) pengajuan disertai catatan verifikasi.
 - **Pelacakan Pengiriman:** Pembaruan status penerimaan/pengiriman logistik melalui `api/update_delivery.php`.
@@ -157,39 +161,46 @@ Proyek ini menerapkan beberapa lapis perlindungan keamanan aplikasi web:
 ## Panduan Instalasi Lokal
 
 ### Prasyarat
+
 - [Laragon](https://laragon.org/) (Apache + MySQL/MariaDB + PHP 8.2/8.4 dengan ekstensi `pdo_mysql`)
 - [Composer](https://getcomposer.org/)
 
 ### Langkah Instalasi
 
 1. **Clone repositori** ke direktori web server Anda (misalnya `C:\laragon\www\`):
+
    ```bash
    git clone https://github.com/Ajiryan/proyek-semester.git
    cd "proyek-semester/proyek individu"
    ```
 
 2. **Install dependensi PHP:**
+
    ```bash
    composer install
    ```
 
 3. **Konfigurasi file environment:**
    Salin `.env.example` menjadi `.env`, lalu sesuaikan kredensial database lokal (dan konfigurasi opsional Google OAuth / SMTP Gmail jika ingin mengaktifkan fitur tersebut):
+
    ```bash
    cp .env.example .env
    ```
 
 4. **Import database MySQL:**
    Buat database `db_donasi_barang` melalui phpMyAdmin / HeidiSQL / CLI, lalu jalankan skrip SQL secara berurutan:
+
    - `database/schema.sql`
    - `database/auth_migration.sql`
    - `database/admin_dashboard_migration.sql`
 
 5. **Jalankan aplikasi:**
    Nyalakan Apache & MySQL di Laragon, lalu buka di browser:
+
    ```text
    http://localhost/proyek%20semester/proyek%20individu/
    ```
+
    *(Halaman root otomatis mengarahkan ke `html/dashboard.html`.)*
 
 ---
@@ -198,3 +209,4 @@ Proyek ini menerapkan beberapa lapis perlindungan keamanan aplikasi web:
 
 **Aji Ryan Hikmah Albar**  
 Program Studi Teknik Komputer — Universitas Borneo Tarakan
+
