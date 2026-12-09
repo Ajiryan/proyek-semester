@@ -25,9 +25,11 @@ header.site-topbar {
     font-size: 16px !important;
     line-height: 1.5 !important;
     letter-spacing: normal !important;
-    background: linear-gradient(180deg, rgba(9, 13, 24, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%);
+    background: #0b1120;
     border-bottom: 1.5px solid rgba(16, 185, 129, 0.32);
-    box-shadow: 0 8px 28px -6px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+    contain: layout style;
+    transform: translateZ(0);
 }
 
 header.site-topbar *,

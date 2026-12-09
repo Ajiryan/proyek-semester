@@ -40,22 +40,16 @@
     white-space: nowrap;
 }
 
-/* Latar Belakang Mesh Gradient Eksisting */
+/* Latar Belakang Ringan (Solid tanpa multi radial-gradient penuh halaman) */
 body {
     font-family: var(--font-main);
-    background:
-        radial-gradient(circle at 10% 12%, rgba(16, 185, 129, 0.09) 0%, transparent 40%),
-        radial-gradient(circle at 90% 15%, rgba(14, 165, 233, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 50% 55%, rgba(245, 158, 11, 0.06) 0%, transparent 60%),
-        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
-        #f1f5f9;
+    background-color: #f1f5f9;
     color: var(--c-dark);
     margin: 0;
     padding: 0;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
 }
 
 img,
@@ -77,6 +71,13 @@ svg {
 main.editorial-dashboard-main {
     inline-size: min(94%, 1440px);
     margin-inline: auto;
+    contain: layout style;
+}
+
+.editorial-section-block + .editorial-section-block {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
+}
     padding-block: 2.25rem 5rem;
     display: flex;
     flex-direction: column;

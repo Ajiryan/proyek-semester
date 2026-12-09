@@ -123,48 +123,35 @@
       });
     });
 
-    // ScrollSpy ringan (passive + requestAnimationFrame) agar scroll tetap mulus
+    // ScrollSpy zero-layout dengan IntersectionObserver (tidak ada scroll event / reflow saat digulir)
     const trackedSections = Array.from(document.querySelectorAll('section[id]'));
-    let scrollSpyRaf = null;
     let lastActiveSectionId = '';
 
-    function updateScrollSpy() {
-      scrollSpyRaf = null;
-      let activeSectionId = '';
-      const currentScrollOffset = window.scrollY + 220;
-
-      for (let i = 0; i < trackedSections.length; i++) {
-        const section = trackedSections[i];
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.offsetHeight;
-        if (currentScrollOffset >= sectionTop && currentScrollOffset < sectionTop + sectionHeight) {
-          activeSectionId = section.getAttribute('id') || '';
-          break;
-        }
-      }
-
-      if (activeSectionId === 'katalog-berita') {
-        activeSectionId = 'berita';
-      }
-
-      if (activeSectionId && activeSectionId !== lastActiveSectionId) {
-        lastActiveSectionId = activeSectionId;
-        navLinks.forEach((link) => {
-          const href = link.getAttribute('href');
-          if (href === `#${activeSectionId}`) {
-            link.classList.add('active');
-          } else if (href && href.startsWith('#')) {
-            link.classList.remove('active');
+    if ('IntersectionObserver' in window && trackedSections.length > 0) {
+      const sectionObserver = new IntersectionObserver((entries) => {
+        for (let i = 0; i < entries.length; i++) {
+          const entry = entries[i];
+          if (!entry.isIntersecting) continue;
+          let activeSectionId = entry.target.getAttribute('id') || '';
+          if (activeSectionId === 'katalog-berita') {
+            activeSectionId = 'berita';
           }
-        });
-      }
-    }
+          if (activeSectionId && activeSectionId !== lastActiveSectionId) {
+            lastActiveSectionId = activeSectionId;
+            navLinks.forEach((link) => {
+              const href = link.getAttribute('href');
+              if (href === `#${activeSectionId}`) {
+                link.classList.add('active');
+              } else if (href && href.startsWith('#')) {
+                link.classList.remove('active');
+              }
+            });
+          }
+        }
+      }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
 
-    window.addEventListener('scroll', () => {
-      if (scrollSpyRaf === null) {
-        scrollSpyRaf = window.requestAnimationFrame(updateScrollSpy);
-      }
-    }, { passive: true });
+      trackedSections.forEach((sec) => sectionObserver.observe(sec));
+    }
 
     // 3. Grid Berita Asimetris (60/40 Baris Pertama, 50/50 Berikutnya) & Filter Tab Pill
     const newsGridContainer = document.getElementById('news-slider-container');

@@ -55,47 +55,15 @@ body {
     display: none !important;
 }
 
-/* BACKGROUND ARSITEKTURAL + AURORA (Ringan tanpa filter blur layar penuh) */
-.donasi-bg-photo {
-    position: fixed;
-    inset: 0;
-    background-image: url('../img/berita/gempa-1.webp');
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    opacity: 0.22;
-    z-index: -3;
-    pointer-events: none;
-}
-
-@media (max-width: 768px) {
-    .donasi-bg-photo {
-        display: none;
-    }
-}
-
-.donasi-bg-aurora {
-    position: fixed;
-    inset: 0;
-    background:
-        radial-gradient(ellipse 65% 50% at 16% 12%, rgba(16, 185, 129, 0.34), transparent),
-        radial-gradient(ellipse 55% 45% at 86% 18%, rgba(14, 165, 233, 0.26), transparent),
-        radial-gradient(ellipse 60% 50% at 50% 92%, rgba(5, 150, 105, 0.24), transparent),
-        linear-gradient(180deg, rgba(9, 9, 11, 0.74) 0%, rgba(9, 9, 11, 0.92) 100%);
-    z-index: -2;
-}
-
+/* BACKGROUND RINGAN (Tanpa 3 layer position:fixed + mask-image yang memberatkan scroll) */
+.donasi-bg-photo,
+.donasi-bg-aurora,
 .donasi-bg-grid {
-    position: fixed;
-    inset: 0;
-    background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-    background-size: 3rem 3rem;
-    mask-image: radial-gradient(ellipse 85% 70% at 50% 24%, #000 35%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 24%, #000 35%, transparent 100%);
-    z-index: -1;
-    pointer-events: none;
+    display: none;
+}
+
+body {
+    background: linear-gradient(180deg, #0b1220 0%, #090d16 100%);
 }
 
 /* SHELL HALAMAN & HERO HEADER */
