@@ -153,11 +153,11 @@
         }
       });
       bmkgImgEl.addEventListener('error', () => {
-        if (currentEqLocation && showAccurateEarthquakeMap(currentEqLocation)) {
-          return;
-        }
-        if (!bmkgImgEl.src.endsWith('img/berita/gempa-1.jpg')) {
-          bmkgImgEl.src = 'img/berita/gempa-1.jpg';
+        if (currentEqLocation) {
+          showAccurateEarthquakeMap(currentEqLocation);
+        } else if (bmkgMapWrap) {
+          bmkgImgEl.classList.add('is-hidden');
+          bmkgMapWrap.classList.remove('is-hidden');
         }
       });
     }
