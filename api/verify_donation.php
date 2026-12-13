@@ -1,43 +1,28 @@
 <?php
 declare(strict_types=1);
 
-header('Content-Type: application/json; charset=utf-8');
-header('X-Content-Type-Options: nosniff');
-header('Cache-Control: no-store, no-cache, must-revalidate, private');
-
+require_once __DIR__ . '/../classes/ApiResponse.php';
 require_once __DIR__ . '/../classes/AuthMiddleware.php';
 
+ApiResponse::setJsonHeaders();
+
 // 1. Validasi Method HTTP
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Allow: POST');
-    http_response_code(405);
-    echo json_encode([
-        'status' => 'error',
-        'message' => 'Method tidak diizinkan. Gunakan method POST.'
-    ], JSON_UNESCAPED_UNICODE);
-    exit;
-}
+ApiResponse::requireMethod('POST', 'Method tidak diizinkan. Gunakan method POST.');
 
 // 2. Proteksi Autentikasi (401 bagi Guest) & Otorisasi Admin (403 bagi Donatur) SEBELUM query apa pun
 $adminUser = AuthMiddleware::requireApiRole(AuthMiddleware::ROLE_ADMIN);
 
 // 3. Ekstraksi Payload JSON atau Form POST
-$rawInput = (string)file_get_contents('php://input');
-$payload = json_decode($rawInput, true);
-if (!is_array($payload)) {
-    $payload = $_POST;
-}
+$payload = ApiResponse::getRequestPayload();
 
 // 4. Validasi CSRF Token & Sec-Fetch-Site SEBELUM menjalankan query apa pun
-$submittedCsrf = (string)($payload['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
+$submittedCsrf = ApiResponse::extractCsrfToken($payload);
 
 if (!AuthMiddleware::verifyCsrfToken($submittedCsrf)) {
-    http_response_code(403);
-    echo json_encode([
-        'status' => 'fail',
+    ApiResponse::json([
+        'status'  => 'fail',
         'message' => 'Token keamanan CSRF tidak valid atau kedaluwarsa. Silakan muat ulang halaman.'
-    ], JSON_UNESCAPED_UNICODE);
-    exit;
+    ], 403);
 }
 
 // 5. Ambil ID Admin langsung dari $_SESSION['user_id']

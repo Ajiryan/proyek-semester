@@ -11,6 +11,7 @@
 ## 1. Test Plan
 
 ### 1.1 Ruang Lingkup Pengujian (Scope)
+
 * **In-Scope:**
   * Halaman publik (`html/dashboard.html`): redirect root, info gempa BMKG, berita bencana, navigasi.
   * Autentikasi (`html/login.html`, `api/auth.php`): registrasi donatur, login (`donatur` & `admin`), validasi sesi, logout.
@@ -22,6 +23,7 @@
   * Login Google OAuth (opsional).
 
 ### 1.2 Lingkungan Uji (Test Environment)
+
 | Komponen | Spesifikasi |
 | :--- | :--- |
 | Sistem Operasi | Windows |
@@ -54,7 +56,7 @@
 | **TC-13** | RBAC | Donatur Akses Area/API Admin | Sesi `donatur` (`donatur1@example.com`) | Ditolak HTTP `403 Forbidden` | `api/donasi.php?mode=admin` HTTP `403`; `admin/index.php` HTTP `403` | **PASS** | Tinggi |
 | **TC-14** | RBAC | Proteksi Kepemilikan Data (IDOR) | Donatur 1 coba akses/hapus ID donasi user lain | Ditolak server, hanya tampil data milik sendiri | `[BELUM DIUJI]` *(butuh ID donasi lintas user)* | `[BELUM DIUJI]` | Tinggi |
 | **TC-15** | Keamanan | Uji XSS pada Input Teks | `<script>alert('XSS')</script>` | Script tidak dieksekusi, tampil sebagai teks aman | `[BELUM DIUJI]` *(uji manual UI)* | `[BELUM DIUJI]` | Tinggi |
-| **TC-16** | Keamanan | Uji SQL Injection pada Login | `' OR '1'='1' -- ` / `123` | Login gagal normal, tidak ada error SQL | Ditolak HTTP `422` (*Format alamat email tidak valid*) | **PASS** | Tinggi |
+| **TC-16** | Keamanan | Uji SQL Injection pada Login | `' OR '1'='1' --` / `123` | Login gagal normal, tidak ada error SQL | Ditolak HTTP `422` (*Format alamat email tidak valid*) | **PASS** | Tinggi |
 | **TC-17** | Keamanan | Proteksi File Sensitif (`.htaccess`) | Akses `/.env` & `/config/database.php` | Diblokir HTTP `403 Forbidden` | `/.env` HTTP `403`; `/config/database.php` HTTP `403` | **PASS** | Tinggi |
 | **TC-18** | Keamanan | Proteksi CSRF Verifikasi Admin | POST `api/verify_donation.php` tanpa `csrf_token` | Ditolak HTTP `403` token CSRF tidak valid | `[BELUM DIUJI]` *(menunggu kredensial admin aktif DB lokal)* | `[BELUM DIUJI]` | Tinggi |
 | **TC-19** | Responsif | Tampilan Mobile (`375px` / `390px`) | 4 halaman utama di DevTools Mobile | Tidak ada horizontal scroll, tombol & pop-up rapi | `[BELUM DIUJI]` *(uji visual manual di Brave)* | `[BELUM DIUJI]` | Sedang |
@@ -88,6 +90,7 @@ Audit dijalankan pada server lokal menggunakan **Lighthouse CLI (Mode Navigation
 ## 4. Catatan Perbaikan & Uji Regresi
 
 ### 4.1 Daftar Perbaikan Berdasarkan Prioritas
+
 1. **[Tinggi — Performance]** Menambahkan aturan `mod_expires`, `Cache-Control: public, max-age=2592000`, dan kompresi `mod_deflate` (GZIP) pada `.htaccess`, serta mengubah pemuatan Google Fonts menjadi non-render-blocking (`rel="preload" as="style"` + `onload` + `<noscript>`) pada 4 halaman HTML.
 2. **[Tinggi — Accessibility]** Memperbaiki kontras warna WCAG AA (≥ 4.5:1) dengan mengganti emerald primer `#059669` (3.76:1) menjadi `#047857` (5.48:1) dan teks tab `#64748b` (4.34:1) menjadi `#475569` (6.8:1) di `html/css/dashboard.css`, `html/css/login.css`, dan `html/css/navbar.css`.
 3. **[Sedang — Best Practices & SEO]** Menambahkan inline SVG `favicon` (menghilangkan error `404 favicon.ico`) dan tag `<meta name="description">` unik pada `dashboard.html`, `login.html`, `donasi.html`, dan `admin.html`.
@@ -96,6 +99,7 @@ Audit dijalankan pada server lokal menggunakan **Lighthouse CLI (Mode Navigation
    * Membuat `classes/EmailNotificationService.php` (SMTP Gmail TLS/SSL via `.env`) dan menghubungkannya ke `api/verify_donation.php`, `api/update_delivery.php`, dan `admin/update_status.php` sehingga email bukti persetujuan **hanya terkirim saat admin menyetujui donasi (`status === 'disetujui'`)**.
 
 ### 4.2 Hasil Regression Check
+
 * Header `Cache-Control: public, max-age=2592000` dan `X-Content-Type-Options: nosniff` terverifikasi aktif.
 * Proteksi `/.env` (`403`), login donatur (`200`), `GET api/donasi.php` (`200`), blokir RBAC donatur ke `mode=admin` (`403`), dan logout (`200`) seluruhnya **PASS**.
 * Guard `EmailNotificationService::sendApprovalEmail()` terverifikasi menolak pengiriman untuk status `menunggu` dan `ditolak`, serta tidak menyebabkan error 500 bila kredensial SMTP `.env` belum diisi.
@@ -117,6 +121,7 @@ Audit dijalankan pada server lokal menggunakan **Lighthouse CLI (Mode Navigation
 | **Kendala Saat Ini** | Paket hosting Hostinger belum dibeli, sehingga proses upload ke server publik dan verifikasi URL live belum dilakukan. |
 
 ### Checklist Verifikasi Pasca-Deploy
+
 * [ ] Akses URL publik HTTPS aktif & redirect ke `html/dashboard.html` — `[BELUM DIUJI]`
 * [ ] Endpoint `/api/health.php` mengembalikan HTTP `200` `{"status":"ok"}` — `[BELUM DIUJI]`
 * [ ] Akses langsung `/.env` dan `/config/database.php` diblokir HTTP `403` — `[BELUM DIUJI]`
