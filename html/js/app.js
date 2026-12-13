@@ -85,13 +85,15 @@
     syncServerAuthHeader();
 
   // 2. Interaktivitas Pemilihan Menu Navigasi & Animasi
-    // Fallback Peta Akurat Episentrum BMKG (OpenStreetMap) saat gambar ShakeMap 403/gagal
+    // Peta Statis Akurat Episentrum BMKG (Tile Web Mercator non-draggable) saat gambar ShakeMap 403/gagal
     const bmkgImgEl = document.getElementById('bmkg-img');
     const bmkgMapWrap = document.getElementById('bmkg-map-wrap');
-    const bmkgMapFrame = document.getElementById('bmkg-map-frame');
+    const bmkgTileLayer = document.getElementById('bmkg-tile-layer');
     const bmkgMapCoords = document.getElementById('bmkg-map-coords');
-    const bmkgMapLink = document.getElementById('bmkg-map-link');
+    const bmkgMapDepth = document.getElementById('bmkg-map-depth');
+    const bmkgMapBadge = document.getElementById('bmkg-map-badge');
     let currentEqLocation = null;
+    let lastRenderedTileKey = '';
 
     function parseBmkgCoordinates(gempa) {
       if (!gempa || typeof gempa !== 'object') return null;
@@ -117,28 +119,55 @@
     }
 
     function showAccurateEarthquakeMap(loc) {
-      if (!bmkgMapWrap || !bmkgMapFrame || !loc) return false;
+      if (!bmkgMapWrap || !bmkgTileLayer || !loc) return false;
       const lat = Number(loc.lat);
       const lon = Number(loc.lon);
       if (!Number.isFinite(lat) || !Number.isFinite(lon)) return false;
 
-      const delta = 2.2;
-      const minLon = (lon - delta).toFixed(4);
-      const minLat = Math.max(-85, lat - delta).toFixed(4);
-      const maxLon = (lon + delta).toFixed(4);
-      const maxLat = Math.min(85, lat + delta).toFixed(4);
-      const latStr = lat.toFixed(4);
-      const lonStr = lon.toFixed(4);
+      const zoom = 6;
+      const n = Math.pow(2, zoom);
+      const latRad = (lat * Math.PI) / 180;
+      const exactX = ((lon + 180) / 360) * n;
+      const exactY = ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n;
+      const centerTileX = Math.floor(exactX);
+      const centerTileY = Math.floor(exactY);
 
-      const embedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${minLon},${minLat},${maxLon},${maxLat}&layer=mapnik&marker=${latStr},${lonStr}`;
-      if (bmkgMapFrame.src !== embedUrl) {
-        bmkgMapFrame.src = embedUrl;
+      // Posisi tepat titik (lat, lon) di tengah grid 3x3 (tile tengah mulai di 256px)
+      const pixelInGridX = 256 + (exactX - centerTileX) * 256;
+      const pixelInGridY = 256 + (exactY - centerTileY) * 256;
+
+      bmkgTileLayer.style.left = `calc(50% - ${pixelInGridX.toFixed(1)}px)`;
+      bmkgTileLayer.style.top = `calc(50% - ${pixelInGridY.toFixed(1)}px)`;
+
+      const tileKey = `${zoom}_${centerTileX}_${centerTileY}`;
+      if (tileKey !== lastRenderedTileKey) {
+        lastRenderedTileKey = tileKey;
+        const frag = document.createDocumentFragment();
+        const subdomains = ['a', 'b', 'c', 'd'];
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const tx = ((centerTileX + dx) % n + n) % n;
+            const ty = Math.max(0, Math.min(n - 1, centerTileY + dy));
+            const sub = subdomains[Math.abs(tx + ty) % subdomains.length];
+            const tileImg = document.createElement('img');
+            tileImg.src = `https://${sub}.basemaps.cartocdn.com/rastertiles/voyager/${zoom}/${tx}/${ty}.png`;
+            tileImg.alt = '';
+            tileImg.decoding = 'async';
+            tileImg.draggable = false;
+            frag.appendChild(tileImg);
+          }
+        }
+        bmkgTileLayer.replaceChildren(frag);
       }
+
       if (bmkgMapCoords) {
-        bmkgMapCoords.textContent = loc.label || `Episentrum: ${latStr}, ${lonStr}`;
+        bmkgMapCoords.textContent = loc.label || `Episentrum: ${lat.toFixed(2)}, ${lon.toFixed(2)}`;
       }
-      if (bmkgMapLink) {
-        bmkgMapLink.href = `https://www.openstreetmap.org/?mlat=${latStr}&mlon=${lonStr}#map=7/${latStr}/${lonStr}`;
+      if (bmkgMapDepth) {
+        bmkgMapDepth.textContent = loc.depth ? `Kedalaman ${loc.depth}` : 'BMKG Real-Time';
+      }
+      if (bmkgMapBadge) {
+        bmkgMapBadge.textContent = loc.mag ? `● M ${loc.mag}` : '● EPISENTRUM';
       }
       if (bmkgImgEl) bmkgImgEl.classList.add('is-hidden');
       bmkgMapWrap.classList.remove('is-hidden');
@@ -379,13 +408,16 @@
       const parsedCoords = parseBmkgCoordinates(gempa);
       if (parsedCoords) {
         const magStr = String(gempa.Magnitude || '-').trim();
+        const depthStr = String(gempa.Kedalaman || '').replace(/(\d+)\s*km\b/gi, '$1 km').trim();
         const coordText = (gempa.Lintang && gempa.Bujur)
           ? `${gempa.Lintang}, ${gempa.Bujur}`
           : `${parsedCoords.lat.toFixed(2)}, ${parsedCoords.lon.toFixed(2)}`;
         currentEqLocation = {
           lat: parsedCoords.lat,
           lon: parsedCoords.lon,
-          label: `Episentrum M ${magStr} • ${coordText}`
+          mag: magStr,
+          depth: depthStr,
+          label: `Episentrum: ${coordText}`
         };
       }
 

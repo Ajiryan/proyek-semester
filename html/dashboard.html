@@ -15,11 +15,11 @@
     <noscript>
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
     </noscript>
-    <link rel="stylesheet" href="css/dashboard.min.css?v=20261214_map2">
+    <link rel="stylesheet" href="css/dashboard.min.css?v=20261214_map3">
     <link rel="stylesheet" href="css/navbar.min.css?v=20261209_fast2">
 
     <script defer src="js/navbar.js?v=20261126_mega2"></script>
-    <script type="module" src="js/app.js?v=20261214_map2"></script>
+    <script type="module" src="js/app.js?v=20261214_map3"></script>
 </head>
 
 <body>
@@ -498,21 +498,22 @@
                         <img id="bmkg-img" class="is-hidden" decoding="async" width="720" height="450"
                             alt="Peta Guncangan Gempa BMKG">
                         <div id="bmkg-map-wrap" class="bmkg-map-wrap">
-                            <div class="bmkg-map-stage">
-                                <iframe id="bmkg-map-frame" class="bmkg-map-frame"
-                                    src="https://www.openstreetmap.org/export/embed.html?bbox=115.0,-3.0,129.0,6.0&amp;layer=mapnik"
-                                    title="Peta Titik Episentrum Gempa BMKG" loading="lazy"
-                                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            <div class="bmkg-map-stage" aria-label="Peta Statis Titik Lokasi Gempa BMKG">
+                                <div id="bmkg-tile-layer" class="bmkg-tile-layer" aria-hidden="true"></div>
+                                <div class="bmkg-crosshair-x" aria-hidden="true"></div>
+                                <div class="bmkg-crosshair-y" aria-hidden="true"></div>
                                 <div class="bmkg-epicenter-overlay" aria-hidden="true">
+                                    <span class="bmkg-ring bmkg-ring-far"></span>
                                     <span class="bmkg-ring bmkg-ring-outer"></span>
                                     <span class="bmkg-ring bmkg-ring-inner"></span>
                                     <span class="bmkg-ring-dot"></span>
                                 </div>
+                                <div class="bmkg-map-badge" id="bmkg-map-badge">M -</div>
+                                <div class="bmkg-map-attrib">&copy; OpenStreetMap &middot; CARTO</div>
                             </div>
                             <div class="bmkg-map-meta">
                                 <span id="bmkg-map-coords" class="bmkg-map-coords">Memuat titik episentrum BMKG...</span>
-                                <a id="bmkg-map-link" class="bmkg-map-link" href="https://www.openstreetmap.org/"
-                                    target="_blank" rel="noopener noreferrer">Buka Peta &nearr;</a>
+                                <span id="bmkg-map-depth" class="bmkg-map-depth">BMKG Real-Time</span>
                             </div>
                         </div>
                     </div>
