@@ -214,20 +214,35 @@ Demi keamanan, kata sandi plaintext tidak dipublikasikan pada repositori publik.
   - PHP Syntax Lint (`php -l`): **23/23 file PHP lulus (0 error)**.
   - Detail lengkap tersedia di [docs/SECURITY_TESTING_EVIDENCE.md](docs/SECURITY_TESTING_EVIDENCE.md), [docs/CODE_REVIEW_AND_DOD.md](docs/CODE_REVIEW_AND_DOD.md), dan [docs/tugas-14-testing-audit-deployment.md](docs/tugas-14-testing-audit-deployment.md).
 - **Status Deployment:**
-  - **Target Hosting Publik:** Hostinger (hPanel — PHP 8.2/8.4 + MySQL) — *status saat ini: belum di-deploy ke domain publik; seluruh struktur root, `.htaccess`, dan `.env.example` telah siap deploy.*
-  - **Environment Aktif / Fallback Demo:** Laragon 5 Lokal (`http://localhost/proyek%20semester/`) dengan dataset aman `database/db_donasi_barang_fallback.sql`.
+  - **URL Production (Hostinger — HTTPS Aktif):** [https://donasibarangku.my.id/](https://donasibarangku.my.id/)
+  - **Environment Fallback Demo Lokal:** Laragon 5 + PHP 8.4 (`http://localhost/proyek%20semester/`) dengan dataset aman `database/db_donasi_barang_fallback.sql`.
 - **Release Notes & Rehearsal Demo:** Lihat [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md) dan [docs/REHEARSAL_DEMO_AND_GIT_VERIFICATION.md](docs/REHEARSAL_DEMO_AND_GIT_VERIFICATION.md).
 
 ---
 
 ## 11. Screenshot Aplikasi
 
-> Lampirkan tangkapan layar terbaru aplikasi (Beranda BMKG, Login/Registrasi, Form & Riwayat Donasi, Panel Verifikasi Admin) pada folder `docs/screenshots/` saat menjalankan Laragon 5 lokal atau setelah deployment publik:
->
-> - `docs/screenshots/dashboard.png` — Beranda Publik & Peringatan Dini Gempa BMKG
-> - `docs/screenshots/login.png` — Halaman Login & Registrasi Donatur
-> - `docs/screenshots/donasi.png` — Formulir Pengajuan, Pop-up Sukses Horizontal, & Riwayat Donasi
-> - `docs/screenshots/admin.png` — Panel Verifikasi Administrator & Modal Konfirmasi
+### 1. Beranda Publik & Peta Guncangan ShakeMap BMKG Real-Time (After)
+
+![Beranda Publik dan Peta Guncangan ShakeMap BMKG Real-Time](docs/screenshots/dashboard.jpg)
+
+### 2. Mega-Menu Pantauan & Berita Kebencanaan
+
+![Mega-Menu Pantauan dan Berita Kebencanaan](docs/screenshots/menu-pantauan.jpg)
+
+### 3. Mega-Menu Layanan Donasi & Akses Donatur
+
+![Mega-Menu Layanan Donasi dan Akses Donatur](docs/screenshots/menu-layanan.jpg)
+
+### 4. Halaman Login & Registrasi Donatur (Email & Google OAuth)
+
+![Halaman Login dan Registrasi Donatur](docs/screenshots/login.jpg)
+
+### 5. Bukti Perbaikan Before–After Peta ShakeMap BMKG
+
+Saat file gambar `.mmi.jpg` dari server BMKG mengembalikan `403 Forbidden`, sebelumnya kotak peta jatuh ke foto rumah (*Before*); setelah perbaikan, kotak peta menampilkan peta topografi statis bergaya ShakeMap BMKG dengan titik merah episentrum real-time (*After* pada gambar #1 di atas):
+
+![Before: Fallback foto rumah saat ShakeMap BMKG 403](docs/screenshots/bmkg-before.jpg)
 
 ---
 
