@@ -15,11 +15,11 @@
     <noscript>
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
     </noscript>
-    <link rel="stylesheet" href="css/dashboard.min.css?v=20261214_map3">
+    <link rel="stylesheet" href="css/dashboard.min.css?v=20261214_shakemap1">
     <link rel="stylesheet" href="css/navbar.min.css?v=20261209_fast2">
 
     <script defer src="js/navbar.js?v=20261126_mega2"></script>
-    <script type="module" src="js/app.js?v=20261214_map3"></script>
+    <script type="module" src="js/app.js?v=20261214_shakemap1"></script>
 </head>
 
 <body>
@@ -497,23 +497,41 @@
                     <div class="bmkg-img-container">
                         <img id="bmkg-img" class="is-hidden" decoding="async" width="720" height="450"
                             alt="Peta Guncangan Gempa BMKG">
-                        <div id="bmkg-map-wrap" class="bmkg-map-wrap">
-                            <div class="bmkg-map-stage" aria-label="Peta Statis Titik Lokasi Gempa BMKG">
-                                <div id="bmkg-tile-layer" class="bmkg-tile-layer" aria-hidden="true"></div>
-                                <div class="bmkg-crosshair-x" aria-hidden="true"></div>
-                                <div class="bmkg-crosshair-y" aria-hidden="true"></div>
-                                <div class="bmkg-epicenter-overlay" aria-hidden="true">
-                                    <span class="bmkg-ring bmkg-ring-far"></span>
-                                    <span class="bmkg-ring bmkg-ring-outer"></span>
-                                    <span class="bmkg-ring bmkg-ring-inner"></span>
-                                    <span class="bmkg-ring-dot"></span>
+                        <div id="bmkg-map-wrap" class="bmkg-map-wrap bmkg-shakemap-sheet">
+                            <div class="bmkg-sm-header">
+                                <div class="bmkg-sm-title-row">
+                                    <span class="bmkg-sm-title">PETA GUNCANGAN (SHAKEMAP)</span>
+                                    <span id="bmkg-map-badge" class="bmkg-sm-mag">M -</span>
                                 </div>
-                                <div class="bmkg-map-badge" id="bmkg-map-badge">M -</div>
-                                <div class="bmkg-map-attrib">&copy; OpenStreetMap &middot; CARTO</div>
+                                <div id="bmkg-map-subtitle" class="bmkg-sm-subtitle">Memuat parameter gempa BMKG TEWS...</div>
                             </div>
-                            <div class="bmkg-map-meta">
-                                <span id="bmkg-map-coords" class="bmkg-map-coords">Memuat titik episentrum BMKG...</span>
-                                <span id="bmkg-map-depth" class="bmkg-map-depth">BMKG Real-Time</span>
+                            <div class="bmkg-map-stage" aria-label="Peta Guncangan ShakeMap BMKG Real-Time">
+                                <div id="bmkg-tile-layer" class="bmkg-tile-layer" aria-hidden="true"></div>
+                                <div class="bmkg-sm-grid" aria-hidden="true"></div>
+                                <div class="bmkg-epicenter-overlay" aria-hidden="true">
+                                    <span class="bmkg-sm-halo"></span>
+                                    <svg class="bmkg-sm-star" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                                        <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.86L12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z"
+                                            fill="#dc2626" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                <div id="bmkg-map-coords" class="bmkg-sm-coord-pill">Episentrum BMKG</div>
+                                <div class="bmkg-map-attrib">Esri Topo &middot; Data: BMKG TEWS</div>
+                            </div>
+                            <div class="bmkg-sm-legend" aria-label="Legenda Skala MMI BMKG">
+                                <div class="bmkg-sm-legend-bars">
+                                    <span class="mmi-1">I</span>
+                                    <span class="mmi-2">II-III</span>
+                                    <span class="mmi-4">IV</span>
+                                    <span class="mmi-5">V</span>
+                                    <span class="mmi-6">VI</span>
+                                    <span class="mmi-7">VII</span>
+                                    <span class="mmi-8">VIII+</span>
+                                </div>
+                                <div class="bmkg-sm-legend-caption">
+                                    <span>Skala Intensitas MMI</span>
+                                    <span id="bmkg-map-depth">Kedalaman -</span>
+                                </div>
                             </div>
                         </div>
                     </div>

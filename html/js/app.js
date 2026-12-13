@@ -92,6 +92,7 @@
     const bmkgMapCoords = document.getElementById('bmkg-map-coords');
     const bmkgMapDepth = document.getElementById('bmkg-map-depth');
     const bmkgMapBadge = document.getElementById('bmkg-map-badge');
+    const bmkgMapSubtitle = document.getElementById('bmkg-map-subtitle');
     let currentEqLocation = null;
     let lastRenderedTileKey = '';
 
@@ -139,18 +140,16 @@
       bmkgTileLayer.style.left = `calc(50% - ${pixelInGridX.toFixed(1)}px)`;
       bmkgTileLayer.style.top = `calc(50% - ${pixelInGridY.toFixed(1)}px)`;
 
-      const tileKey = `${zoom}_${centerTileX}_${centerTileY}`;
+      const tileKey = `topo_${zoom}_${centerTileX}_${centerTileY}`;
       if (tileKey !== lastRenderedTileKey) {
         lastRenderedTileKey = tileKey;
         const frag = document.createDocumentFragment();
-        const subdomains = ['a', 'b', 'c', 'd'];
         for (let dy = -1; dy <= 1; dy++) {
           for (let dx = -1; dx <= 1; dx++) {
             const tx = ((centerTileX + dx) % n + n) % n;
             const ty = Math.max(0, Math.min(n - 1, centerTileY + dy));
-            const sub = subdomains[Math.abs(tx + ty) % subdomains.length];
             const tileImg = document.createElement('img');
-            tileImg.src = `https://${sub}.basemaps.cartocdn.com/rastertiles/voyager/${zoom}/${tx}/${ty}.png`;
+            tileImg.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/${zoom}/${ty}/${tx}`;
             tileImg.alt = '';
             tileImg.decoding = 'async';
             tileImg.draggable = false;
@@ -161,13 +160,16 @@
       }
 
       if (bmkgMapCoords) {
-        bmkgMapCoords.textContent = loc.label || `Episentrum: ${lat.toFixed(2)}, ${lon.toFixed(2)}`;
+        bmkgMapCoords.textContent = loc.coordText || `${lat.toFixed(2)}, ${lon.toFixed(2)}`;
       }
       if (bmkgMapDepth) {
-        bmkgMapDepth.textContent = loc.depth ? `Kedalaman ${loc.depth}` : 'BMKG Real-Time';
+        bmkgMapDepth.textContent = loc.depth ? `Kedalaman: ${loc.depth}` : 'BMKG Real-Time';
       }
       if (bmkgMapBadge) {
-        bmkgMapBadge.textContent = loc.mag ? `● M ${loc.mag}` : '● EPISENTRUM';
+        bmkgMapBadge.textContent = loc.mag ? `M ${loc.mag}` : 'BMKG';
+      }
+      if (bmkgMapSubtitle) {
+        bmkgMapSubtitle.textContent = loc.subtitle || 'Sumber: BMKG TEWS';
       }
       if (bmkgImgEl) bmkgImgEl.classList.add('is-hidden');
       bmkgMapWrap.classList.remove('is-hidden');
@@ -412,12 +414,15 @@
         const coordText = (gempa.Lintang && gempa.Bujur)
           ? `${gempa.Lintang}, ${gempa.Bujur}`
           : `${parsedCoords.lat.toFixed(2)}, ${parsedCoords.lon.toFixed(2)}`;
+        const waktuStr = `${String(gempa.Tanggal || '').trim()} ${String(gempa.Jam || '').trim()}`.trim();
+        const wilStr = formatWilayahBMKG(gempa.Wilayah).replace(/^Pusat gempa berada di\s+/i, '');
         currentEqLocation = {
           lat: parsedCoords.lat,
           lon: parsedCoords.lon,
           mag: magStr,
           depth: depthStr,
-          label: `Episentrum: ${coordText}`
+          coordText,
+          subtitle: `${waktuStr} • ${wilStr}`
         };
       }
 
