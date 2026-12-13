@@ -663,10 +663,15 @@ main.editorial-dashboard-main {
     );
 }
 
-.bmkg-sm-star {
+.bmkg-sm-dot {
     position: relative;
     z-index: 4;
-    filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.55));
+    inline-size: 16px;
+    block-size: 16px;
+    border-radius: 50%;
+    background: #dc2626;
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.35), 0 2px 6px rgba(15, 23, 42, 0.45);
 }
 
 .bmkg-sm-coord-pill {
