@@ -18,10 +18,9 @@ Aplikasi web *full-stack* untuk pengelolaan **donasi barang bantuan logistik** d
 - [8. Dokumentasi REST API](#8-dokumentasi-rest-api)
 - [9. Peran Pengguna & Akun Demo Lokal](#9-peran-pengguna--akun-demo-lokal)
 - [10. Testing, Security, Quality Audit, & Deployment](#10-testing-security-quality-audit--deployment)
-- [11. Screenshot Aplikasi](#11-screenshot-aplikasi)
-- [12. Kontributor](#12-kontributor)
-- [13. AI Usage Disclosure](#13-ai-usage-disclosure)
-- [14. Lisensi & Sumber Aset](#14-lisensi--sumber-aset)
+- [11. Kontributor](#11-kontributor)
+- [12. AI Usage Disclosure](#12-ai-usage-disclosure)
+- [13. Lisensi & Sumber Aset](#13-lisensi--sumber-aset)
 
 ---
 
@@ -220,33 +219,7 @@ Demi keamanan, kata sandi plaintext tidak dipublikasikan pada repositori publik.
 
 ---
 
-## 11. Screenshot Aplikasi
-
-### 1. Beranda Publik & Peta Guncangan ShakeMap BMKG Real-Time (After)
-
-![Beranda Publik dan Peta Guncangan ShakeMap BMKG Real-Time](docs/screenshots/dashboard.jpg)
-
-### 2. Mega-Menu Pantauan & Berita Kebencanaan
-
-![Mega-Menu Pantauan dan Berita Kebencanaan](docs/screenshots/menu-pantauan.jpg)
-
-### 3. Mega-Menu Layanan Donasi & Akses Donatur
-
-![Mega-Menu Layanan Donasi dan Akses Donatur](docs/screenshots/menu-layanan.jpg)
-
-### 4. Halaman Login & Registrasi Donatur (Email & Google OAuth)
-
-![Halaman Login dan Registrasi Donatur](docs/screenshots/login.jpg)
-
-### 5. Bukti Perbaikan Before–After Peta ShakeMap BMKG
-
-Saat file gambar `.mmi.jpg` dari server BMKG mengembalikan `403 Forbidden`, sebelumnya kotak peta jatuh ke foto rumah (*Before*); setelah perbaikan, kotak peta menampilkan peta topografi statis bergaya ShakeMap BMKG dengan titik merah episentrum real-time (*After* pada gambar #1 di atas):
-
-![Before: Fallback foto rumah saat ShakeMap BMKG 403](docs/screenshots/bmkg-before.jpg)
-
----
-
-## 12. Kontributor
+## 11. Kontributor
 
 - **Aji Ryan Hikmah Albar** — Pengembang Individu (Full-Stack, Database, Security Hardening, Testing, & Dokumentasi)  
   Program Studi Sarjana Teknik Komputer, Fakultas Teknik — Universitas Borneo Tarakan  
@@ -254,13 +227,13 @@ Saat file gambar `.mmi.jpg` dari server BMKG mengembalikan `403 Forbidden`, sebe
 
 ---
 
-## 13. AI Usage Disclosure
+## 12. AI Usage Disclosure
 
 Sebagian proses pengembangan, audit keamanan, optimasi performa, refactoring, dan penyusunan dokumentasi dibantu oleh asisten AI secara bertanggung jawab. Seluruh keluaran AI telah melalui tinjauan kode, pengujian manual/otomatis, dan verifikasi keputusan oleh pengembang. Catatan lengkap penggunaan AI terdokumentasi pada [AI_USAGE_LOG.md](AI_USAGE_LOG.md).
 
 ---
 
-## 14. Lisensi & Sumber Aset
+## 13. Lisensi & Sumber Aset
 
 - Proyek ini dikembangkan untuk keperluan akademik Mata Kuliah **Pemrograman Web (26TJ453127)** — Universitas Borneo Tarakan (2026).
 - Data peringatan dini gempa bumi bersumber dari **BMKG Open Data TEWS** (`https://data.bmkg.go.id/DataMKG/TEWS/`).
