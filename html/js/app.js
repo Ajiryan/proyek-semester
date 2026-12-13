@@ -85,10 +85,77 @@
     syncServerAuthHeader();
 
   // 2. Interaktivitas Pemilihan Menu Navigasi & Animasi
-    // Fallback Gambar Peta ShakeMap BMKG tanpa inline onerror di HTML
+    // Fallback Peta Akurat Episentrum BMKG (OpenStreetMap) saat gambar ShakeMap 403/gagal
     const bmkgImgEl = document.getElementById('bmkg-img');
+    const bmkgMapWrap = document.getElementById('bmkg-map-wrap');
+    const bmkgMapFrame = document.getElementById('bmkg-map-frame');
+    const bmkgMapCoords = document.getElementById('bmkg-map-coords');
+    const bmkgMapLink = document.getElementById('bmkg-map-link');
+    let currentEqLocation = null;
+
+    function parseBmkgCoordinates(gempa) {
+      if (!gempa || typeof gempa !== 'object') return null;
+      const rawCoord = String(gempa.Coordinates || '').trim();
+      if (rawCoord.includes(',')) {
+        const parts = rawCoord.split(',');
+        const lat = parseFloat(parts[0]);
+        const lon = parseFloat(parts[1]);
+        if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+          return { lat, lon };
+        }
+      }
+      const latMatch = String(gempa.Lintang || '').match(/([\d.]+)\s*(LU|LS)/i);
+      const lonMatch = String(gempa.Bujur || '').match(/([\d.]+)\s*(BT|BB)/i);
+      if (latMatch && lonMatch) {
+        const lat = parseFloat(latMatch[1]) * (latMatch[2].toUpperCase() === 'LS' ? -1 : 1);
+        const lon = parseFloat(lonMatch[1]) * (lonMatch[2].toUpperCase() === 'BB' ? -1 : 1);
+        if (Number.isFinite(lat) && Number.isFinite(lon)) {
+          return { lat, lon };
+        }
+      }
+      return null;
+    }
+
+    function showAccurateEarthquakeMap(loc) {
+      if (!bmkgMapWrap || !bmkgMapFrame || !loc) return false;
+      const lat = Number(loc.lat);
+      const lon = Number(loc.lon);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return false;
+
+      const delta = 2.2;
+      const minLon = (lon - delta).toFixed(4);
+      const minLat = Math.max(-85, lat - delta).toFixed(4);
+      const maxLon = (lon + delta).toFixed(4);
+      const maxLat = Math.min(85, lat + delta).toFixed(4);
+      const latStr = lat.toFixed(4);
+      const lonStr = lon.toFixed(4);
+
+      const embedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${minLon},${minLat},${maxLon},${maxLat}&layer=mapnik&marker=${latStr},${lonStr}`;
+      if (bmkgMapFrame.src !== embedUrl) {
+        bmkgMapFrame.src = embedUrl;
+      }
+      if (bmkgMapCoords) {
+        bmkgMapCoords.textContent = loc.label || `Episentrum: ${latStr}, ${lonStr}`;
+      }
+      if (bmkgMapLink) {
+        bmkgMapLink.href = `https://www.openstreetmap.org/?mlat=${latStr}&mlon=${lonStr}#map=7/${latStr}/${lonStr}`;
+      }
+      if (bmkgImgEl) bmkgImgEl.classList.add('is-hidden');
+      bmkgMapWrap.classList.remove('is-hidden');
+      return true;
+    }
+
     if (bmkgImgEl) {
+      bmkgImgEl.addEventListener('load', () => {
+        if (bmkgImgEl.src.startsWith('https://data.bmkg.go.id/') && bmkgMapWrap) {
+          bmkgMapWrap.classList.add('is-hidden');
+          bmkgImgEl.classList.remove('is-hidden');
+        }
+      });
       bmkgImgEl.addEventListener('error', () => {
+        if (currentEqLocation && showAccurateEarthquakeMap(currentEqLocation)) {
+          return;
+        }
         if (!bmkgImgEl.src.endsWith('img/berita/gempa-1.jpg')) {
           bmkgImgEl.src = 'img/berita/gempa-1.jpg';
         }
@@ -309,10 +376,25 @@
         elDirasakan.replaceChildren(strongLbl, document.createTextNode(msgText));
       }
 
+      const parsedCoords = parseBmkgCoordinates(gempa);
+      if (parsedCoords) {
+        const magStr = String(gempa.Magnitude || '-').trim();
+        const coordText = (gempa.Lintang && gempa.Bujur)
+          ? `${gempa.Lintang}, ${gempa.Bujur}`
+          : `${parsedCoords.lat.toFixed(2)}, ${parsedCoords.lon.toFixed(2)}`;
+        currentEqLocation = {
+          lat: parsedCoords.lat,
+          lon: parsedCoords.lon,
+          label: `Episentrum M ${magStr} • ${coordText}`
+        };
+      }
+
       const shakemapName = String(gempa.Shakemap || '').trim();
       if (elImg && shakemapName && /^[a-zA-Z0-9._-]+$/.test(shakemapName) && shakemapName !== lastShakemapFile) {
         lastShakemapFile = shakemapName;
         elImg.src = `https://data.bmkg.go.id/DataMKG/TEWS/${shakemapName}`;
+      } else if (currentEqLocation && (!shakemapName || (elImg && elImg.classList.contains('is-hidden')))) {
+        showAccurateEarthquakeMap(currentEqLocation);
       }
     }
 

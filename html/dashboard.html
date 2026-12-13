@@ -16,11 +16,11 @@
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
     </noscript>
     <link rel="preload" as="image" href="img/berita/gempa-1.webp?v=2" fetchpriority="high">
-    <link rel="stylesheet" href="css/dashboard.min.css?v=20261209_fast2">
+    <link rel="stylesheet" href="css/dashboard.min.css?v=20261214_map1">
     <link rel="stylesheet" href="css/navbar.min.css?v=20261209_fast2">
 
     <script defer src="js/navbar.js?v=20261126_mega2"></script>
-    <script type="module" src="js/app.js?v=20261210_v1"></script>
+    <script type="module" src="js/app.js?v=20261214_map1"></script>
 </head>
 
 <body>
@@ -498,6 +498,16 @@
                     <div class="bmkg-img-container">
                         <img id="bmkg-img" src="img/berita/gempa-1.webp?v=2"
                             fetchpriority="high" decoding="async" width="720" height="450" alt="Peta Guncangan Gempa BMKG">
+                        <div id="bmkg-map-wrap" class="bmkg-map-wrap is-hidden">
+                            <iframe id="bmkg-map-frame" class="bmkg-map-frame"
+                                title="Peta Titik Episentrum Gempa BMKG" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            <div class="bmkg-map-meta">
+                                <span id="bmkg-map-coords" class="bmkg-map-coords">Titik Episentrum BMKG</span>
+                                <a id="bmkg-map-link" class="bmkg-map-link" href="https://www.openstreetmap.org/"
+                                    target="_blank" rel="noopener noreferrer">Buka Peta &nearr;</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
